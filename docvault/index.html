@@ -441,49 +441,57 @@ let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preve
 $('#importBtn').onclick=()=>$('#backupFile').click();$('#backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const backup=JSON.parse(await file.text());if(backup.format==='DocVault encrypted backup v2'){const pass=prompt('Enter the original DocVault password to decrypt and restore this backup:');if(pass===null)return;if(pass.length<8)throw new Error('Enter the original vault password.');const ok=await restoreEncryptedBackup(backup,pass);if(!ok)return;items=await all();setAccountMode();if(key){key=null;await clearSession()}$('#app').classList.add('hidden');$('#nav').classList.add('hidden');$('#lockscreen').classList.remove('hidden');$('#lockError').textContent='Encrypted backup restored. Sign in with your original password to open your documents.';alert('Backup restored successfully. Sign in using your original DocVault password.')}else if(backup.format==='DocVault encrypted backup v1'&&Array.isArray(backup.records)&&backup.vaultMeta&&backup.vaultMeta===localStorage.getItem('docvault-meta')){const existing=new Set((await all()).map(x=>x.id));let added=0;for(const item of backup.records){if(!item.id||!item.iv||!item.data||!item.name||!Number.isFinite(item.size))continue;if(!existing.has(item.id)){await put(item);added++}}items=await all();render();alert(added+' encrypted document(s) restored from legacy backup.')}else throw new Error('This backup is not valid for the current vault.')}catch(err){alert(err.message||'Could not import this backup. Please select a valid DocVault backup.')}finally{e.target.value=''}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 
-// Explicit mobile-safe handlers: bind to the actual navigation and document-list elements.
-function handleBottomNavigation(target){
- const noticePanel=$('#notificationSettingsPanel');
- document.querySelectorAll('#nav [data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===target));
- if(target==='vault'){noticePanel.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
- else if(target==='search'){noticePanel.classList.add('hidden');$('#search').focus({preventScroll:true});$('#search').scrollIntoView({behavior:'smooth',block:'center'});}
- else if(target==='add'){noticePanel.classList.add('hidden');modal(true);}
- else if(target==='notifications'){noticePanel.classList.remove('hidden');noticePanel.scrollIntoView({behavior:'smooth',block:'center'});}
-}
-document.querySelectorAll('#nav [data-nav]').forEach(button=>{
- button.addEventListener('click',function(e){e.preventDefault();handleBottomNavigation(this.dataset.nav)});
-});
-$('#docs').addEventListener('click',async e=>{
- const toggle=e.target.closest('[data-menu-toggle]');
- if(toggle){
-  e.preventDefault();
-  const id=toggle.dataset.menuToggle;
-  const menu=Array.from(document.querySelectorAll('#docs [data-doc-menu]')).find(m=>m.dataset.docMenu===id);
-  const opening=!!menu&&menu.hidden;
-  document.querySelectorAll('#docs [data-doc-menu]').forEach(m=>m.hidden=true);
-  document.querySelectorAll('#docs [data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
-  if(opening){menu.hidden=false;toggle.setAttribute('aria-expanded','true');}
+// Capture-phase controls: handle taps before nested SVGs or other listeners can swallow them.
+document.addEventListener('click',async function(e){
+ const navButton=e.target.closest('#nav button[data-nav]');
+ if(navButton){
+  e.preventDefault();e.stopImmediatePropagation();
+  const target=navButton.dataset.nav;
+  document.querySelectorAll('#nav button[data-nav]').forEach(b=>b.classList.toggle('active',b===navButton));
+  if(target==='vault'){
+   $('#notificationSettingsPanel').classList.add('hidden');
+   $('#expiryPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  }else if(target==='search'){
+   $('#notificationSettingsPanel').classList.add('hidden');
+   $('#search').scrollIntoView({behavior:'smooth',block:'center'});
+   setTimeout(()=>$('#search').focus({preventScroll:true}),180);
+  }else if(target==='add'){
+   $('#notificationSettingsPanel').classList.add('hidden');modal(true);
+  }else if(target==='notifications'){
+   $('#notificationSettingsPanel').classList.remove('hidden');
+   $('#notificationSettingsPanel').scrollIntoView({behavior:'smooth',block:'center'});
+  }
   return;
  }
- const action=e.target.closest('[data-doc-action]');
+ const more=e.target.closest('#docs button[data-menu-toggle]');
+ if(more){
+  e.preventDefault();e.stopImmediatePropagation();
+  const id=more.getAttribute('data-menu-toggle');
+  const menu=Array.from(document.querySelectorAll('#docs .doc-menu')).find(m=>m.getAttribute('data-doc-menu')===id);
+  if(!menu){console.error('DocVault: menu not found for document',id);return;}
+  const shouldOpen=menu.hidden;
+  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
+  document.querySelectorAll('#docs button[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  menu.hidden=!shouldOpen;more.setAttribute('aria-expanded',String(shouldOpen));
+  return;
+ }
+ const action=e.target.closest('#docs button[data-doc-action]');
  if(action){
-  e.preventDefault();
-  const id=action.dataset.id,kind=action.dataset.docAction;
-  document.querySelectorAll('#docs [data-doc-menu]').forEach(m=>m.hidden=true);
-  document.querySelectorAll('#docs [data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  e.preventDefault();e.stopImmediatePropagation();
+  const id=action.getAttribute('data-id'),kind=action.getAttribute('data-doc-action');
+  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
+  document.querySelectorAll('#docs button[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
   try{
-   if(kind==='open')await view(id);
-   else if(kind==='rename')await renameDoc(id);
-   else if(kind==='download')await downloadDoc(id);
-   else if(kind==='favorite')await toggleFavorite(id);
-   else if(kind==='delete')await removeDoc(id);
-  }catch(err){console.error('DocVault menu action failed:',err);alert(err?.message||'That action could not be completed.');}
-  return;
+   switch(kind){
+    case 'open': await view(id); break;
+    case 'rename': await renameDoc(id); break;
+    case 'download': await downloadDoc(id); break;
+    case 'favorite': await toggleFavorite(id); break;
+    case 'delete': await removeDoc(id); break;
+    default: console.warn('Unknown DocVault action',kind);
+   }
+  }catch(err){console.error('DocVault document action failed',err);alert(err?.message||'Could not complete this action.');}
  }
- if(!e.target.closest('[data-doc-menu]')){
-  document.querySelectorAll('#docs [data-doc-menu]').forEach(m=>m.hidden=true);
-  document.querySelectorAll('#docs [data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
- }
-});
+},true);
 
 </script></body></html>
