@@ -31,6 +31,106 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .profile-menu-item .settings-icon{width:20px;height:20px;color:#5269d2;stroke-width:1.9}
 .profile-menu-item{font-size:14px}
 @media(max-width:760px){.hero-actions{grid-template-columns:48px 1fr}.hero-actions .scan-quick.icon-only{width:48px}}
+
+/* Professional UI refinement — layout, hierarchy and responsive polish */
+:root{--bg:#f4f7fd;--line:#e7ecf5;--muted:#71809a;--text:#17243d;--blue:#526fe5}
+body{background:radial-gradient(ellipse at 82% -12%,#e4ebff 0,transparent 34%),linear-gradient(180deg,#f8faff 0%,#f3f6fc 55%,#f7f9fd 100%);letter-spacing:-.01em}
+.shell{max-width:1160px;padding-top:26px}
+.top{margin-bottom:30px}
+.brand{font-size:21px;letter-spacing:-.8px}
+.brand:after{content:"PRIVATE DOCUMENT MANAGER";display:block;margin-left:2px;color:#8a97ad;font-size:9px;font-weight:750;letter-spacing:1.35px}
+.brand{gap:11px}
+.logo{border-radius:15px}
+.hero{position:relative;overflow:hidden;align-items:center;min-height:220px;padding:30px 32px;border:1px solid #dfe7fb;border-radius:26px;background:linear-gradient(112deg,#fff 0%,#f5f8ff 56%,#edf2ff 100%);box-shadow:0 16px 44px #304b8510;margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:250px;height:250px;right:13%;top:-155px;border:1px solid #dce5ff;border-radius:50%;box-shadow:0 0 0 30px #edf2ff88,0 0 0 60px #edf2ff55;pointer-events:none}
+.hero>div{position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,4.5vw,48px);letter-spacing:-2px;margin:10px 0 9px}
+.hero p{max-width:480px;font-size:15px}
+.hero .eyebrow{color:#526bd0}
+.hero-actions{z-index:1}
+.grid{gap:14px;margin:0 0 22px}
+.stat{position:relative;overflow:hidden;padding:19px 20px;border-radius:18px;box-shadow:0 8px 26px #253b6210;transition:transform .2s,box-shadow .2s}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#718af0,#a8b8ff)}
+.stat:hover{transform:translateY(-2px);box-shadow:0 13px 30px #253b6218}
+.stat small{font-size:12px;font-weight:650;letter-spacing:.02em}
+.stat strong{font-size:30px;color:#26385d;margin-top:8px}
+.panel{padding:22px;border-radius:21px;margin-top:18px;box-shadow:0 9px 30px #253b620c}
+.panelhead{margin-bottom:17px}
+.panelhead h2{font-size:18px;font-weight:780;color:#233451}
+.searchrow{align-items:center}
+.search{min-height:46px;border-radius:13px;background:#f9fbff}
+.search:focus{background:#fff;box-shadow:0 0 0 4px #e9eeff}
+.secondary{min-height:43px;border-radius:12px}
+.chip{padding:8px 14px;font-weight:650}
+.chip.active{box-shadow:0 4px 12px #526fe51a}
+.docs{gap:14px}
+.doc{position:relative;padding:17px;border-radius:18px;box-shadow:0 5px 18px #263b6209;transition:transform .2s,border-color .2s,box-shadow .2s}
+.doc:hover{transform:translateY(-3px);border-color:#cbd6f4;box-shadow:0 14px 30px #263b6215}
+.docicon{width:46px;height:46px;border-radius:14px;margin-bottom:14px;background:linear-gradient(145deg,#edf1ff,#e7edff);color:#526bd0}
+.doc strong{font-size:14px;color:#253653}
+.doc small{font-size:11px}
+.docfoot{padding-top:12px;border-top:1px solid #eef1f7}
+.docfoot>small{line-height:1.5}
+.docfoot span{gap:4px}
+.docfoot .iconbtn{border:1px solid #e9edf5;background:#fbfcff;color:#5d6e8d;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:650}
+.docfoot .iconbtn:hover{background:#eef2ff;border-color:#d4ddfb;color:#405ac4}
+.docfoot .iconbtn[data-delete]:hover{background:#fff0f1;border-color:#f5cbd0;color:#c33e4c}
+.empty{background:linear-gradient(145deg,#fbfcff,#f7f9fe);padding:46px 18px;border-radius:18px}
+.notice{border-radius:16px;line-height:1.65}
+.overlay{padding:20px}
+.modal{border-radius:24px;padding:26px;max-height:min(88vh,760px);overflow:auto}
+.modal h2{font-size:21px;color:#233451}
+.field{gap:8px;margin:16px 0}
+.field input,.field select{min-height:46px;border-radius:12px}
+.field input:focus,.field select:focus{outline:0;border-color:#8195ec;box-shadow:0 0 0 4px #edf0ff}
+.modalactions{gap:10px;flex-wrap:wrap}
+.bottom{padding-top:10px}
+.bottom button{min-width:76px;transition:background .18s,color .18s}
+.bottom button:hover{background:#f0f3ff}
+.bottom button.active{background:#eef2ff}
+.profile-trigger{border-radius:14px;box-shadow:0 3px 12px #263b6208}
+.status{font-weight:700}
+.locked{max-width:450px;margin:8vh auto;padding:24px}
+.locked .panel{padding:32px}
+.locked h1{font-size:34px;letter-spacing:-1.4px}
+.locked .notice{font-size:12px}
+@media(min-width:761px){.docs{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-right:38px}.hero-actions .primary{min-width:166px}}
+@media(max-width:760px){
+ .shell{padding:15px 14px 108px}
+ .top{margin-bottom:20px}
+ .brand{font-size:19px}
+ .brand:after{font-size:8px;letter-spacing:1px}
+ .hero{min-height:0;padding:23px 20px;border-radius:22px;gap:18px}
+ .hero:after{right:-70px;top:-165px}
+ .hero h1{font-size:34px;letter-spacing:-1.5px}
+ .hero p{font-size:13px;max-width:280px}
+ .grid{gap:9px;margin-bottom:16px}
+ .stat{padding:14px 15px;border-radius:15px}
+ .stat strong{font-size:25px}
+ .panel{padding:16px;margin-top:14px;border-radius:18px}
+ .panelhead{align-items:flex-start}
+ .panelhead h2{font-size:16px}
+ .panelhead .status{font-size:10px}
+ .docs{gap:9px}
+ .doc{padding:12px;border-radius:15px}
+ .docicon{width:40px;height:40px;margin-bottom:11px}
+ .doc strong{font-size:13px}
+ .docfoot{gap:8px}
+ .docfoot span{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .docfoot .iconbtn{padding:7px 4px;font-size:10px}
+ .searchrow{gap:7px}
+ .searchrow .search{min-width:100%;flex-basis:100%}
+ .searchrow .secondary{flex:1;min-width:0;padding:9px 10px}
+ .filters{margin-right:-2px}
+ .bottom{padding-left:8px;padding-right:8px;gap:4px}
+ .bottom button{min-width:0;flex:1;padding:7px 4px}
+ .locked{margin:5vh auto;padding:15px}
+ .locked .panel{padding:23px}
+ .modal{padding:21px}
+}
+@media(max-width:360px){.docs{grid-template-columns:1fr}.hero h1{font-size:31px}.docfoot span{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
