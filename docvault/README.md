@@ -1,50 +1,28 @@
-# DocVault
+# Pixelorea — QR Code Studio
 
-**Your Documents. One Secure Place.**
+**Make it scannable.** A polished, mobile-friendly QR code creator built with React.
 
-DocVault is a mobile-first document organizer planned as an installable web app (PWA), with a path to an Android build.
+## What it does
+- Create QR codes for websites, plain text, Wi-Fi, email, contact cards (vCard), and phone numbers.
+- Customize foreground/background colors with presets or a color picker.
+- Adjust output size and quiet-zone margin.
+- Preview changes live and download a PNG.
+- Copy the encoded content.
+- Responsive layout for desktop and mobile.
 
-## Product goals
-- Organize personal, education, finance, and vehicle documents.
-- Scan documents and save them as PDFs.
-- Search, preview, rename, and export files.
-- Set expiry reminders for licences, insurance, passports, and other time-sensitive records.
-- Work offline where supported.
-- Protect sensitive files with encryption and an app lock.
+## Privacy and storage
+Pixelorea does not require registration, a backend, cloud sync, or document storage. QR generation happens in the browser. Your QR content is not sent to a Pixelorea server. The app does not save a history of your QR content.
 
-## Initial project structure
+## Tech
+- React 18 (browser build)
+- QRCode.js
+- HTML, CSS, JavaScript
+- Hosted as a static GitHub Pages project
 
-```
-docvault/
-  README.md
-  index.html
-  manifest.webmanifest
-  service-worker.js
-  assets/
-    icons/
-    images/
-  src/
-    app/
-    components/
-    pages/
-    services/
-    styles/
-    utils/
-```
+The app loads its React and QR generation libraries from public CDNs, so an internet connection is required to load the app. Once loaded, QR generation runs locally in the browser.
 
-## Security principles
-- Do not upload documents to a server by default.
-- Encrypt sensitive data at rest; do not treat browser storage alone as secure.
-- Never store PINs or encryption keys in plain text.
-- Make backup/export behavior explicit to the user.
-- Clearly explain browser/device limitations for biometric authentication and offline storage.
+## Run
+Open `index.html` through a static web server or GitHub Pages. No build step or backend is required.
 
-## Build phases
-1. Responsive app shell, navigation, dashboard, and document categories.
-2. Local document import, preview, search, and organization.
-3. Scanner/PDF workflow and expiry reminders.
-4. Offline PWA installation and app icons.
-5. Security review, accessibility, testing, and Android packaging.
-
-## Status
-Initial browser-based PWA prototype is implemented in `index.html`. Current features: local encrypted PDF/image storage, passphrase unlock, category filters, search, favourites, rename/download/open/delete controls, five-minute inactivity lock, camera capture, single-image-to-PDF conversion, expiry dashboard and optional browser notifications while the app is open, encrypted JSON backup export/import for the same vault, and offline service-worker caching.\n\n**Prototype limitations:** data stays in the current browser profile; clearing site data can erase documents. Backup import currently requires the same vault metadata, so cross-device migration is not yet supported. Expiry notifications are checked when the app is open; they are not guaranteed background alarms. Camera scanning captures an image and can convert one image into a PDF; OCR and multi-page PDF scanning are not included yet. The passphrase cannot be recovered. This is not an official document wallet and should be security-reviewed before storing highly sensitive records.
+## Notes
+Always scan-test a downloaded QR code before printing or publishing it. Avoid low-contrast color combinations and very long payloads.
