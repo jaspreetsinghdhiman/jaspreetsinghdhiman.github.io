@@ -1,0 +1,11 @@
+{
+  "name": "Pixelorea — Designer's Creative Toolkit",
+  "short_name": "Pixelorea",
+  "description": "Color, gradients, typography, CSS effects, UI playground and image tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#f7f7fb",
+  "icons": [{"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
