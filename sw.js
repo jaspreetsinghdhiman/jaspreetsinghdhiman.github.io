@@ -3,7 +3,7 @@
  * Only portfolio routes are cached; Punjab Roots/Heritage sub-sites are excluded.
  */
 const CACHE_PREFIX = 'jaspreet-portfolio';
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = CACHE_PREFIX + '-' + CACHE_VERSION;
 const OFFLINE_URL = '/offline.html';
 const MAX_ASSET_ENTRIES = 80;
@@ -28,7 +28,9 @@ self.addEventListener('activate', (event) => {
 
 function isPortfolioPath(pathname) {
   return !pathname.startsWith('/punjab-roots/') &&
-         !pathname.startsWith('/punjab-heritage/');
+         !pathname.startsWith('/punjab-heritage/') &&
+         !pathname.startsWith('/pixelorea/') &&
+         !pathname.startsWith('/docvault/');
 }
 
 async function trimAssetCache(cache) {
