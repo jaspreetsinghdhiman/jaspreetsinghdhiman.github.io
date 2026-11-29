@@ -282,7 +282,7 @@ body{background:radial-gradient(ellipse at 82% -12%,#e4ebff 0,transparent 34%),l
 }
 @media(prefers-reduced-motion:reduce){.stat,.doc,.chip,.bottom button{transition:none}}
 
-</style>
+\n/* Tap-target reliability for mobile navigation and document menus */\n.bottom{z-index:30;pointer-events:auto;isolation:isolate}.bottom button{position:relative;z-index:1;touch-action:manipulation;pointer-events:auto}.doc{position:relative}.doc-more,.doc-menu,.doc-menu button{pointer-events:auto;touch-action:manipulation}.doc-menu[hidden]{display:none!important}.doc-menu:not([hidden]){display:grid;pointer-events:auto}\n</style>
 </head>
 <body>
 <div id="lockscreen" class="locked"><div class="panel"><div class="logo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8h8l4 4V20H6z"/><path d="M14 3.8V8h4M9 12h6M9 16h6"/></svg></div><div class="eyebrow" style="margin-top:20px">Private document space</div><h1 id="lockTitle">Create your vault</h1><p id="lockText">Choose a strong passphrase. Create your local DocVault account to protect files on this device.</p><div id="registerFields">
@@ -407,7 +407,7 @@ $('#settingsBtn').onclick=()=>{closeProfileMenu();syncProfile();$('#settingsMess
 $('#closeSettingsBtn').onclick=()=>animateLayer($('#settingsModal'),false);
 $('#settingsForm').onsubmit=e=>{e.preventDefault();const name=$('#settingsName').value.trim();if(name.length<2){$('#settingsMessage').textContent='Please enter at least 2 characters.';return}const meta=JSON.parse(localStorage.getItem('docvault-meta')||'{}');meta.name=name;localStorage.setItem('docvault-meta',JSON.stringify(meta));syncProfile();scheduleCloudBackup();$('#settingsMessage').textContent='Profile saved on this device.';setTimeout(()=>animateLayer($('#settingsModal'),false),650)};
 $('#profileLogoutBtn').onclick=()=>$('#lockBtn').click();$('#connectDropboxBtn').onclick=async()=>{try{const appKey=$('#dropboxAppKey').value.trim();if(!appKey)throw new Error('Enter your Dropbox App key first.');localStorage.setItem('docvault-dropbox-app-key',appKey);await beginDropboxConnect('sync')}catch(e){cloudStatus(e.message,'error')}};$('#disconnectDropboxBtn').onclick=()=>{localStorage.removeItem('docvault-dropbox-token');syncDropboxControls()};$('#restoreCloudFromLock').onclick=async()=>{try{if(!localStorage.getItem('docvault-dropbox-token')){await beginDropboxConnect('restore');return}await restoreCloudBackup()}catch(e){$('#lockError').textContent=e.message||'Could not connect to Dropbox.'}};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProfileMenu();document.querySelectorAll('.overlay.show').forEach(el=>animateLayer(el,false))}});$('#nav').onclick=e=>{const b=e.target.closest('[data-nav]');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='add')modal(true);if(b.dataset.nav==='search')$('#search').focus();if(b.dataset.nav==='notifications'){const panel=$('#notificationSettingsPanel');panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'center'})}else if(b.dataset.nav==='vault'){window.scrollTo({top:0,behavior:'smooth'});$('#notificationSettingsPanel').classList.add('hidden')}else if(b.dataset.nav==='search')$('#notificationSettingsPanel').classList.add('hidden');else if(b.dataset.nav==='add')$('#notificationSettingsPanel').classList.add('hidden')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProfileMenu();document.querySelectorAll('.overlay.show').forEach(el=>animateLayer(el,false));document.querySelectorAll('.doc-menu').forEach(m=>m.hidden=true);document.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'))}});
 $('#scanBtn').onclick=()=>$('#cameraFile').click();$('#cameraFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#docFile').files=e.target.files;$('#docName').value=$('#docName').value||('Scanned document '+new Date().toLocaleDateString());$('#formError').textContent='Camera image selected. Choose “Convert scan to PDF” or save as an image.';$('#scanPdfBtn').hidden=false};
 $('#scanPdfBtn').onclick=async()=>{const f=$('#docFile').files[0];if(!f||!f.type.startsWith('image/')){ $('#formError').textContent='Please capture or choose an image first.';return}try{const pdf=await imageToPDF(f);const converted=new File([pdf],($('#docName').value.trim()||'Scanned document')+'.pdf',{type:'application/pdf'});const dt=new DataTransfer();dt.items.add(converted);$('#docFile').files=dt.files;$('#formError').textContent='PDF ready. Press Encrypt & save to store it securely.';$('#scanPdfBtn').hidden=true}catch(err){$('#formError').textContent='Could not create PDF from this image on this device.'}};
 $('#docForm').onsubmit=async e=>{e.preventDefault();const f=$('#docFile').files[0];if(!f){$('#formError').textContent='Please choose a PDF or image file first.';return}if(f.size>15*1024*1024){$('#formError').textContent='Maximum file size is 15 MB.';return}const saveBtn=e.target.querySelector('button[type="submit"]'),name=$('#docName').value.trim()||f.name.replace(/\.[^.]+$/,'').slice(0,80)||'Document';try{saveBtn.disabled=true;saveBtn.textContent='Encrypting…';$('#formError').textContent='Encrypting and saving securely…';if(!key)throw new Error('Your vault is locked. Please reload and sign in again.');if(!db)await openDB();const bytes=await f.arrayBuffer(),cipher=await encryptBytes(bytes),record={id:(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')),name,category:$('#docCategory').value,expiry:$('#docExpiry').value,type:f.type||'application/octet-stream',size:f.size,iv:cipher.iv,data:cipher.data,created:new Date().toISOString()};await put(record);items=await all();e.target.reset();modal(false);$('#formError').textContent='';render()}catch(err){console.error('DocVault save failed:',err);const reason=err?.name==='QuotaExceededError'?'This device is low on storage. Try a smaller file or free some device storage.':err?.name==='DataCloneError'?'This browser could not store the encrypted file. Update Chrome and try again.':err?.name==='InvalidStateError'?'Document storage was interrupted. Close other DocVault tabs and reopen the app.':(err?.message||'Unknown storage error');$('#formError').textContent='Could not save: '+reason}finally{saveBtn.disabled=false;saveBtn.textContent='Encrypt & save'}};
@@ -441,13 +441,49 @@ let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preve
 $('#importBtn').onclick=()=>$('#backupFile').click();$('#backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const backup=JSON.parse(await file.text());if(backup.format==='DocVault encrypted backup v2'){const pass=prompt('Enter the original DocVault password to decrypt and restore this backup:');if(pass===null)return;if(pass.length<8)throw new Error('Enter the original vault password.');const ok=await restoreEncryptedBackup(backup,pass);if(!ok)return;items=await all();setAccountMode();if(key){key=null;await clearSession()}$('#app').classList.add('hidden');$('#nav').classList.add('hidden');$('#lockscreen').classList.remove('hidden');$('#lockError').textContent='Encrypted backup restored. Sign in with your original password to open your documents.';alert('Backup restored successfully. Sign in using your original DocVault password.')}else if(backup.format==='DocVault encrypted backup v1'&&Array.isArray(backup.records)&&backup.vaultMeta&&backup.vaultMeta===localStorage.getItem('docvault-meta')){const existing=new Set((await all()).map(x=>x.id));let added=0;for(const item of backup.records){if(!item.id||!item.iv||!item.data||!item.name||!Number.isFinite(item.size))continue;if(!existing.has(item.id)){await put(item);added++}}items=await all();render();alert(added+' encrypted document(s) restored from legacy backup.')}else throw new Error('This backup is not valid for the current vault.')}catch(err){alert(err.message||'Could not import this backup. Please select a valid DocVault backup.')}finally{e.target.value=''}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 
-// One delegated handler keeps every card compact and supports newly rendered cards.
-$('#docs').addEventListener('click',async e=>{
- const toggle=e.target.closest('[data-menu-toggle]');
- if(toggle){e.stopPropagation();const id=toggle.dataset.menuToggle,menu=$('[data-doc-menu="'+CSS.escape(id)+'"]'),wasOpen=menu&&!menu.hidden;document.querySelectorAll('.doc-menu').forEach(m=>m.hidden=true);document.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));if(menu&&!wasOpen){menu.hidden=false;toggle.setAttribute('aria-expanded','true')}return}
- const action=e.target.closest('[data-doc-action]');if(!action)return;e.stopPropagation();const id=action.dataset.id;document.querySelectorAll('.doc-menu').forEach(m=>m.hidden=true);document.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
- if(action.dataset.docAction==='open')view(id);else if(action.dataset.docAction==='rename')renameDoc(id);else if(action.dataset.docAction==='download')downloadDoc(id);else if(action.dataset.docAction==='favorite')toggleFavorite(id);else if(action.dataset.docAction==='delete')removeDoc(id);
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.doc-menu')&&!e.target.closest('[data-menu-toggle]')){document.querySelectorAll('.doc-menu').forEach(m=>m.hidden=true);document.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'))}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.doc-menu').forEach(m=>m.hidden=true);document.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'))}});
+// Robust capture-phase delegation: works for taps on icons, labels and dynamically rendered cards.
+document.addEventListener('click',async e=>{
+ const navButton=e.target.closest('#nav [data-nav]');
+ if(navButton){
+  e.preventDefault();e.stopPropagation();
+  const target=navButton.dataset.nav;
+  document.querySelectorAll('#nav [data-nav]').forEach(b=>b.classList.toggle('active',b===navButton));
+  const noticePanel=$('#notificationSettingsPanel');
+  if(target==='vault'){noticePanel.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+  else if(target==='search'){noticePanel.classList.add('hidden');$('#search').focus({preventScroll:true});$('#search').scrollIntoView({behavior:'smooth',block:'center'});}
+  else if(target==='add'){noticePanel.classList.add('hidden');modal(true);}
+  else if(target==='notifications'){noticePanel.classList.remove('hidden');noticePanel.scrollIntoView({behavior:'smooth',block:'center'});}
+  return;
+ }
+ const toggle=e.target.closest('#docs [data-menu-toggle]');
+ if(toggle){
+  e.preventDefault();e.stopPropagation();
+  const id=toggle.dataset.menuToggle;
+  const menu=Array.from(document.querySelectorAll('#docs [data-doc-menu]')).find(m=>m.dataset.docMenu===id);
+  const shouldOpen=!!menu&&menu.hidden;
+  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
+  document.querySelectorAll('#docs [data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(shouldOpen){menu.hidden=false;toggle.setAttribute('aria-expanded','true');}
+  return;
+ }
+ const action=e.target.closest('#docs [data-doc-action]');
+ if(action){
+  e.preventDefault();e.stopPropagation();
+  const id=action.dataset.id,kind=action.dataset.docAction;
+  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
+  document.querySelectorAll('#docs [data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  try{
+   if(kind==='open')await view(id);
+   else if(kind==='rename')await renameDoc(id);
+   else if(kind==='download')await downloadDoc(id);
+   else if(kind==='favorite')await toggleFavorite(id);
+   else if(kind==='delete')await removeDoc(id);
+  }catch(err){console.error('DocVault menu action failed:',err);alert(err?.message||'That action could not be completed.');}
+  return;
+ }
+ if(!e.target.closest('#docs .doc-menu')) {
+  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
+  document.querySelectorAll('#docs [data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+ }
+},true);
 </script></body></html>
