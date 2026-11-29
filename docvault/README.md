@@ -1,28 +1,21 @@
-# Pixelorea — QR Code Studio
+# Pixelorea — Designer's Creative Toolkit
 
-**Make it scannable.** A polished, mobile-friendly QR code creator built with React.
+A React-based creative workspace for designers and frontend developers.
 
-## What it does
-- Create QR codes for websites, plain text, Wi-Fi, email, contact cards (vCard), and phone numbers.
-- Customize foreground/background colors with presets or a color picker.
-- Adjust output size and quiet-zone margin.
-- Preview changes live and download a PNG.
-- Copy the encoded content.
-- Responsive layout for desktop and mobile.
+## Tools
+- **Color Studio:** generate palettes by hue, adjust color count, make custom combinations and copy HEX values.
+- **Gradient Lab:** customize two colors and angle, preview the result, copy or download CSS.
+- **Typography Studio:** choose a font, base size and scale ratio; preview a seven-step type scale and export CSS.
+- **CSS Effects Lab:** tune box shadows, glassmorphism and border radius with live previews and copyable CSS.
+- **UI Playground:** preview button styles and cards, then export starter component CSS.
+- **Image Tools:** resize and compress an image locally to JPEG (max 1600px, 86% quality).
+- **Export Studio:** export design tokens as CSS or JSON.
 
-## Privacy and storage
-Pixelorea does not require registration, a backend, cloud sync, or document storage. QR generation happens in the browser. Your QR content is not sent to a Pixelorea server. The app does not save a history of your QR content.
+## Technology
+React 18, HTML, CSS, JavaScript, browser Canvas image processing. Hosted as a static GitHub Pages app.
 
-## Tech
-- React 18 (browser build)
-- QRCode.js
-- HTML, CSS, JavaScript
-- Hosted as a static GitHub Pages project
-
-The app loads its React and QR generation libraries from public CDNs, so an internet connection is required to load the app. Once loaded, QR generation runs locally in the browser.
+## Privacy
+No account, backend, cloud sync or database. Settings stay in the active browser session. Images are processed locally and are not uploaded. Export work you want to keep.
 
 ## Run
-Open `index.html` through a static web server or GitHub Pages. No build step or backend is required.
-
-## Notes
-Always scan-test a downloaded QR code before printing or publishing it. Avoid low-contrast color combinations and very long payloads.
+Open `index.html` on a static web server or GitHub Pages. React and Babel are loaded from public CDNs, so internet access is required to load the app.
