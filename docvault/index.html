@@ -84,6 +84,7 @@ const p=$('#passphrase').value;
 if(!window.isSecureContext||!crypto?.subtle||!window.indexedDB)throw new Error('secure');
 let raw=localStorage.getItem('docvault-meta'),meta=raw?JSON.parse(raw):null;
 if(p.length<8)throw new Error('Password must contain at least 8 characters.');
+const justRegistered=!meta;
 if(!meta){
 const name=$('#accountName').value.trim(),email=$('#accountEmail').value.trim(),confirm=$('#confirmPassword').value;
 if(name.length<2)throw new Error('Please enter your name (at least 2 characters).');
@@ -94,7 +95,7 @@ const salt=crypto.getRandomValues(new Uint8Array(16));
 key=await derive(p,salt);
 const check=await encryptBytes(enc.encode('docvault-ok'));
 meta={salt:b64(salt),check,email:email.toLowerCase(),name,created:new Date().toISOString(),accountType:'local'};
-localStorage.setItem('docvault-meta',JSON.stringify(meta));await saveSession();
+localStorage.setItem('docvault-meta',JSON.stringify(meta));
 }else{
 if(meta.deviceMode)throw new Error('This browser already has a direct-open vault. Reload DocVault to continue.');
 await openDB();
@@ -103,6 +104,7 @@ key=await derive(p,un64(meta.salt));
 const check=dec.decode(await decryptBytes(meta.check));
 if(check!=='docvault-ok')throw new Error('Wrong passphrase');await saveSession();
 }
+if(justRegistered){key=null;$('#passphrase').value='';$('#confirmPassword').value='';setAccountMode();$('#lockError').textContent='Account created successfully. Please sign in with your new password.';return}
 items=await all();
 $('#lockscreen').classList.add('hidden');$('#app').classList.remove('hidden');$('#nav').classList.remove('hidden');render();
 }catch(e){key=null;const msg=e?.message||'';$('#lockError').textContent=msg==='secure'?'This browser does not support secure encryption. Open the HTTPS link in an updated Chrome browser.':msg==='Wrong passphrase'||msg==='Wrong account'||e?.name==='OperationError'?'Incorrect password or email for this existing vault. Use the original password; encrypted files are not erased.':msg||'Account could not be created. Check browser storage permission and try again ('+(e?.name||'error')+').';}}
