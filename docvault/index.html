@@ -282,7 +282,13 @@ body{background:radial-gradient(ellipse at 82% -12%,#e4ebff 0,transparent 34%),l
 }
 @media(prefers-reduced-motion:reduce){.stat,.doc,.chip,.bottom button{transition:none}}
 
-\n/* Tap-target reliability for mobile navigation and document menus */\n.bottom{z-index:30;pointer-events:auto;isolation:isolate}.bottom button{position:relative;z-index:1;touch-action:manipulation;pointer-events:auto}.doc{position:relative}.doc-more,.doc-menu,.doc-menu button{pointer-events:auto;touch-action:manipulation}.doc-menu[hidden]{display:none!important}.doc-menu:not([hidden]){display:grid;pointer-events:auto}\n</style>
+\n/* Tap-target reliability for mobile navigation and document menus */\n.bottom{z-index:30;pointer-events:auto;isolation:isolate}.bottom button{position:relative;z-index:1;touch-action:manipulation;pointer-events:auto}.doc{position:relative}.doc-more,.doc-menu,.doc-menu button{pointer-events:auto;touch-action:manipulation}.doc-menu[hidden]{display:none!important}.doc-menu:not([hidden]){display:grid;pointer-events:auto}\n
+/* v37: keep document action menus outside the card clipping area */
+.doc{overflow:visible}
+.doc-preview{overflow:hidden}
+.doc-menu{z-index:50}
+#nav{z-index:100}
+</style>
 </head>
 <body>
 <div id="lockscreen" class="locked"><div class="panel"><div class="logo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8h8l4 4V20H6z"/><path d="M14 3.8V8h4M9 12h6M9 16h6"/></svg></div><div class="eyebrow" style="margin-top:20px">Private document space</div><h1 id="lockTitle">Create your vault</h1><p id="lockText">Choose a strong passphrase. Create your local DocVault account to protect files on this device.</p><div id="registerFields">
@@ -441,57 +447,85 @@ let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preve
 $('#importBtn').onclick=()=>$('#backupFile').click();$('#backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const backup=JSON.parse(await file.text());if(backup.format==='DocVault encrypted backup v2'){const pass=prompt('Enter the original DocVault password to decrypt and restore this backup:');if(pass===null)return;if(pass.length<8)throw new Error('Enter the original vault password.');const ok=await restoreEncryptedBackup(backup,pass);if(!ok)return;items=await all();setAccountMode();if(key){key=null;await clearSession()}$('#app').classList.add('hidden');$('#nav').classList.add('hidden');$('#lockscreen').classList.remove('hidden');$('#lockError').textContent='Encrypted backup restored. Sign in with your original password to open your documents.';alert('Backup restored successfully. Sign in using your original DocVault password.')}else if(backup.format==='DocVault encrypted backup v1'&&Array.isArray(backup.records)&&backup.vaultMeta&&backup.vaultMeta===localStorage.getItem('docvault-meta')){const existing=new Set((await all()).map(x=>x.id));let added=0;for(const item of backup.records){if(!item.id||!item.iv||!item.data||!item.name||!Number.isFinite(item.size))continue;if(!existing.has(item.id)){await put(item);added++}}items=await all();render();alert(added+' encrypted document(s) restored from legacy backup.')}else throw new Error('This backup is not valid for the current vault.')}catch(err){alert(err.message||'Could not import this backup. Please select a valid DocVault backup.')}finally{e.target.value=''}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 
-// Capture-phase controls: handle taps before nested SVGs or other listeners can swallow them.
-document.addEventListener('click',async function(e){
- const navButton=e.target.closest('#nav button[data-nav]');
- if(navButton){
-  e.preventDefault();e.stopImmediatePropagation();
-  const target=navButton.dataset.nav;
-  document.querySelectorAll('#nav button[data-nav]').forEach(b=>b.classList.toggle('active',b===navButton));
-  if(target==='vault'){
-   $('#notificationSettingsPanel').classList.add('hidden');
-   $('#expiryPanel').scrollIntoView({behavior:'smooth',block:'start'});
-  }else if(target==='search'){
-   $('#notificationSettingsPanel').classList.add('hidden');
-   $('#search').scrollIntoView({behavior:'smooth',block:'center'});
-   setTimeout(()=>$('#search').focus({preventScroll:true}),180);
-  }else if(target==='add'){
-   $('#notificationSettingsPanel').classList.add('hidden');modal(true);
-  }else if(target==='notifications'){
-   $('#notificationSettingsPanel').classList.remove('hidden');
-   $('#notificationSettingsPanel').scrollIntoView({behavior:'smooth',block:'center'});
-  }
-  return;
- }
- const more=e.target.closest('#docs button[data-menu-toggle]');
- if(more){
-  e.preventDefault();e.stopImmediatePropagation();
-  const id=more.getAttribute('data-menu-toggle');
-  const menu=Array.from(document.querySelectorAll('#docs .doc-menu')).find(m=>m.getAttribute('data-doc-menu')===id);
-  if(!menu){console.error('DocVault: menu not found for document',id);return;}
-  const shouldOpen=menu.hidden;
-  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
-  document.querySelectorAll('#docs button[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
-  menu.hidden=!shouldOpen;more.setAttribute('aria-expanded',String(shouldOpen));
-  return;
- }
- const action=e.target.closest('#docs button[data-doc-action]');
- if(action){
-  e.preventDefault();e.stopImmediatePropagation();
-  const id=action.getAttribute('data-id'),kind=action.getAttribute('data-doc-action');
-  document.querySelectorAll('#docs .doc-menu').forEach(m=>m.hidden=true);
-  document.querySelectorAll('#docs button[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
-  try{
-   switch(kind){
-    case 'open': await view(id); break;
-    case 'rename': await renameDoc(id); break;
-    case 'download': await downloadDoc(id); break;
-    case 'favorite': await toggleFavorite(id); break;
-    case 'delete': await removeDoc(id); break;
-    default: console.warn('Unknown DocVault action',kind);
-   }
-  }catch(err){console.error('DocVault document action failed',err);alert(err?.message||'Could not complete this action.');}
- }
-},true);
-
+</script><script>
+/* DocVault v37: isolated controls, independent of the main app initialisation */
+(function(){
+  const $ = (selector) => document.querySelector(selector);
+  const closeProfile = () => {
+    const menu = $('#profileMenu'), button = $('#profileBtn');
+    if (!menu || !button) return;
+    menu.classList.remove('is-open');
+    button.setAttribute('aria-expanded','false');
+    setTimeout(() => { if (!menu.classList.contains('is-open')) menu.classList.add('hidden'); }, 200);
+  };
+  const openProfile = () => {
+    const menu = $('#profileMenu'), button = $('#profileBtn');
+    if (!menu || !button) return;
+    const open = menu.classList.contains('hidden');
+    if (open) {
+      menu.classList.remove('hidden');
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+    } else closeProfile();
+    button.setAttribute('aria-expanded', String(open));
+  };
+  document.addEventListener('click', async function(event){
+    const el = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!el) return;
+    const nav = el.closest('#nav button[data-nav]');
+    if (nav) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      document.querySelectorAll('#nav button[data-nav]').forEach(b => b.classList.toggle('active', b === nav));
+      const panel = $('#notificationSettingsPanel');
+      if (nav.dataset.nav !== 'notifications' && panel) panel.classList.add('hidden');
+      if (nav.dataset.nav === 'vault') $('#expiryPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+      if (nav.dataset.nav === 'search') { $('#search')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(() => $('#search')?.focus({preventScroll:true}),180); }
+      if (nav.dataset.nav === 'add' && typeof modal === 'function') modal(true);
+      if (nav.dataset.nav === 'notifications' && panel) { panel.classList.remove('hidden'); panel.scrollIntoView({behavior:'smooth',block:'center'}); }
+      return;
+    }
+    const more = el.closest('#docs button[data-menu-toggle]');
+    if (more) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const id = more.getAttribute('data-menu-toggle');
+      const menu = Array.from(document.querySelectorAll('#docs .doc-menu')).find(m => m.getAttribute('data-doc-menu') === id);
+      if (!menu) return;
+      const willOpen = menu.hidden;
+      document.querySelectorAll('#docs .doc-menu').forEach(m => m.hidden = true);
+      document.querySelectorAll('#docs button[data-menu-toggle]').forEach(b => b.setAttribute('aria-expanded','false'));
+      menu.hidden = !willOpen;
+      more.setAttribute('aria-expanded', String(willOpen));
+      return;
+    }
+    const action = el.closest('#docs button[data-doc-action]');
+    if (action) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const id = action.dataset.id, kind = action.dataset.docAction;
+      document.querySelectorAll('#docs .doc-menu').forEach(m => m.hidden = true);
+      document.querySelectorAll('#docs button[data-menu-toggle]').forEach(b => b.setAttribute('aria-expanded','false'));
+      try {
+        if (kind === 'open') await view(id);
+        else if (kind === 'rename') await renameDoc(id);
+        else if (kind === 'download') await downloadDoc(id);
+        else if (kind === 'favorite') await toggleFavorite(id);
+        else if (kind === 'delete') await removeDoc(id);
+      } catch (error) { console.error('DocVault action failed', error); alert(error?.message || 'Could not complete this action.'); }
+      return;
+    }
+    if (el.closest('#profileBtn')) {
+      event.preventDefault(); event.stopImmediatePropagation(); openProfile(); return;
+    }
+    if (el.closest('#settingsBtn')) {
+      event.preventDefault(); event.stopImmediatePropagation(); closeProfile();
+      try { if (typeof syncProfile === 'function') syncProfile(); } catch (_) {}
+      const layer = $('#settingsModal');
+      if (typeof animateLayer === 'function') animateLayer(layer, true);
+      else if (layer) { layer.classList.add('show','is-visible'); layer.setAttribute('aria-hidden','false'); }
+      return;
+    }
+    if (el.closest('#profileLogoutBtn')) {
+      event.preventDefault(); event.stopImmediatePropagation(); $('#lockBtn')?.click(); return;
+    }
+    if (!el.closest('.profile-area')) closeProfile();
+  }, true);
+})();
 </script></body></html>
