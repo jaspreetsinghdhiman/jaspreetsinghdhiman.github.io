@@ -490,7 +490,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobileMenu.classLis
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const selected=b.dataset.jump;closeMobileMenu();setTool(selected)});
 render();
 
-/* Optional exit-intent feedback collection via FormSubmit */
+/* Optional exit-intent feedback via the visitor's email app (mailto). */
 const ratingOverlay=document.getElementById("pixeloreaRating");
 const ratingDialog=document.getElementById("pixeloreaRatingDialog");
 const ratingForm=document.getElementById("pixeloreaRatingForm");
@@ -529,8 +529,8 @@ ratingForm.addEventListener("submit",e=>{
     "Page: https://jaspreetsinghdhiman.github.io/pixelorea/"
   ].join("\n");
   const mailto="mailto:jassp708737@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  ratingDialog.classList.add("sent");
-  ratingSubmit.disabled=false;
+  const note=ratingForm.querySelector(".rating-note");
+  note.textContent="Opening your email app with the rating details. If it does not open, check that an email app is configured on your device. You must tap Send to submit.";
   window.location.href=mailto;
 });
 document.addEventListener("pointerdown",()=>{ratingInteracted=true},{once:true,passive:true});
