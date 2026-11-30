@@ -6,8 +6,7 @@ A responsive, browser-based creative workspace for designers and frontend develo
 - Color Studio — harmonious palettes, custom colors and HEX copy.
 - Gradient Lab — linear, radial, conic and repeating gradients, editable color stops, presets and CSS export.
 - Typography Studio — font previews and type scales.
-- CSS Effects Lab — hover states, gradient borders and text, glass surfaces, neon glow, transforms, clip paths, filters and layered shadows.
-- Advanced CSS Lab — hover states, gradient borders, gradient text, glass surfaces, neon glow, animated gradients, transforms, clip-path, filters and layered shadows. Every effect has controls, a live preview and generated CSS.
+- CSS Effects Lab — interactive controls, live previews and generated CSS for hover states, gradient borders and text, glass surfaces, neon glow, transforms, clip paths, filters and layered shadows.
 - UI Playground — live button styling with configurable colors, radius, padding, shadows and hover motion.
 - Layout Studio — responsive CSS Grid and Flexbox layouts with device previews.
 - Animation Studio — motion presets, timing, easing and CSS keyframe export.
