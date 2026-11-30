@@ -301,11 +301,11 @@ body{background:radial-gradient(ellipse at 12% 0%,#f0edff 0,transparent 36%),rad
   .mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
   .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
   .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
-  .mobile-nav{display:none;position:fixed;top:58px;left:12px;right:12px;z-index:11;max-height:calc(100dvh - 76px);overflow:auto;padding:14px;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));background:rgba(255,255,255,.98);border:1px solid #ece8f5;border-radius:18px;box-shadow:0 20px 55px #29234b20;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overscroll-behavior:contain}
-  .mobile-nav.open{display:grid;animation:mobileMenuIn .2s ease-out both}
-  .mobile-nav button{min-height:48px;justify-content:flex-start;gap:9px;padding:11px 12px;border-radius:12px;font-size:12px;font-weight:750;color:#55536a;background:#faf9fd;border:1px solid #efedf5;transition:background .18s,border-color .18s,color .18s,transform .18s}
-  .mobile-nav button:active{transform:scale(.98)}
-  .mobile-nav button.active{background:#f1edff;color:#7054df;border-color:#d7ceff;box-shadow:inset 3px 0 #9b83f5}
+  .mobile-nav{display:none;position:fixed;top:68px;left:14px;right:14px;z-index:11;max-height:calc(100dvh - 88px);overflow:auto;padding:16px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;background:rgba(255,255,255,.985);border:1px solid #e9e4f3;border-radius:22px;box-shadow:0 22px 60px #29234b22;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overscroll-behavior:contain;scrollbar-width:thin}
+  .mobile-nav.open{display:grid;animation:mobileMenuIn .22s cubic-bezier(.2,.75,.25,1) both}
+  .mobile-nav button{min-width:0;min-height:52px;justify-content:flex-start;gap:10px;padding:12px 13px;border-radius:14px;font-size:12px;font-weight:750;line-height:1.25;color:#55536a;background:#faf9fd;border:1px solid #efedf5;box-shadow:0 2px 5px #29234b05;transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s}
+  .mobile-nav button:active{transform:scale(.975)}
+  .mobile-nav button.active{background:#f1edff;color:#7054df;border-color:#d7ceff;box-shadow:inset 3px 0 #9b83f5,0 3px 10px #7659e812}
   .mobile-nav .ui-icon{width:18px;height:18px;flex:0 0 18px}
 }
 @keyframes mobileMenuIn{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
