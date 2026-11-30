@@ -265,6 +265,32 @@ body{background:radial-gradient(ellipse at 12% 0%,#f0edff 0,transparent 36%),rad
 @keyframes ui-spin{to{transform:rotate(360deg)}}
 @media(max-width:680px){.layout-demo{gap:7px;padding:8px;min-height:150px}.layout-tile{min-height:58px}.component-stage{padding:12px;gap:10px}.motion-stage{min-height:155px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs .tab{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.layout-frame,.layout-demo{transition:none}.component-stage .ui-loader{animation:none}}
+
+/* Pixelorea experience rating */
+.rating-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#17152b80;backdrop-filter:blur(7px)}
+.rating-overlay.open{display:flex;animation:ratingFade .22s ease}
+.rating-dialog{position:relative;width:min(100%,430px);padding:28px;border:1px solid #ece9f7;border-radius:22px;background:#fff;box-shadow:0 28px 90px #17132f35;text-align:center;animation:ratingPop .28s cubic-bezier(.2,.8,.2,1)}
+.rating-close{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#f4f2fa;color:#777;display:grid;place-items:center;font-size:20px}
+.rating-spark{width:48px;height:48px;margin:0 auto 13px;border-radius:16px;display:grid;place-items:center;background:#f1edff;color:#7659e8;font-size:24px}
+.rating-dialog h2{margin:0;color:#211e38;font-size:23px;letter-spacing:-.7px}
+.rating-dialog>p{margin:7px 0 19px;color:#858398;font-size:13px}
+.rating-stars{display:flex;justify-content:center;gap:8px;margin:5px 0 10px}
+.rating-star{padding:3px;border:0;background:transparent;color:#d8d6e2;font-size:34px;line-height:1;transition:transform .16s,color .16s}
+.rating-star.active,.rating-star:hover{color:#f3ad37}
+.rating-star:hover{transform:scale(1.12)}
+.rating-label{min-height:20px;color:#77748d;font-size:11px;margin-bottom:14px}
+.rating-feedback{width:100%;min-height:86px;resize:vertical;padding:12px 13px;border:1px solid #e8e6f0;border-radius:11px;background:#fcfbff;color:#29263e;font:13px/1.5 inherit;outline:none}
+.rating-feedback:focus{border-color:#aa98f3;box-shadow:0 0 0 3px #7659e815}
+.rating-submit{width:100%;margin-top:13px;padding:12px 16px;border:0;border-radius:11px;background:linear-gradient(110deg,#7659e8,#9b82f5);color:white;font-size:13px;font-weight:800;box-shadow:0 7px 18px #7659e82b}
+.rating-submit:disabled{opacity:.65;cursor:wait}
+.rating-note{margin-top:11px;color:#a09eae;font-size:10px}
+.rating-success{display:none;padding:12px 0 4px;color:#21845e;font-size:14px;font-weight:700}
+.rating-dialog.sent .rating-form{display:none}.rating-dialog.sent .rating-success{display:block}
+@keyframes ratingFade{from{opacity:0}to{opacity:1}}
+@keyframes ratingPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.rating-dialog{padding:25px 20px 22px;border-radius:19px}.rating-dialog h2{font-size:21px}.rating-star{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.rating-overlay.open,.rating-dialog{animation:none}.rating-star{transition:none}}
+
 </style></head><body>
 <div class="app"><aside><div class="brand"><div class="mark"><svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 24.6 15.4 36.5 20l-11.9 4.6L20 36.5l-4.6-11.9L3.5 20l11.9-4.6L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="20" cy="20" r="4.1" fill="currentColor"/><path d="M20 11v5M29 20h-5M20 29v-5M11 20h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div>pixel<span>orea</span></div></div><div class="navlabel">CREATIVE WORKSPACE</div><nav class="nav" id="nav"><button class="active" data-tool="colors"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Color Studio</span></button><button data-tool="gradient"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 5l4 7 4 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gradient Lab</span></button><button data-tool="type"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M8 20h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Typography Studio</span></button><button data-tool="effects"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CSS Effects Lab</span></button><button data-tool="play"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UI Playground</span></button><button data-tool="images"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M9 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Image Tools</span></button><button data-tool="layout"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Layout Studio</span></button><button data-tool="animation"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 8.5 13l3 3L20 7.5M14 7h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Animation Studio</span></button><button data-tool="components"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="8" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 14h6M15 17h6M15 20h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Component Library</span></button><button data-tool="export"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19v2h16v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Export Studio</span></button></nav><div class="asidefoot">Made for people who love good interfaces.<br>Local-first · No account</div></aside>
 <main class="main"><header class="top"><div class="mobilebrand"><div class="mark"><svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 24.6 15.4 36.5 20l-11.9 4.6L20 36.5l-4.6-11.9L3.5 20l11.9-4.6L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="20" cy="20" r="4.1" fill="currentColor"/><path d="M20 11v5M29 20h-5M20 29v-5M11 20h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>pixel<span style="color:#7659e8">orea</span></div><div class="crumb">Creative workspace / <b id="crumb">Color Studio</b></div></header><div class="mobile-nav" id="mobileNav"><button data-mobile="colors"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Color</span></button><button data-mobile="gradient"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 5l4 7 4 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gradient</span></button><button data-mobile="type"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M8 20h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Type</span></button><button data-mobile="effects"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Effects</span></button><button data-mobile="play"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Play</span></button><button data-mobile="images"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M9 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Images</span></button><button data-mobile="layout"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Layout</span></button><button data-mobile="animation"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 8.5 13l3 3L20 7.5M14 7h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Motion</span></button><button data-mobile="components"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="8" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 14h6M15 17h6M15 20h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Components</span></button><button data-mobile="export"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19v2h16v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Export</span></button></div><div class="content"><div class="intro"><div><div class="eyebrow">DESIGN FASTER. CREATE BETTER.</div><h1 id="heading">Your creative toolkit.</h1><p>Everything you need to explore, refine and export your next design idea.</p></div><div class="tag">✦ &nbsp; No account · Just create</div></div><div class="layout"><section class="panel" id="workspace"></section><div class="sidecol"><section class="sidepanel"><h3>Jump into a tool</h3><div class="quick"><button data-jump="colors"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Color Studio</button><button data-jump="gradient"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 5l4 7 4 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Gradient Lab</button><button data-jump="type"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M8 20h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Typography</button><button data-jump="effects"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b>CSS Effects</button><button data-jump="play"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b>UI Playground</button><button data-jump="images"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M9 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Image Tools<button data-jump="layout"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></b>Layout Studio</button><button data-jump="animation"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 8.5 13l3 3L20 7.5M14 7h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Animation Studio</button><button data-jump="components"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="8" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 14h6M15 17h6M15 20h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></b>Component Library</button></div></section><section class="sidepanel"><h3>Quick design tip</h3><p>Keep your palette focused: one primary color, one supporting color and a neutral range can make a UI feel intentional.</p></section><section class="sidepanel"><h3>Privacy first</h3><p>Image processing runs locally in your browser. Nothing is uploaded to a server. Export anything you want to keep.</p></section></div></div><div class="footer">Pixelorea Creative Toolkit · Your files stay on your device.</div></div></main></div><div class="toast" id="toast"></div>
@@ -356,5 +382,64 @@ $id("componenttabs").onclick=e=>{let b=e.target.closest("[data-category]");if(!b
 
 function setTool(t){tool=t;render();window.scrollTo({top:0,behavior:"smooth"})}
 $("#nav").onclick=e=>{let b=e.target.closest("[data-tool]");if(b)setTool(b.dataset.tool)};$("#mobileNav").onclick=e=>{let b=e.target.closest("[data-mobile]");if(b)setTool(b.dataset.mobile)};document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>setTool(b.dataset.jump));render();
+
+/* Optional exit-intent feedback collection via FormSubmit */
+const ratingOverlay=document.getElementById("pixeloreaRating");
+const ratingDialog=document.getElementById("pixeloreaRatingDialog");
+const ratingForm=document.getElementById("pixeloreaRatingForm");
+const ratingStars=document.getElementById("pixeloreaRatingStars");
+const ratingValue=document.getElementById("pixeloreaRatingValue");
+const ratingLabel=document.getElementById("pixeloreaRatingLabel");
+const ratingSubmit=document.getElementById("pixeloreaRatingSubmit");
+let selectedRating=5, ratingInteracted=false, ratingOpened=false;
+const ratingLabels={1:"Needs work — thanks for being honest.",2:"Could be better — thanks for the feedback.",3:"Good — thanks for rating us!",4:"Great — glad you enjoyed it!",5:"Excellent — thank you!"};
+function openPixeloreaRating(){
+  if(ratingOpened||sessionStorage.getItem("pixeloreaRatingDismissed")||localStorage.getItem("pixeloreaRatingSent"))return;
+  ratingOpened=true;ratingOverlay.classList.add("open");ratingOverlay.setAttribute("aria-hidden","false");
+  setTimeout(()=>document.getElementById("pixeloreaRatingClose").focus(),80);
+}
+function closePixeloreaRating(){
+  ratingOverlay.classList.remove("open");ratingOverlay.setAttribute("aria-hidden","true");
+  sessionStorage.setItem("pixeloreaRatingDismissed","1");
+}
+document.getElementById("pixeloreaRatingClose").addEventListener("click",closePixeloreaRating);
+ratingOverlay.addEventListener("click",e=>{if(e.target===ratingOverlay)closePixeloreaRating()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ratingOverlay.classList.contains("open"))closePixeloreaRating()});
+ratingStars.addEventListener("click",e=>{
+  const b=e.target.closest("[data-star]");if(!b)return;
+  selectedRating=Number(b.dataset.star);ratingValue.value=selectedRating;
+  ratingStars.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("active",Number(x.dataset.star)<=selectedRating));
+  ratingLabel.textContent=ratingLabels[selectedRating];
+});
+ratingForm.addEventListener("submit",async e=>{
+  e.preventDefault();ratingSubmit.disabled=true;ratingSubmit.textContent="Sending…";
+  try{
+    const response=await fetch("https://formsubmit.co/ajax/jassp708737@gmail.com",{method:"POST",headers:{"Accept":"application/json"},body:new FormData(ratingForm)});
+    const result=await response.json();
+    if(!response.ok||result.success===false)throw new Error("Submission failed");
+    localStorage.setItem("pixeloreaRatingSent",new Date().toISOString());
+    ratingDialog.classList.add("sent");
+  }catch(error){
+    ratingSubmit.disabled=false;ratingSubmit.textContent="Try again";
+    alert("Sorry, your rating could not be sent right now. Please try again.");
+  }
+});
+document.addEventListener("pointerdown",()=>{ratingInteracted=true},{once:true,passive:true});
+document.addEventListener("keydown",()=>{ratingInteracted=true},{once:true});
+/* Desktop: show only when the pointer leaves through the top edge. */
+document.addEventListener("mouseout",e=>{
+  if(!ratingInteracted||window.innerWidth<=680)return;
+  if(e.clientY<=0&&!e.relatedTarget)openPixeloreaRating();
+});
+/* Mobile has no reliable exit-intent event: use a gentle end-of-session prompt instead of trapping Back navigation. */
+let mobileRatingShown=false;
+window.addEventListener("scroll",()=>{
+  if(mobileRatingShown||window.innerWidth>680||!ratingInteracted)return;
+  const denominator=document.documentElement.scrollHeight-window.innerHeight;
+  if(denominator>0&&window.scrollY/denominator>.72){
+    mobileRatingShown=true;openPixeloreaRating();
+  }
+},{passive:true});
+
 })();
 </script></body></html>
