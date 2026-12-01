@@ -1991,24 +1991,118 @@ button:active,.btn:active,.nav-cta:active,.contact-primary:active,.footer-cta-li
  .cinema-portrait{transform:scale(1.04)}
 }
 
+
+/* Hero device mockup — replaces the portrait-led visual */
+.hero-device-showcase{position:relative;isolation:isolate;min-height:550px;overflow:hidden;border-radius:4px;background:#e9e9df;color:#1c241e;display:flex;align-items:center;justify-content:center}
+.hero-device-showcase:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#c7d2bd 0,transparent 47%),linear-gradient(145deg,#f0f0e8,#dfe4d9 68%,#d2d9ce);z-index:-2}
+.hero-device-showcase:after{content:"";position:absolute;inset:16px;border:1px solid #28362918;pointer-events:none;z-index:5}
+.showcase-backdrop{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.showcase-backdrop span{position:absolute;border:1px solid #718b782b;border-radius:50%;width:390px;height:390px;left:50%;top:48%;transform:translate(-50%,-50%)}
+.showcase-backdrop span:nth-child(2){width:490px;height:490px}
+.showcase-backdrop span:nth-child(3){width:590px;height:590px}
+.showcase-label{position:absolute;top:28px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.12em;color:#667365}
+.showcase-laptop{position:absolute;width:82%;left:5%;top:23%;filter:drop-shadow(0 24px 22px #26332724);animation:showcaseFloat 7s ease-in-out infinite}
+.laptop-screen{background:#f8f8f3;border:7px solid #202720;border-bottom-width:9px;border-radius:11px 11px 5px 5px;overflow:hidden;aspect-ratio:1.47}
+.mock-browser-bar{height:25px;background:#eceee8;display:flex;align-items:center;gap:4px;padding:0 10px;border-bottom:1px solid #dfe2da}
+.mock-browser-bar>span{width:5px;height:5px;border-radius:50%;background:#b7beb1}
+.mock-browser-bar b{font:7px var(--mono);color:#899186;margin:auto}
+.mock-browser-bar i{font:10px sans-serif;color:#8b9688}
+.mock-dashboard{display:grid;grid-template-columns:38px 1fr;height:calc(100% - 25px)}
+.mock-sidebar{background:#202920;color:#cbd4c6;display:flex;align-items:center;flex-direction:column;gap:15px;padding:11px 0}
+.mock-sidebar b{font:15px sans-serif;color:#d4e2b4;margin-bottom:5px}
+.mock-sidebar>span{width:13px;height:13px;border:1px solid #a9b5a34d;border-radius:4px}
+.mock-sidebar>span.selected{background:#a9c09d;border-color:#a9c09d}
+.mock-sidebar small{margin-top:auto;font:7px var(--mono);color:#c9d5c1}
+.mock-main{padding:13px 16px 8px;min-width:0}
+.mock-welcome{display:flex;justify-content:space-between;align-items:flex-start}
+.mock-welcome small,.mock-metrics small{font:6px var(--mono);letter-spacing:.08em;color:#879083}
+.mock-welcome strong{display:block;font:600 clamp(16px,2vw,25px)/1 var(--display);letter-spacing:-.06em;margin:5px 0}
+.mock-welcome strong span{color:#819876}
+.mock-welcome p{font:7px var(--display);color:#899087;margin:0}
+.mock-welcome>i{font:8px var(--mono);font-style:normal;background:#dfe8d8;color:#50694f;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}
+.mock-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 9px}
+.mock-metrics>div{background:#f0f2ec;border:1px solid #e4e8df;padding:8px 7px;min-width:0}
+.mock-metrics small{display:block;font-size:5px}
+.mock-metrics b{display:block;font:600 clamp(12px,1.5vw,18px)/1.4 var(--display);letter-spacing:-.04em}
+.mock-metrics em{font:6px var(--mono);font-style:normal;color:#66845f}
+.mock-chart-card{border:1px solid #e6e9e1;padding:8px 9px 0}
+.mock-chart-card>div:first-child{display:flex;justify-content:space-between;align-items:center}
+.mock-chart-card b{font:600 8px var(--display)}
+.mock-chart-card small{font:5px var(--mono);color:#8b9387}
+.mock-chart-card svg{display:block;width:100%;height:65px;margin-top:3px}
+.mock-lower{display:flex;justify-content:space-between;padding-top:8px;font:5px var(--mono);letter-spacing:.06em;color:#92998e}
+.mock-lower span:first-child{display:flex;align-items:center;gap:5px}
+.mock-lower i,.showcase-note-left i{width:5px;height:5px;border-radius:50%;background:#819b70;display:inline-block}
+.laptop-base{height:10px;margin:0 -5%;background:linear-gradient(#d7d9d1,#aeb5aa 55%,#e8e9e2);border-radius:0 0 45% 45%;box-shadow:0 5px 8px #25302618}
+.showcase-phone{position:absolute;z-index:3;width:27%;right:5%;bottom:11%;padding:6px;border:2px solid #303a31;border-radius:21px;background:#202820;box-shadow:0 20px 38px #2633273d;transform:rotate(7deg);animation:phoneFloat 6s ease-in-out infinite}
+.phone-ui{position:relative;overflow:hidden;aspect-ratio:.49;border-radius:15px;background:#f7f7f0;padding:9px 8px;color:#273128}
+.phone-camera{position:absolute;z-index:2;top:7px;left:50%;transform:translateX(-50%);width:25px;height:5px;border-radius:9px;background:#202820}
+.phone-top{display:flex;justify-content:space-between;font:5px var(--mono);padding:3px 0 10px}
+.phone-brand{font:700 11px var(--display);letter-spacing:-.06em;margin:3px 0 19px}
+.phone-brand span{color:#829977}.phone-brand i{float:right;font:10px sans-serif;font-style:normal}
+.phone-ui>small{font:5px var(--mono);letter-spacing:.08em;color:#899487}
+.phone-ui>strong{display:block;font:600 clamp(14px,1.6vw,20px)/.95 var(--display);letter-spacing:-.06em;margin:7px 0 14px}
+.phone-stat{position:relative;background:#e9eee4;padding:8px;margin:0 -1px}
+.phone-stat span{display:block;font:5px var(--mono);color:#7c8878}
+.phone-stat b{display:block;font:600 15px var(--display);margin-top:4px}
+.phone-stat i{position:absolute;right:8px;bottom:9px;font:12px sans-serif;color:#78936c}
+.phone-bars{height:54px;display:flex;align-items:end;gap:4px;padding:7px 3px;border-bottom:1px solid #e2e6de}
+.phone-bars i{flex:1;border-radius:3px 3px 0 0;background:#a8b99d}
+.phone-bars i:nth-child(1){height:35%}.phone-bars i:nth-child(2){height:55%}.phone-bars i:nth-child(3){height:43%}.phone-bars i:nth-child(4){height:76%}.phone-bars i:nth-child(5){height:58%}.phone-bars i:nth-child(6){height:85%}.phone-bars i:nth-child(7){height:100%;background:#718b78}
+.phone-bottom{display:flex;justify-content:space-around;padding:12px 0 3px;color:#85917f;font:10px sans-serif}
+.showcase-note{position:absolute;z-index:4;bottom:28px;font:7px var(--mono);letter-spacing:.09em;color:#647263}
+.showcase-note-left{left:30px;display:flex;align-items:center;gap:7px}
+.showcase-note-right{right:30px}
+@keyframes showcaseFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+@media(max-width:700px){
+ .hero-device-showcase{min-height:390px}
+ .showcase-label{top:20px;left:20px;right:20px;font-size:7px}
+ .showcase-laptop{width:88%;left:3%;top:26%}
+ .showcase-phone{width:29%;right:3%;bottom:12%}
+ .showcase-note{bottom:19px;font-size:6px}
+ .showcase-note-left{left:20px}.showcase-note-right{right:20px}
+ .showcase-backdrop span{width:290px;height:290px}.showcase-backdrop span:nth-child(2){width:370px;height:370px}.showcase-backdrop span:nth-child(3){width:450px;height:450px}
+}
+@media(max-width:380px){.hero-device-showcase{min-height:350px}.showcase-phone{width:30%;right:2%}.showcase-laptop{width:91%;left:1%}.mock-main{padding:10px 9px 6px}.mock-metrics{gap:4px}.mock-metrics>div{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.showcase-laptop,.showcase-phone{animation:none}}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="header"><div class="wrap nav"><a class="logo" href="#top">TANVEER<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a></nav><a class="nav-cta" href="#contact">LET’S TALK <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menuPanel"><svg class="menu-icon menu-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg><svg class="menu-icon menu-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a><a href="#contact">Contact</a></nav></header>
 <main id="main-content"><div id="top" class="page-top-anchor" aria-hidden="true"></div>
-<section class="hero"><div class="wrap hero-grid"><div><div class="kicker mono">INDEPENDENT DEVELOPER · PANJAB, INDIA</div><h1>Build ideas.<br><span class="stroke">Make</span> them <span class="accent">real.</span></h1><div class="hero-role mono" aria-label="Full-Stack Developer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="hero-role-prefix">I BUILD AS A</span><span class="typewriter" id="heroTypewriter" aria-live="polite">Full-Stack Developer</span><span class="type-caret" aria-hidden="true"></span></div><p class="lede">I’m Tanveer Singh — a full-stack developer and AI builder creating digital products that feel clear, work hard and make complex things easier.</p><div class="actions"><a class="btn btn-dark" href="#contact">Start a project <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn btn-line" href="#work">Explore selected work <span>↓</span></a></div><div class="hero-foot mono"><span><i></i> OPEN TO REMOTE WORK</span><span>WEB · AI · DIGITAL PRODUCTS</span></div></div><aside class="hero-side-visual hero-cinematic" aria-label="Cinematic portrait of Tanveer Singh, full-stack developer">
-  <div class="cinema-grain" aria-hidden="true"></div>
-  <div class="cinema-light cinema-light-one" aria-hidden="true"></div>
-  <div class="cinema-light cinema-light-two" aria-hidden="true"></div>
-  <div class="cinema-orbit cinema-orbit-one" aria-hidden="true"></div>
-  <div class="cinema-orbit cinema-orbit-two" aria-hidden="true"></div>
-  <img class="cinema-portrait" src="assets/about-tanveer-portrait-v7.webp" alt="Tanveer Singh, full-stack developer and AI builder" fetchpriority="high">
-  <div class="cinema-vignette" aria-hidden="true"></div>
-  <div class="cinema-topline"><span class="mono">INDEPENDENT · CREATIVE TECHNOLOGY</span><span class="cinema-index mono">TS / 01</span></div>
-  <div class="cinema-side-note mono">BUILDING WHAT’S NEXT <span>—</span> PANJAB, INDIA</div>
-  <div class="cinema-focus" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <div class="cinema-caption"><span class="mono">THE MIND BEHIND THE BUILD</span><strong>Tanveer Singh<span>.</span></strong><div class="cinema-caption-foot"><span>FULL-STACK DEVELOPER</span><span class="cinema-live"><i></i> OPEN TO REMOTE WORK</span></div></div>
-  <div class="cinema-coordinate mono">31° 38' N&nbsp;&nbsp; 74° 52' E</div>
+<section class="hero"><div class="wrap hero-grid"><div><div class="kicker mono">INDEPENDENT DEVELOPER · PANJAB, INDIA</div><h1>Build ideas.<br><span class="stroke">Make</span> them <span class="accent">real.</span></h1><div class="hero-role mono" aria-label="Full-Stack Developer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="hero-role-prefix">I BUILD AS A</span><span class="typewriter" id="heroTypewriter" aria-live="polite">Full-Stack Developer</span><span class="type-caret" aria-hidden="true"></span></div><p class="lede">I’m Tanveer Singh — a full-stack developer and AI builder creating digital products that feel clear, work hard and make complex things easier.</p><div class="actions"><a class="btn btn-dark" href="#contact">Start a project <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn btn-line" href="#work">Explore selected work <span>↓</span></a></div><div class="hero-foot mono"><span><i></i> OPEN TO REMOTE WORK</span><span>WEB · AI · DIGITAL PRODUCTS</span></div></div><aside class="hero-side-visual hero-device-showcase" aria-label="Responsive web app shown on laptop and mobile devices">
+  <div class="showcase-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="showcase-label mono"><span>DESIGN · ENGINEERING · DELIVERY</span><span>01 / 03</span></div>
+  <div class="showcase-laptop">
+    <div class="laptop-screen">
+      <div class="mock-browser-bar"><span></span><span></span><span></span><b>workspace.studio</b><i>↗</i></div>
+      <div class="mock-dashboard">
+        <aside class="mock-sidebar"><b>◈</b><span class="selected"></span><span></span><span></span><span></span><small>TS.</small></aside>
+        <div class="mock-main">
+          <div class="mock-welcome"><div><small>MONDAY, 09:41 AM</small><strong>Good morning<span>.</span></strong><p>Here’s what’s happening with your workspace.</p></div><i>TS</i></div>
+          <div class="mock-metrics"><div><small>TOTAL REVENUE</small><b>$24,680</b><em>↗ 12.8%</em></div><div><small>ACTIVE USERS</small><b>1,284</b><em>↗ 8.4%</em></div><div><small>CONVERSION</small><b>6.42%</b><em>↗ 2.1%</em></div></div>
+          <div class="mock-chart-card"><div><b>Performance overview</b><small>LAST 7 DAYS　⌄</small></div><svg viewBox="0 0 500 130" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mockFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#91a889" stop-opacity=".34"/><stop offset="1" stop-color="#91a889" stop-opacity="0"/></linearGradient></defs><path d="M0 105 C35 98 42 70 82 79 S132 105 170 65 S220 80 260 46 S320 65 355 35 S420 49 500 9 V130 H0Z" fill="url(#mockFill)"/><path d="M0 105 C35 98 42 70 82 79 S132 105 170 65 S220 80 260 46 S320 65 355 35 S420 49 500 9" fill="none" stroke="#718b78" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="mock-lower"><span><i></i> System operational</span><span>UPDATED JUST NOW</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="laptop-base"></div>
+  </div>
+  <div class="showcase-phone">
+    <div class="phone-camera"></div>
+    <div class="phone-ui">
+      <div class="phone-top"><span>9:41</span><span>● ● ▰</span></div>
+      <div class="phone-brand">studio<span>.</span><i>☰</i></div>
+      <small>YOUR WORKSPACE</small><strong>Everything,<br>in one place.</strong>
+      <div class="phone-stat"><span>MONTHLY GROWTH</span><b>+24.8%</b><i>↗</i></div>
+      <div class="phone-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="phone-bottom"><span>⌂</span><span>◷</span><span>◈</span><span>◎</span></div>
+    </div>
+  </div>
+  <div class="showcase-note showcase-note-left"><i></i><span>BUILT FOR EVERY SCREEN</span></div>
+  <div class="showcase-note showcase-note-right mono">WEB APPS / AI / DIGITAL</div>
 </aside></div></section>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>FULL-STACK ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>INTERACTIVE EXPERIENCES</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b><span>FULL-STACK ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>INTERACTIVE EXPERIENCES</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b></div></div>
 <section class="section about" id="about"><div class="wrap about-grid"><div class="about-mark reveal"><figure class="about-portrait" aria-label="Portrait of Tanveer Singh"><div class="portrait-topline mono"><span>THE PERSON BEHIND THE PRODUCT</span><span>TS / 2026</span></div><img src="assets/about-tanveer-portrait-v7.webp" alt="Tanveer Singh, full-stack developer" loading="lazy"><figcaption><span class="portrait-caption-name">Tanveer Singh</span><span class="portrait-caption-role mono">FULL-STACK DEVELOPER · AI BUILDER</span></figcaption></figure></div><div class="about-copy reveal"><div class="eyebrow mono">A LITTLE ABOUT ME</div><h3>Thoughtful design.<br>Reliable code. Useful tools.</h3><p>I’m Tanveer Singh, a full-stack developer and forward-deployed engineer based in Panjab, India. I work across web applications, APIs, databases, ecommerce and AI-powered tools — helping ideas move from a clear brief to a working product.</p><p>My approach is practical: understand the real problem, choose technology that serves it, and make the experience feel natural for the people using it. The best engineering should make complexity feel simple.</p><div class="stats"><div><strong>3+ yrs</strong><span>Building products</span></div><div><strong>B.Tech</strong><span>Computer science</span></div><div><strong>Remote</strong><span>Worldwide</span></div></div><a class="btn btn-line" style="margin-top:28px" href="https://www.singhtanveer.com/about">More about Tanveer <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
