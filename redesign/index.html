@@ -1187,6 +1187,15 @@ button:active{transform:scale(.97)}
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.86fr)!important;gap:24px!important}.hero-side-visual{min-height:470px;padding:26px 22px 22px}.hero-visual-title{font-size:clamp(26px,3.4vw,36px)}}
 @media(max-width:700px){.hero-grid{grid-template-columns:1fr!important;gap:30px!important}.hero-side-visual{min-height:0;padding:23px 20px 18px;margin-top:0}.hero-visual-title{font-size:30px;margin:28px 0 22px}.hero-flow{gap:8px}.hero-flow-step{grid-template-columns:42px 1fr auto;padding:10px 11px;gap:12px}.hero-flow-icon{width:42px;height:42px}.hero-flow-step b{font-size:13px}.hero-flow-step small{font-size:10px}.hero-visual-foot{margin-top:22px}.about-mark{max-width:100%!important;width:min(100%,390px)!important;margin-inline:auto}.about-portrait{border-radius:3px}}
 @media(prefers-reduced-motion:reduce){.hero-flow-step{transition:none}.hero-flow-step:hover{transform:none}}
+
+/* Final mobile-menu state rules: keep the hamburger-to-close transition in sync */
+@media(max-width:760px){
+ .menu[aria-expanded="true"] > .menu-line.menu-line-top{transform:translateY(4.5px) rotate(45deg)!important}
+ .menu[aria-expanded="true"] > .menu-line.menu-line-bottom{transform:translateY(-4.5px) rotate(-45deg)!important}
+ .menu[aria-expanded="false"] > .menu-line.menu-line-top,
+ .menu[aria-expanded="false"] > .menu-line.menu-line-bottom{transform:translateY(0) rotate(0)!important}
+ .menu > .menu-line{transform-origin:center!important;transition:transform .22s ease!important}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
@@ -1249,7 +1258,8 @@ button:active{transform:scale(.97)}
  menu.addEventListener('click',event=>{
   event.preventDefault();
   event.stopPropagation();
-  setMenu(!open,!open);
+  const next=menu.getAttribute('aria-expanded')!=='true';
+  setMenu(next,next);
  });
  // Delegated capture ensures every in-menu navigation closes, even taps on nested SVG/text.
  document.addEventListener('click',event=>{
