@@ -1196,10 +1196,18 @@ button:active{transform:scale(.97)}
  .menu[aria-expanded="false"] > .menu-line.menu-line-bottom{transform:translateY(0) rotate(0)!important}
  .menu > .menu-line{transform-origin:center!important;transition:transform .22s ease!important}
 }
+
+/* Unambiguous mobile menu icon swap: hamburger when closed, X when open */
+@media(max-width:760px){
+ .menu .menu-icon{display:block!important;width:25px!important;height:25px!important;flex:none!important;fill:none!important;stroke:#17211b!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+ .menu .menu-icon-close{display:none!important}
+ .menu[aria-expanded="true"] .menu-icon-open{display:none!important}
+ .menu[aria-expanded="true"] .menu-icon-close{display:block!important}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
-<header class="header"><div class="wrap nav"><a class="logo" href="#top">TANVEER<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a></nav><a class="nav-cta" href="#contact">LET’S TALK <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menuPanel"><span class="menu-line menu-line-top"></span><span class="menu-line menu-line-bottom"></span></button></div><nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a><a href="#contact">Contact</a></nav></header>
+<header class="header"><div class="wrap nav"><a class="logo" href="#top">TANVEER<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a></nav><a class="nav-cta" href="#contact">LET’S TALK <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menuPanel"><svg class="menu-icon menu-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg><svg class="menu-icon menu-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a><a href="#contact">Contact</a></nav></header>
 <main id="main-content"><div id="top" class="page-top-anchor" aria-hidden="true"></div>
 <section class="hero"><div class="wrap hero-grid"><div><div class="kicker mono">INDEPENDENT DEVELOPER · PANJAB, INDIA</div><h1>Build ideas.<br><span class="stroke">Make</span> them <span class="accent">real.</span></h1><div class="hero-role mono" aria-label="Full-Stack Developer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="hero-role-prefix">I BUILD AS A</span><span class="typewriter" id="heroTypewriter" aria-live="polite">Full-Stack Developer</span><span class="type-caret" aria-hidden="true"></span></div><p class="lede">I’m Tanveer Singh — a full-stack developer and AI builder creating digital products that feel clear, work hard and make complex things easier.</p><div class="actions"><a class="btn btn-dark" href="#contact">Start a project <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn btn-line" href="#work">Explore selected work <span>↓</span></a></div><div class="hero-foot mono"><span><i></i> OPEN TO REMOTE WORK</span><span>WEB · AI · DIGITAL PRODUCTS</span></div></div><aside class="hero-side-visual" aria-label="How Tanveer approaches digital product development"><div class="hero-visual-head"><span class="mono">A CLEAR WAY FORWARD</span><span class="hero-visual-index mono">01 — 03</span></div><div class="hero-visual-title">From first thought<br>to <em>finished product.</em></div><div class="hero-flow"><div class="hero-flow-line" aria-hidden="true"></div><div class="hero-flow-step"><span class="hero-flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 5.5v15M8 7h8M8 11h6"/></svg></span><span><b>Understand</b><small>Find the real problem</small></span><i>01</i></div><div class="hero-flow-step"><span class="hero-flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span><b>Build</b><small>Design, engineer, connect</small></span><i>02</i></div><div class="hero-flow-step"><span class="hero-flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 10 11l3.5 3.5L21 6M15 6h6v6"/></svg></span><span><b>Deliver</b><small>Launch with purpose</small></span><i>03</i></div></div><div class="hero-visual-foot"><span><i></i> WEB · AI · PRODUCT</span><span class="mono">BUILT WITH INTENT ↗</span></div></aside></div></section>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>FULL-STACK ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>INTERACTIVE EXPERIENCES</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b><span>FULL-STACK ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>INTERACTIVE EXPERIENCES</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b></div></div>
@@ -1250,13 +1258,6 @@ button:active{transform:scale(.97)}
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
   menu.classList.toggle('is-open',open);
-  // Apply icon state inline so older CSS rules cannot override the close animation.
-  const topBar=menu.querySelector('.menu-line-top');
-  const bottomBar=menu.querySelector('.menu-line-bottom');
-  if(topBar&&bottomBar){
-   topBar.style.setProperty('transform',open?'translateY(4.5px) rotate(45deg)':'translateY(0) rotate(0)','important');
-   bottomBar.style.setProperty('transform',open?'translateY(-4.5px) rotate(-45deg)':'translateY(0) rotate(0)','important');
-  }
   panel.classList.toggle('open',open);
   document.documentElement.classList.toggle('menu-open',open);
   document.body.classList.toggle('menu-open',open);
