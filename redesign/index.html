@@ -1780,6 +1780,44 @@ a:focus-visible,button:focus-visible{outline:2px solid #718b78;outline-offset:4p
   .footer-main{margin-top:0!important;padding-top:25px!important}
 }
 
+
+
+/* Consistent rounded controls and refined viewport motion */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+section[id],footer[id]{scroll-margin-top:96px}
+.btn,.nav-cta,.contact-primary,.footer-cta-link,button,.menu{
+  border-radius:8px!important;
+}
+.menu{overflow:hidden}
+.reveal{
+  opacity:0;transform:translate3d(0,30px,0) scale(.99);
+  transition:opacity .72s cubic-bezier(.22,.68,0,1),
+             transform .82s cubic-bezier(.22,.68,0,1);
+  transition-delay:var(--reveal-delay,0ms);
+  backface-visibility:hidden;
+}
+.reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.service.reveal,.work-row.reveal,.stack-row.reveal,.step.reveal,.feedback-card.reveal,.contact-option.reveal{
+  transition-duration:.68s;
+}
+.btn,.nav-cta,.contact-primary,.footer-cta-link,.menu{
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),
+             background-color .25s ease,border-color .25s ease,
+             box-shadow .25s ease!important;
+}
+.btn:hover,.nav-cta:hover,.contact-primary:hover,.footer-cta-link:hover{transform:translateY(-2px)}
+button:active,.btn:active,.nav-cta:active,.contact-primary:active,.footer-cta-link:active{transform:translateY(0) scale(.985)}
+@media(max-width:700px){
+  html{scroll-padding-top:78px}
+  section[id],footer[id]{scroll-margin-top:78px}
+  .reveal{transform:translate3d(0,22px,0) scale(.995);transition-duration:.62s}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .reveal,.reveal.visible{opacity:1!important;transform:none!important;transition:none!important}
+  .btn,.nav-cta,.contact-primary,.footer-cta-link,button,.menu{transition:none!important}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
@@ -1912,9 +1950,29 @@ a:focus-visible,button:focus-visible{outline:2px solid #718b78;outline-offset:4p
   window.setTimeout(typeStep,1900);
  }
  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+ // Viewport-based entrance motion: reveal key content as it enters view.
+ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const motionTargets='.section-top,.about-grid,.service,.work-row,.stack-row,.step,.feedback-card,.contact-shell,.footer-cta,.footer-main';
+ if(!reduceMotion){
+  document.querySelectorAll(motionTargets).forEach(el=>el.classList.add('reveal'));
+  // Small, consistent stagger for cards/rows in the same group.
+  document.querySelectorAll('.service-grid,.work-list,.stack-list,.steps,.feedback-grid,.contact-panel').forEach(group=>{
+   [...group.children].filter(el=>el.matches('.service,.work-row,.stack-row,.step,.feedback-card,.contact-option')).forEach((el,index)=>{
+    el.style.setProperty('--reveal-delay',Math.min(index*85,255)+'ms');
+    el.classList.add('reveal');
+   });
+  });
+  if('IntersectionObserver'in window){
+   const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+     if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+     }
+    });
+   },{threshold:.08,rootMargin:'0px 0px -7% 0px'});
+   document.querySelectorAll('.reveal:not(.visible)').forEach(el=>revealObserver.observe(el));
+  }else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
  }else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 })();
 </script>
