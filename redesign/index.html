@@ -1250,6 +1250,13 @@ button:active{transform:scale(.97)}
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
   menu.classList.toggle('is-open',open);
+  // Apply icon state inline so older CSS rules cannot override the close animation.
+  const topBar=menu.querySelector('.menu-line-top');
+  const bottomBar=menu.querySelector('.menu-line-bottom');
+  if(topBar&&bottomBar){
+   topBar.style.setProperty('transform',open?'translateY(4.5px) rotate(45deg)':'translateY(0) rotate(0)','important');
+   bottomBar.style.setProperty('transform',open?'translateY(-4.5px) rotate(-45deg)':'translateY(0) rotate(0)','important');
+  }
   panel.classList.toggle('open',open);
   document.documentElement.classList.toggle('menu-open',open);
   document.body.classList.toggle('menu-open',open);
