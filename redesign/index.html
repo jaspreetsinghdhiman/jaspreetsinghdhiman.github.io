@@ -1039,6 +1039,33 @@ button:active{transform:scale(.97)}
  .work-card{transition:none!important}
 }
 
+
+
+/* Hero cleanup + stronger closing invitation */
+.hero:after{content:none!important;display:none!important}
+.hero{overflow:visible!important}
+.hero-grid{position:relative!important;z-index:1!important}
+.footer-cta{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(245px,.65fr)!important;align-items:end!important;gap:clamp(30px,6vw,90px)!important;padding:clamp(70px,8vw,104px) 0 clamp(62px,7vw,82px)!important;position:relative!important}
+.footer-cta:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,#a7bba66b,transparent 82%)}
+.footer-cta-copy{max-width:760px!important}
+.footer-cta-copy>.mono{display:inline-flex!important;align-items:center!important;gap:12px!important;color:#b6cbb2!important}
+.footer-cta-copy>.mono:before{content:"";display:inline-block;width:24px;height:1px;background:#a7bba6!important}
+.footer-cta h2{font-size:clamp(48px,7.2vw,92px)!important;line-height:.94!important;letter-spacing:-.085em!important;margin:24px 0 22px!important;max-width:780px!important}
+.footer-cta h2 em{color:#b8cfb4!important}
+.footer-cta-copy p{font-size:15px!important;line-height:1.8!important;max-width:490px!important;color:#c0c9bd!important}
+.footer-cta-link{width:100%!important;min-height:66px!important;align-self:end!important;margin-bottom:7px!important;padding:20px 21px!important;background:#a7bba6!important;color:#17211b!important;border-color:#a7bba6!important;border-radius:3px!important;font-size:10px!important;letter-spacing:.13em!important}
+.footer-cta-link:hover{background:#d2dfcd!important;border-color:#d2dfcd!important;color:#17211b!important;transform:translateY(-4px)!important}
+.footer-cta-link .arrow-icon{width:20px!important;height:20px!important}
+.footer-main{border-bottom:1px solid #ffffff1c!important}
+.footer-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+@media(max-width:700px){
+ .footer-cta{grid-template-columns:1fr!important;gap:27px!important;padding:52px 0 46px!important}
+ .footer-cta h2{font-size:clamp(47px,13vw,68px)!important;margin:19px 0 16px!important;line-height:.96!important}
+ .footer-cta-copy p{font-size:13px!important;max-width:340px!important}
+ .footer-cta-link{min-height:58px!important;margin:0!important;padding:17px 18px!important}
+ .footer-main{border-bottom:1px solid #ffffff1c!important}
+}
+
 </style>
 </head>
 <body>
