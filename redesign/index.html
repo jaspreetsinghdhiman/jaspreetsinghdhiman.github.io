@@ -1583,6 +1583,79 @@ a:focus-visible,button:focus-visible{outline:2px solid #718b78;outline-offset:4p
  .work .work-row{padding:23px!important}
  .work .work-row-main h3{font-size:clamp(28px,3.8vw,42px)!important}
 }
+
+
+/* Contact section — high-contrast editorial refresh */
+.contact{
+  --contact-ink:#17251d;
+  --contact-muted:#59675d;
+  --contact-accent:#496b52;
+  background:#f1f0e8!important;
+  color:var(--contact-ink)!important;
+  padding:clamp(76px,9vw,124px) 0!important;
+}
+.contact:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(ellipse at 8% 12%,#dce5d9 0,transparent 38%),
+             linear-gradient(120deg,transparent 55%,#e7e9df 100%);
+}
+.contact:after{color:#496b5208!important}
+.contact-shell{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:clamp(36px,6vw,84px)!important;align-items:center!important}
+.contact .eyebrow{color:#536e59!important;font-weight:600;letter-spacing:.13em}
+.contact-pulse{background:#58795e!important;box-shadow:0 0 0 4px #58795e1c!important}
+.contact .heading{color:#17251d!important;font-size:clamp(58px,7.3vw,100px)!important;line-height:.94!important;letter-spacing:-.085em!important}
+.contact .heading span{color:#55775d!important}
+.contact-copy{color:#526157!important;font-size:16px!important;line-height:1.75!important;max-width:440px!important}
+.contact-primary{background:#1c3024!important;color:#f5f4ed!important;padding:18px 21px!important;min-height:58px!important;gap:30px!important}
+.contact-primary:hover{background:#365840!important}
+.contact-note{color:#738075!important}
+.contact-note span{color:#55775d!important}
+.contact-panel{
+  background:#1c3025!important;color:#f4f3ec!important;
+  padding:clamp(24px,3vw,38px)!important;
+  border:1px solid #304638!important;
+  box-shadow:0 22px 55px #17251d12!important;
+}
+.contact-panel-top{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding-bottom:22px!important;border-bottom:1px solid #ffffff20!important}
+.contact-panel-top>span:first-child{color:#d9e1d8!important;font-size:11px!important;letter-spacing:.15em!important}
+.contact-available{color:#b9c8b8!important;font-size:10px!important;letter-spacing:.08em!important}
+.contact-available i{background:#a8c5a4!important;box-shadow:0 0 0 4px #a8c5a41c!important}
+.contact-option{display:flex!important;align-items:center!important;gap:17px!important;padding:21px 0!important;border-bottom:1px solid #ffffff18!important}
+.contact-symbol{width:46px!important;height:46px!important;flex:0 0 46px!important;border:1px solid #ffffff26!important;border-radius:13px!important;background:#ffffff08!important;color:#c9d8c8!important}
+.contact-detail{min-width:0!important;flex:1!important}
+.contact-detail small{color:#aab9aa!important;font-size:10px!important;letter-spacing:.14em!important}
+.contact-detail strong{display:block;color:#f7f6ef!important;font-size:15px!important;line-height:1.35!important;margin:4px 0!important;overflow-wrap:anywhere}
+.contact-detail em{color:#b6c2b5!important;font-size:13px!important;font-style:normal!important}
+.contact-option .contact-arrow{width:38px!important;height:38px!important;flex:0 0 38px!important;border-color:#ffffff2b!important;color:#d7e2d5!important}
+.contact-option:hover .contact-arrow{background:#a9c5a4!important;color:#17251d!important}
+.contact-panel-foot{padding-top:20px!important;color:#aebdaf!important;font-size:9px!important;letter-spacing:.09em!important}
+@media(max-width:700px){
+  .contact{padding:66px 0 76px!important}
+  .contact-shell{grid-template-columns:1fr!important;gap:30px!important}
+  .contact .eyebrow{font-size:10px!important}
+  .contact .heading{font-size:clamp(54px,13.5vw,68px)!important;line-height:.96!important;margin:19px 0 20px!important;letter-spacing:-.075em!important}
+  .contact .heading span{display:inline!important}
+  .contact-copy{font-size:15px!important;line-height:1.7!important;margin:0 0 22px!important;max-width:36ch!important}
+  .contact-primary{width:100%!important;min-height:58px!important;padding:17px 18px!important}
+  .contact-note{font-size:11px!important;margin-top:18px!important}
+  .contact-panel{padding:20px 17px!important;border-radius:3px!important}
+  .contact-panel-top{flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;padding-bottom:17px!important}
+  .contact-panel-top>span:first-child{font-size:10px!important}
+  .contact-available{font-size:9px!important}
+  .contact-option{gap:12px!important;padding:17px 0!important}
+  .contact-symbol{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:11px!important}
+  .contact-detail small{font-size:9px!important}
+  .contact-detail strong{font-size:13px!important}
+  .contact-detail em{font-size:12px!important}
+  .contact-option .contact-arrow{width:31px!important;height:31px!important;flex-basis:31px!important}
+  .contact-panel-foot{font-size:8px!important;line-height:1.5!important;padding-top:16px!important}
+}
+@media(min-width:701px) and (max-width:1024px){
+  .contact-shell{gap:34px!important}
+  .contact .heading{font-size:clamp(56px,7vw,78px)!important}
+  .contact-panel{padding:25px!important}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
