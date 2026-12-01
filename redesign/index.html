@@ -1728,6 +1728,58 @@ a:focus-visible,button:focus-visible{outline:2px solid #718b78;outline-offset:4p
   .contact-option{min-height:120px!important}
 }
 
+
+
+/* Footer invitation — light editorial card above the dark footer details */
+.footer>.wrap>.footer-cta{
+  position:relative!important;isolation:isolate!important;
+  display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr)!important;
+  align-items:center!important;gap:clamp(28px,5vw,70px)!important;
+  margin:0 0 62px!important;padding:clamp(32px,5.2vw,68px)!important;
+  background:#f3f2ea!important;color:#1b2a20!important;
+  border:1px solid #dce2d7!important;border-radius:5px!important;
+  box-shadow:0 24px 60px #00000018!important;
+}
+.footer-cta-copy>.mono{color:#58745d!important;font-size:9px!important;letter-spacing:.15em!important}
+.footer-cta-copy>.mono:before{background:#6e8a70!important}
+.footer-cta h2{color:#1b2a20!important;font-size:clamp(46px,6.4vw,82px)!important;line-height:.94!important;letter-spacing:-.08em!important;margin:24px 0 18px!important}
+.footer-cta h2 em{color:#58775e!important}
+.footer-cta-copy p{max-width:490px!important;color:#59665c!important;font-size:14px!important;line-height:1.8!important}
+.footer-cta-meta{border-top:1px solid #d9dfd5!important;color:#526253!important}
+.footer-cta-meta>span i{background:#638469!important;box-shadow:0 0 0 4px #6384691c!important}
+.footer-cta-meta>b{color:#788477!important}
+.footer-cta-link{
+  min-height:104px!important;padding:22px!important;
+  background:#20382a!important;color:#f5f4ed!important;
+  border:1px solid #20382a!important;border-radius:4px!important;
+  box-shadow:0 12px 26px #1b2a2017!important;
+}
+.footer-cta-link:hover{
+  transform:translateY(-4px)!important;background:#35563e!important;
+  border-color:#35563e!important;box-shadow:0 18px 32px #1b2a2024!important;
+}
+.footer-cta-link>span{color:#f5f4ed!important;font-size:12px!important;letter-spacing:.08em!important}
+.footer-cta-link>span small{color:#c3d2c0!important}
+.footer-cta-link>.arrow-icon{color:#c8d9c4!important}
+.footer-cta-orbit{border-color:#ffffff24!important;color:#ffffff18!important}
+.footer-main{margin-top:0!important;padding-top:34px!important;border-top:1px solid #ffffff22!important}
+@media(max-width:700px){
+  .footer>.wrap>.footer-cta{
+    grid-template-columns:1fr!important;gap:24px!important;
+    margin:0 0 38px!important;padding:25px 19px!important;
+    border-radius:4px!important;
+  }
+  .footer-cta-copy>.mono{font-size:8px!important;line-height:1.6!important;letter-spacing:.1em!important}
+  .footer-cta h2{font-size:clamp(39px,10.5vw,52px)!important;line-height:.98!important;margin:20px 0 15px!important}
+  .footer-cta-copy p{font-size:13px!important;line-height:1.7!important;margin-bottom:0!important}
+  .footer-cta-meta{display:flex!important;gap:11px!important;margin-top:20px!important;padding-top:15px!important;font-size:8px!important;line-height:1.6!important}
+  .footer-cta-meta>b{font-size:7px!important}
+  .footer-cta-link{width:100%!important;min-height:68px!important;padding:17px 16px!important}
+  .footer-cta-link>span{font-size:10px!important;gap:8px!important}
+  .footer-cta-link>span small{font-size:8px!important}
+  .footer-main{margin-top:0!important;padding-top:25px!important}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
