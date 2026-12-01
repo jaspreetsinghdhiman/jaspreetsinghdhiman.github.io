@@ -1926,12 +1926,90 @@ button:active,.btn:active,.nav-cta:active,.contact-primary:active,.footer-cta-li
  .footer-bottom a{grid-column:1/-1!important;justify-self:start!important}
 }
 
+
+/* Cinematic portrait stage — hero right side only */
+.hero-side-visual.hero-cinematic{
+  min-height:590px;height:clamp(510px,43vw,650px);padding:0;display:block;position:relative;
+  background:#17211b;overflow:hidden;isolation:isolate;border:1px solid #ffffff18;
+  box-shadow:0 32px 90px #17211b25;transform:translateZ(0)
+}
+.hero-cinematic:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,#17211b66 0%,transparent 42%,#17211b2b 72%),
+    linear-gradient(0deg,#111a14 0%,#111a1478 23%,transparent 62%);
+}
+.hero-cinematic:after{
+  content:"";position:absolute;inset:13px;z-index:5;border:1px solid #e8eee02c;pointer-events:none
+}
+.cinema-portrait{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  display:block;z-index:0;filter:saturate(.82) contrast(1.04) brightness(.83);
+  transform:scale(1.035);animation:cinemaPortraitDrift 18s ease-in-out infinite alternate;
+  will-change:transform
+}
+.cinema-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 52% 38%,transparent 28%,#10181055 100%)}
+.cinema-grain{position:absolute;inset:-50%;z-index:3;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");animation:cinemaGrain 8s steps(5) infinite}
+.cinema-light{position:absolute;z-index:2;pointer-events:none;mix-blend-mode:screen;filter:blur(26px);opacity:.55}
+.cinema-light-one{width:52%;height:120%;left:-25%;top:-10%;background:linear-gradient(90deg,transparent,#a7bba633,transparent);transform:rotate(23deg);animation:cinemaBeam 12s ease-in-out infinite alternate}
+.cinema-light-two{width:40%;height:100%;right:-24%;top:8%;background:linear-gradient(90deg,transparent,#718b7844,transparent);transform:rotate(-18deg);animation:cinemaBeam 15s ease-in-out infinite alternate-reverse}
+.cinema-orbit{position:absolute;z-index:2;pointer-events:none;border:1px solid #dce8d52a;border-radius:50%;width:74%;height:27%;left:13%;top:37%;transform:rotate(-31deg);box-shadow:0 0 35px #a7bba610}
+.cinema-orbit-two{width:84%;height:19%;left:8%;top:41%;transform:rotate(52deg);border-color:#dce8d51b}
+.cinema-topline{position:absolute;z-index:6;top:34px;left:34px;right:34px;display:flex;justify-content:space-between;gap:15px;color:#e2e9dc;font-size:9px;letter-spacing:.14em}
+.cinema-index{color:#b8cbb8}
+.cinema-side-note{position:absolute;z-index:6;right:27px;top:48%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;letter-spacing:.16em;color:#e1e9dbb8}
+.cinema-side-note span{color:#a7bba6;margin:10px 0}
+.cinema-focus{position:absolute;z-index:4;left:50%;top:43%;width:74px;height:74px;transform:translate(-50%,-50%);opacity:.68;pointer-events:none}
+.cinema-focus span{position:absolute;background:#dce8d58c}
+.cinema-focus span:nth-child(1),.cinema-focus span:nth-child(2){width:1px;height:74px;left:50%;top:0}
+.cinema-focus span:nth-child(3),.cinema-focus span:nth-child(4){height:1px;width:74px;top:50%;left:0}
+.cinema-focus span:nth-child(2){transform:rotate(90deg)}.cinema-focus span:nth-child(4){transform:rotate(90deg)}
+.cinema-caption{position:absolute;z-index:6;left:36px;right:36px;bottom:35px;color:#f3f3e9}
+.cinema-caption>.mono{font-size:8px;letter-spacing:.18em;color:#c0d0bd}
+.cinema-caption strong{display:block;font:600 clamp(38px,4.2vw,60px)/.98 var(--display);letter-spacing:-.075em;margin:11px 0 17px;text-shadow:0 4px 24px #10181055}
+.cinema-caption strong span{color:#a7bba6}
+.cinema-caption-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #e4ebdc55;color:#e1e8dc;font:8px var(--mono);letter-spacing:.12em}
+.cinema-live{display:flex;align-items:center;gap:8px;color:#d4e0d0}
+.cinema-live i{width:6px;height:6px;border-radius:50%;background:#b8d3ae;box-shadow:0 0 0 4px #b8d3ae27;animation:cinemaPulse 2.4s ease-in-out infinite}
+.cinema-coordinate{position:absolute;z-index:6;right:34px;top:34%;font-size:7px;letter-spacing:.14em;color:#e1e9db88;writing-mode:vertical-rl}
+@keyframes cinemaPortraitDrift{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.12) translate3d(-1.2%,.6%,0)}}
+@keyframes cinemaBeam{0%{opacity:.22}100%{opacity:.72}}
+@keyframes cinemaGrain{0%{transform:translate(0,0)}20%{transform:translate(-2%,1%)}40%{transform:translate(1%,-2%)}60%{transform:translate(2%,1%)}80%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
+@keyframes cinemaPulse{50%{opacity:.5;box-shadow:0 0 0 7px #b8d3ae12}}
+@media(max-width:900px){.hero-side-visual.hero-cinematic{min-height:500px;height:520px}}
+@media(max-width:700px){
+ .hero-side-visual.hero-cinematic{min-height:0;height:470px;margin-top:8px}
+ .cinema-topline{top:27px;left:27px;right:27px;font-size:8px}
+ .cinema-caption{left:28px;right:28px;bottom:28px}
+ .cinema-caption strong{font-size:clamp(39px,11vw,52px)}
+ .cinema-caption-foot{font-size:7px;letter-spacing:.08em;flex-wrap:wrap}
+ .cinema-side-note{right:21px;font-size:7px}
+ .cinema-coordinate{right:27px}
+ .cinema-focus{top:41%}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinema-portrait,.cinema-grain,.cinema-light,.cinema-live i{animation:none!important}
+ .cinema-portrait{transform:scale(1.04)}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="header"><div class="wrap nav"><a class="logo" href="#top">TANVEER<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a></nav><a class="nav-cta" href="#contact">LET’S TALK <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menuPanel"><svg class="menu-icon menu-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg><svg class="menu-icon menu-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Selected work</a><a href="#stack">Toolkit</a><a href="#contact">Contact</a></nav></header>
 <main id="main-content"><div id="top" class="page-top-anchor" aria-hidden="true"></div>
-<section class="hero"><div class="wrap hero-grid"><div><div class="kicker mono">INDEPENDENT DEVELOPER · PANJAB, INDIA</div><h1>Build ideas.<br><span class="stroke">Make</span> them <span class="accent">real.</span></h1><div class="hero-role mono" aria-label="Full-Stack Developer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="hero-role-prefix">I BUILD AS A</span><span class="typewriter" id="heroTypewriter" aria-live="polite">Full-Stack Developer</span><span class="type-caret" aria-hidden="true"></span></div><p class="lede">I’m Tanveer Singh — a full-stack developer and AI builder creating digital products that feel clear, work hard and make complex things easier.</p><div class="actions"><a class="btn btn-dark" href="#contact">Start a project <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn btn-line" href="#work">Explore selected work <span>↓</span></a></div><div class="hero-foot mono"><span><i></i> OPEN TO REMOTE WORK</span><span>WEB · AI · DIGITAL PRODUCTS</span></div></div><aside class="hero-side-visual" aria-label="How Tanveer approaches digital product development"><div class="hero-visual-head"><span class="mono">A CLEAR WAY FORWARD</span><span class="hero-visual-index mono">01 — 03</span></div><div class="hero-visual-title">From first thought<br>to <em>finished product.</em></div><div class="hero-flow"><div class="hero-flow-line" aria-hidden="true"></div><div class="hero-flow-step"><span class="hero-flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 5.5v15M8 7h8M8 11h6"/></svg></span><span><b>Understand</b><small>Find the real problem</small></span><i>01</i></div><div class="hero-flow-step"><span class="hero-flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span><b>Build</b><small>Design, engineer, connect</small></span><i>02</i></div><div class="hero-flow-step"><span class="hero-flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 10 11l3.5 3.5L21 6M15 6h6v6"/></svg></span><span><b>Deliver</b><small>Launch with purpose</small></span><i>03</i></div></div><div class="hero-visual-foot"><span><i></i> WEB · AI · PRODUCT</span><span class="mono">BUILT WITH INTENT ↗</span></div></aside></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><div class="kicker mono">INDEPENDENT DEVELOPER · PANJAB, INDIA</div><h1>Build ideas.<br><span class="stroke">Make</span> them <span class="accent">real.</span></h1><div class="hero-role mono" aria-label="Full-Stack Developer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="hero-role-prefix">I BUILD AS A</span><span class="typewriter" id="heroTypewriter" aria-live="polite">Full-Stack Developer</span><span class="type-caret" aria-hidden="true"></span></div><p class="lede">I’m Tanveer Singh — a full-stack developer and AI builder creating digital products that feel clear, work hard and make complex things easier.</p><div class="actions"><a class="btn btn-dark" href="#contact">Start a project <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn btn-line" href="#work">Explore selected work <span>↓</span></a></div><div class="hero-foot mono"><span><i></i> OPEN TO REMOTE WORK</span><span>WEB · AI · DIGITAL PRODUCTS</span></div></div><aside class="hero-side-visual hero-cinematic" aria-label="Cinematic portrait of Tanveer Singh, full-stack developer">
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="cinema-light cinema-light-one" aria-hidden="true"></div>
+  <div class="cinema-light cinema-light-two" aria-hidden="true"></div>
+  <div class="cinema-orbit cinema-orbit-one" aria-hidden="true"></div>
+  <div class="cinema-orbit cinema-orbit-two" aria-hidden="true"></div>
+  <img class="cinema-portrait" src="assets/about-tanveer-portrait-v7.webp" alt="Tanveer Singh, full-stack developer and AI builder" fetchpriority="high">
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="cinema-topline"><span class="mono">INDEPENDENT · CREATIVE TECHNOLOGY</span><span class="cinema-index mono">TS / 01</span></div>
+  <div class="cinema-side-note mono">BUILDING WHAT’S NEXT <span>—</span> PANJAB, INDIA</div>
+  <div class="cinema-focus" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="cinema-caption"><span class="mono">THE MIND BEHIND THE BUILD</span><strong>Tanveer Singh<span>.</span></strong><div class="cinema-caption-foot"><span>FULL-STACK DEVELOPER</span><span class="cinema-live"><i></i> OPEN TO REMOTE WORK</span></div></div>
+  <div class="cinema-coordinate mono">31° 38' N&nbsp;&nbsp; 74° 52' E</div>
+</aside></div></section>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>FULL-STACK ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>INTERACTIVE EXPERIENCES</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b><span>FULL-STACK ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>INTERACTIVE EXPERIENCES</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b></div></div>
 <section class="section about" id="about"><div class="wrap about-grid"><div class="about-mark reveal"><figure class="about-portrait" aria-label="Portrait of Tanveer Singh"><div class="portrait-topline mono"><span>THE PERSON BEHIND THE PRODUCT</span><span>TS / 2026</span></div><img src="assets/about-tanveer-portrait-v7.webp" alt="Tanveer Singh, full-stack developer" loading="lazy"><figcaption><span class="portrait-caption-name">Tanveer Singh</span><span class="portrait-caption-role mono">FULL-STACK DEVELOPER · AI BUILDER</span></figcaption></figure></div><div class="about-copy reveal"><div class="eyebrow mono">A LITTLE ABOUT ME</div><h3>Thoughtful design.<br>Reliable code. Useful tools.</h3><p>I’m Tanveer Singh, a full-stack developer and forward-deployed engineer based in Panjab, India. I work across web applications, APIs, databases, ecommerce and AI-powered tools — helping ideas move from a clear brief to a working product.</p><p>My approach is practical: understand the real problem, choose technology that serves it, and make the experience feel natural for the people using it. The best engineering should make complexity feel simple.</p><div class="stats"><div><strong>3+ yrs</strong><span>Building products</span></div><div><strong>B.Tech</strong><span>Computer science</span></div><div><strong>Remote</strong><span>Worldwide</span></div></div><a class="btn btn-line" style="margin-top:28px" href="https://www.singhtanveer.com/about">More about Tanveer <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
 <section class="section services" id="services"><div class="wrap"><div class="section-top reveal"><div><div class="eyebrow mono">WHAT I DO</div><h2 class="heading">Three ways to<br>move an idea forward.</h2></div><p class="section-intro">I connect engineering, applied intelligence and experience design around what your product actually needs.</p></div><div class="service-grid"><article class="service reveal"><span class="service-num">01 / PRODUCT & SYSTEMS</span><span class="service-link">↗</span><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 8h8M8 12h4M8 16h8"/></svg></div><h3>Web applications</h3><p>Custom applications, SaaS products, customer portals and APIs built around real workflows.</p></article><article class="service reveal"><span class="service-num">02 / APPLIED INTELLIGENCE</span><span class="service-link">↗</span><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div><h3>AI & automation</h3><p>AI assistants, document search, RAG and connected workflows that make routine work easier.</p></article><article class="service reveal"><span class="service-num">03 / BRAND & INTERACTION</span><span class="service-link">↗</span><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01M7 13h4m-4 3h10"/></svg></div><h3>Web experiences</h3><p>Responsive websites, ecommerce and frontend interfaces with clarity, speed and character.</p></article></div><a class="btn btn-line" style="margin-top:24px" href="https://www.singhtanveer.com/services">Explore all services <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></section>
