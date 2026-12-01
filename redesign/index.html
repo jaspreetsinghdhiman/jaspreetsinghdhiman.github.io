@@ -1460,6 +1460,129 @@ button:active{transform:scale(.97)}
  .footer-cta-link{min-height:78px!important;padding:15px!important}
  .footer-main{margin-top:34px!important;padding-top:30px!important}
 }
+
+/* Cohesive section palette + mobile-first type refinement */
+:root{
+ --paper:#f4f3ec;
+ --white:#fffefa;
+ --ink:#17211b;
+ --muted:#68736a;
+ --line:#d9dfd5;
+ --acid:#718b78;
+ --sage:#a7bba6;
+ --forest:#17251c;
+}
+body{background:var(--paper);color:var(--ink)}
+.header{background:rgba(244,243,236,.94);border-color:#d9dfd5}
+.hero{background:linear-gradient(180deg,#f4f3ec 0%,#f0f1e9 100%)}
+.hero .kicker,.hero .hero-foot{color:#667268}
+.hero .lede{color:#5f6b61}
+.about{background:#fffefa}
+.about-mark{background:linear-gradient(145deg,#a7bba6,#718b78);color:#17251c}
+.services{background:#edf0e8}
+.service{background:#fbfcf8;border-color:#dce3d9}
+.service-icon{background:#f0f3ed;color:#526e58;border-color:#d8e0d5}
+.work{background:#17221b;color:#f4f3ec}
+.work .work-row{background:#f4f3ec;color:#17211b;border:1px solid #ffffff1a}
+.work .work-row-main p{color:#5f6b61}
+.work .work-row-bottom{border-color:#d9dfd5;color:#647064}
+.stack{background:#fffefa}
+.stack .chips span{background:#f6f7f2;border-color:#dce2d9;color:#35463a}
+.stack .chips span:hover{background:#e2eadf;border-color:#718b78}
+.process{background:#e9ede5}
+.process .steps{border-color:#cbd5c9}
+.process .step{border-color:#cbd5c9}
+.quote{background:#f7f6f0}
+.quote-card{background:#fffefa;border-color:#e0e3da}
+.quote-avatar{background:#dce7d9;color:#314a37}
+.contact{background:linear-gradient(135deg,#a7bba6 0%,#91a994 100%);color:#17251c}
+.contact .contact-copy{color:#34483a}
+.contact .contact-list{border-color:#526c585c}
+.contact .contact-list a{border-color:#526c585c}
+.footer{background:#17211b;color:#f4f3ec}
+.footer>.wrap>.footer-cta{background:linear-gradient(135deg,#24372a,#1b2a20)!important;border-color:#a7bba64a!important}
+.footer-main{border-color:#ffffff20}
+a:focus-visible,button:focus-visible{outline:2px solid #718b78;outline-offset:4px}
+@media(max-width:700px){
+ body{font-size:15px;line-height:1.65}
+ .wrap{width:min(calc(100% - 40px),var(--max))}
+ .topline{min-height:32px;height:auto;padding:7px 12px;font-size:9px;line-height:1.4;text-align:center}
+ .nav{height:64px}
+ .logo{font-size:20px}
+ .menu{width:42px;height:42px}
+ .hero{padding:46px 0 32px}
+ .hero h1{font-size:clamp(54px,14.5vw,76px);line-height:.94;letter-spacing:-.075em;margin:21px 0 18px}
+ .kicker,.eyebrow{font-size:10px;letter-spacing:.12em}
+ .lede{font-size:15px;line-height:1.72;max-width:36ch}
+ .actions{gap:10px;margin-top:23px}
+ .btn{min-height:48px;padding:14px 16px;font-size:11px}
+ .hero-foot{font-size:10px;gap:12px 18px;margin-top:27px}
+ .visual{height:340px;margin-top:22px}
+ .section{padding:68px 0}
+ .section-top{margin-bottom:27px}
+ .heading{font-size:clamp(38px,10.5vw,48px);line-height:1.02;letter-spacing:-.065em}
+ .section-intro{font-size:13px;line-height:1.75}
+ .about-grid,.stack-grid,.contact-grid{gap:26px}
+ .about-mark{width:min(100%,260px);margin:auto}
+ .about-mark strong{font-size:126px}
+ .about-mark small{font-size:9px}
+ .about-copy h3{font-size:clamp(26px,7.5vw,34px);line-height:1.12;margin-bottom:17px}
+ .about-copy p,.service p,.step p{font-size:13px;line-height:1.75}
+ .stats{gap:8px;margin-top:27px;padding-top:18px}
+ .stats strong{font-size:23px}
+ .stats span{font-size:8px;line-height:1.45;letter-spacing:.04em}
+ .service-grid{gap:11px}
+ .service{min-height:0;padding:22px 20px 24px}
+ .service-icon{width:45px;height:45px;margin:23px 0 17px;font-size:21px}
+ .service h3{font-size:24px;line-height:1.1}
+ .service p{max-width:34ch;margin-bottom:0}
+ .work .work-heading .heading{font-size:clamp(38px,10vw,50px)!important}
+ .work .work-heading-side p{font-size:13px;line-height:1.75}
+ .work .work-row{padding:15px!important}
+ .work .work-row-main{padding:17px 0 14px!important}
+ .work .work-row-main h3{font-size:27px!important;line-height:1.05!important}
+ .work .work-row-main p{font-size:12px!important;line-height:1.7!important}
+ .work .work-row-bottom{padding:11px 0 0!important;font-size:8px!important;line-height:1.5;letter-spacing:.06em!important}
+ .preview-caption{font-size:7px!important;letter-spacing:.08em}
+ .stack-row{gap:10px;padding:18px 0}
+ .stack-row h3{font-size:10px;letter-spacing:.09em}
+ .chips{gap:7px}
+ .chips span{font-size:11px;padding:8px 10px}
+ .steps{row-gap:20px}
+ .step{padding:19px 12px 8px 0}
+ .step:not(:first-child){padding-left:12px}
+ .step:nth-child(3){padding-left:0}
+ .step h3{font-size:23px;line-height:1.1;margin:17px 0 7px}
+ .step p{font-size:12px}
+ .quote-grid{gap:11px}
+ .quote-card{padding:22px 19px}
+ .quote-card blockquote{font-size:17px;line-height:1.5;margin:14px 0 20px}
+ .quote-person{font-size:11px}
+ .quote-person small{font-size:10px}
+ .contact .heading{font-size:clamp(48px,13vw,66px);line-height:.96}
+ .contact-copy{font-size:13px;line-height:1.75;margin:18px 0}
+ .contact-list a{font-size:12px;padding:17px 0}
+ .contact-list span{font-size:10px}
+ .footer>.wrap>.footer-cta{margin-top:24px!important;padding:23px 17px!important}
+ .footer-cta-copy>.mono{font-size:8px!important;letter-spacing:.11em!important}
+ .footer-cta h2{font-size:clamp(38px,10vw,49px)!important;line-height:.98!important}
+ .footer-cta-copy p{font-size:12px!important;line-height:1.7!important}
+ .footer-cta-meta{font-size:8px!important;letter-spacing:.07em!important}
+ .footer-cta-link{min-height:74px!important}
+ .footer-cta-link>span{font-size:10px!important}
+ .footer-main{margin-top:30px!important;padding-top:26px!important}
+ .footer-row{gap:14px}
+ .footer small{font-size:9px;line-height:1.5}
+ .footer a{font-size:11px}
+}
+@media(min-width:701px) and (max-width:1024px){
+ .section{padding:92px 0}
+ .hero h1{font-size:clamp(62px,8vw,92px)}
+ .visual{height:450px}
+ .service{padding:24px;min-height:310px}
+ .work .work-row{padding:23px!important}
+ .work .work-row-main h3{font-size:clamp(28px,3.8vw,42px)!important}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
