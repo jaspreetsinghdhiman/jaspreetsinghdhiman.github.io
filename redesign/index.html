@@ -970,6 +970,75 @@ button:active{transform:scale(.97)}
  .ticker:before,.ticker:after{display:none!important}
 }
 
+
+
+/* Follow-up refinement: calmer project gallery, seamless ticker, better footer rhythm */
+.ticker{padding:20px 0!important;min-height:64px!important;display:flex!important;align-items:center!important}
+.ticker-track{animation:marquee 38s linear infinite!important;gap:42px!important;padding-inline:2px!important}
+.ticker span{font-size:11px!important;font-weight:700!important;letter-spacing:.105em!important;white-space:nowrap!important}
+.ticker b{font-size:18px!important;line-height:1!important;opacity:.72!important}
+.ticker:hover .ticker-track{animation-play-state:paused!important}
+.work{position:relative!important}
+.work-heading{align-items:end!important;margin-bottom:48px!important}
+.work-showcase{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:22px!important}
+.work-side{gap:22px!important}
+.work-card{border-radius:8px!important;border:1px solid #ffffff1b!important;background:#1d2a21!important;box-shadow:0 8px 24px #0b120d16!important}
+.work-card:hover{transform:translateY(-4px)!important;box-shadow:0 22px 48px #080e0a45!important}
+.work-art{min-height:255px!important}
+.work-feature .work-art{min-height:500px!important}
+.work-art-product{background:radial-gradient(ellipse at 54% 48%,#a7bba62c,transparent 56%),linear-gradient(145deg,#34483a,#1c2a21 72%)!important}
+.work-art-ai{background:radial-gradient(ellipse at 50% 50%,#a7bba62a,transparent 60%),linear-gradient(145deg,#2c4032,#17241c)!important}
+.work-art-commerce{background:radial-gradient(ellipse at 50% 45%,#b9c6a52b,transparent 58%),linear-gradient(145deg,#414b39,#202b23)!important}
+.work-window{left:7%!important;right:7%!important;top:15%!important;bottom:12%!important;border-radius:9px!important;box-shadow:0 30px 70px #07100b80!important}
+.ai-canvas{transform:scale(.94)!important}
+.commerce-window{border-radius:8px!important;box-shadow:0 28px 58px #08100a65!important}
+.work-card-info{padding:25px 26px!important;gap:18px!important;min-height:142px!important}
+.work-type{font-size:9px!important;letter-spacing:.15em!important;color:#a7bba6!important}
+.work-card-info h3{font-size:clamp(24px,2.4vw,32px)!important;line-height:1.08!important;margin:9px 0 8px!important;color:#f1f3ec!important}
+.work-card-info p{font-size:13px!important;line-height:1.75!important;color:#b9c4b8!important;max-width:460px!important}
+.work-card-arrow{width:40px!important;height:40px!important;flex:0 0 40px!important;border:1px solid #a7bba66b!important;border-radius:50%!important;display:grid!important;place-items:center!important;color:#dce7d8!important}
+.work-disclaimer{margin-top:24px!important;padding-top:18px!important;color:#aeb9ad!important;font-size:10px!important;line-height:1.7!important}
+.work-disclaimer a{color:#d5e2d1!important}
+.footer-cta{padding-top:clamp(64px,8vw,96px)!important;padding-bottom:clamp(54px,7vw,78px)!important;gap:40px!important}
+.footer-main{padding-top:clamp(58px,7vw,84px)!important;padding-bottom:clamp(52px,6vw,74px)!important;column-gap:clamp(36px,6vw,92px)!important;row-gap:38px!important}
+.footer-brand>p{margin:25px 0 25px!important;max-width:300px!important}
+.footer-nav{gap:19px!important}
+.footer-nav>.mono{margin-bottom:13px!important}
+.footer-bottom{padding:24px 0 28px!important}
+@media(max-width:900px){
+ .work-showcase{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)!important;gap:14px!important}
+ .work-side{gap:14px!important}
+ .work-feature .work-art{min-height:430px!important}
+ .work-card-info{padding:20px!important}
+ .work-card-info p{font-size:12px!important}
+}
+@media(max-width:700px){
+ .ticker{min-height:58px!important;padding:17px 0!important}
+ .ticker-track{gap:28px!important;animation-duration:32s!important}
+ .ticker span{font-size:10px!important;letter-spacing:.09em!important}
+ .work{padding-top:82px!important;padding-bottom:88px!important}
+ .work-heading{margin-bottom:32px!important}
+ .work-showcase{grid-template-columns:minmax(0,1fr)!important;gap:15px!important}
+ .work-side{grid-template-rows:auto!important;gap:15px!important}
+ .work-feature .work-art{min-height:330px!important}
+ .work-side .work-art{min-height:270px!important}
+ .work-card-info{padding:21px 19px!important;min-height:0!important}
+ .work-card-info h3{font-size:26px!important}
+ .work-card-info p{font-size:12px!important;line-height:1.7!important}
+ .work-card-arrow{width:36px!important;height:36px!important;flex-basis:36px!important}
+ .work-disclaimer{margin-top:18px!important;padding-top:16px!important}
+ .footer-cta{padding:44px 0 40px!important;gap:24px!important}
+ .footer-main{padding:44px 0 40px!important;gap:36px 24px!important}
+ .footer-brand>p{margin:20px 0 21px!important}
+ .footer-nav{gap:16px!important}
+ .footer-nav>.mono{margin-bottom:8px!important}
+ .footer-bottom{padding:20px 0 23px!important;row-gap:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker-track{animation:none!important}
+ .work-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
