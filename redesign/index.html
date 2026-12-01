@@ -2119,6 +2119,41 @@ button:active,.btn:active,.nav-cta:active,.contact-primary:active,.footer-cta-li
  .site-mobile-hero>strong{font-size:clamp(16px,5vw,23px)}
 }
 
+
+/* More lifelike hardware finish for the portfolio previews */
+.hero-device-showcase{background:#e5e8df;perspective:1400px}
+.showcase-backdrop span{opacity:.55}
+.showcase-laptop{width:84%;left:3%;top:22%;transform:rotateX(2deg) rotateY(-7deg) rotateZ(-2deg);transform-style:preserve-3d;filter:drop-shadow(0 28px 23px #17211b35);animation:realLaptopFloat 8s ease-in-out infinite}
+.laptop-screen{position:relative;border:8px solid #202520;border-bottom-width:10px;border-radius:12px 12px 4px 4px;background:#171d18;box-shadow:inset 0 0 0 1px #ffffff36,0 1px 0 #ffffff80;overflow:hidden}
+.laptop-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#ffffff1c 0%,transparent 22%,transparent 78%,#ffffff0b 100%);z-index:4}
+.laptop-screen:before{content:"";position:absolute;z-index:5;top:2px;left:50%;width:3px;height:3px;transform:translateX(-50%);border-radius:50%;background:#687069;box-shadow:0 0 0 1px #0d120e}
+.laptop-base{position:relative;height:13px;margin:-1px -5.5% 0;background:linear-gradient(180deg,#c9ccc5 0%,#929991 35%,#e2e4dc 58%,#858c84 100%);clip-path:polygon(4% 0,96% 0,100% 75%,97% 100%,3% 100%,0 75%);border-radius:0 0 12px 12px;box-shadow:0 8px 10px #17211b30}
+.laptop-base:before{content:"";position:absolute;left:39%;top:0;width:22%;height:4px;background:linear-gradient(180deg,#7d847c,#cdd0c8);border-radius:0 0 7px 7px}
+.laptop-base:after{content:"";position:absolute;left:44%;top:5px;width:12%;height:4px;border:1px solid #81898080;border-radius:0 0 5px 5px;background:#c4c8c0}
+.site-desktop-screen{position:relative}
+.site-desktop-nav{background:#f7f6f0}
+.site-desktop-art{background:linear-gradient(145deg,#e5ebe2,#c5d2c2);box-shadow:inset 0 0 35px #718b7812}
+.site-desktop-copy>strong{font-size:clamp(27px,3.9vw,52px);text-shadow:0 1px 0 #ffffff80}
+.showcase-phone{width:25%;right:4%;bottom:10%;padding:6px;border:1px solid #727a71;border-radius:25px;background:linear-gradient(110deg,#111711,#485047 18%,#151b16 38%,#30382f 72%,#111711);box-shadow:0 25px 38px #17211b48, inset 0 0 0 1px #ffffff42;transform:rotate(5deg) translateZ(30px);animation:realPhoneFloat 7s ease-in-out infinite}
+.showcase-phone:before,.showcase-phone:after{content:"";position:absolute;left:-3px;width:2px;border-radius:3px;background:linear-gradient(90deg,#737a71,#252b25)}
+.showcase-phone:before{top:65px;height:22px}
+.showcase-phone:after{top:96px;height:32px}
+.phone-camera{top:7px;width:31px;height:6px;background:#101510;box-shadow:inset 0 1px 1px #ffffff18}
+.site-mobile-screen .phone-ui{background:#f4f3ec;box-shadow:inset 0 0 0 1px #ffffffb0;overflow:hidden}
+.site-mobile-nav{padding-top:12px}
+.site-mobile-hero>strong{font-size:clamp(20px,2.35vw,30px);line-height:.91}
+.showcase-note{color:#58695a}
+@keyframes realLaptopFloat{0%,100%{transform:rotateX(2deg) rotateY(-7deg) rotateZ(-2deg) translateY(0)}50%{transform:rotateX(1deg) rotateY(-5deg) rotateZ(-1deg) translateY(-5px)}}
+@keyframes realPhoneFloat{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(4deg) translateY(-7px)}}
+@media(max-width:700px){
+ .showcase-laptop{width:87%;left:1%;top:24%}
+ .laptop-screen{border-width:6px;border-bottom-width:8px;border-radius:9px 9px 3px 3px}
+ .laptop-base{height:10px}
+ .showcase-phone{width:27%;right:3%;bottom:11%;padding:5px;border-radius:20px}
+ .site-mobile-screen .phone-ui{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){.showcase-laptop,.showcase-phone{animation:none}}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
