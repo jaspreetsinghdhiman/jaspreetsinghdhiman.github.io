@@ -1204,6 +1204,22 @@ button:active{transform:scale(.97)}
  .menu[aria-expanded="true"] .menu-icon-open{display:none!important}
  .menu[aria-expanded="true"] .menu-icon-close{display:block!important}
 }
+
+/* Keep the mobile header and close control pinned while the menu is open,
+   including when the visitor opens navigation from a scrolled section. */
+@media(max-width:700px){
+ html.menu-open .header,
+ body.menu-open .header{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  width:100%!important;z-index:503!important;transform:none!important;
+ }
+ html.menu-open .nav,
+ body.menu-open .nav{position:relative!important;z-index:504!important}
+ html.menu-open .menu,
+ body.menu-open .menu{position:relative!important;z-index:506!important}
+ html.menu-open .menu-panel,
+ body.menu-open .menu-panel{position:fixed!important;top:66px!important;left:0!important;right:0!important;bottom:0!important;z-index:502!important}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
