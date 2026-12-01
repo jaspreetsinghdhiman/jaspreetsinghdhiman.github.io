@@ -1869,6 +1869,122 @@ button:active,.btn:active,.nav-cta:active,.contact-primary:active,.footer-cta-li
   .footer-cta-link>span small{font-size:9px!important}
 }
 
+
+
+/* Footer refinement: clearer brand, navigation rhythm and closing details */
+.footer{
+  position:relative!important;overflow:hidden!important;
+  padding-top:clamp(62px,7vw,94px)!important;
+}
+.footer:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#a7bba655 18%,#a7bba622 82%,transparent);
+}
+.footer>.wrap{position:relative;z-index:1}
+.footer>.wrap>.footer-cta{margin-bottom:clamp(46px,6vw,72px)!important}
+.footer-main{
+  display:grid!important;
+  grid-template-columns:minmax(230px,1.35fr) minmax(130px,.65fr) minmax(150px,.7fr)!important;
+  gap:clamp(28px,5vw,76px)!important;
+  padding-top:38px!important;
+  padding-bottom:34px!important;
+  border-top:1px solid #ffffff24!important;
+}
+.footer-brand>p{color:#c2cbc1!important;font-size:14px!important;line-height:1.8!important;margin:20px 0 22px!important}
+.footer-location{color:#aab8a9!important;font-size:9px!important;letter-spacing:.12em!important}
+.footer-nav{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important}
+.footer-nav>.mono{color:#a7bba6!important;font-size:9px!important;letter-spacing:.16em!important;margin-bottom:7px!important}
+.footer-nav>a{
+  color:#e8ece5!important;font-size:13px!important;line-height:1.4!important;
+  transition:color .25s ease,transform .25s ease!important;
+}
+.footer-nav>a:hover{color:#b6cbb3!important;transform:translateX(3px)!important}
+.footer-nav>a span,.footer-nav>a svg{color:#829382!important}
+.footer-bottom{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;padding-top:18px!important;margin-top:0!important;
+  border-top:1px solid #ffffff20!important;
+}
+.footer-bottom small,.footer-bottom a{color:#aab5a8!important;font-size:9px!important;letter-spacing:.1em!important}
+.footer-bottom a{transition:color .2s ease!important}
+.footer-bottom a:hover{color:#f4f3ec!important}
+@media(max-width:700px){
+ .footer{padding-top:48px!important;padding-bottom:22px!important}
+ .footer>.wrap>.footer-cta{margin-bottom:38px!important}
+ .footer-main{
+   grid-template-columns:1fr 1fr!important;gap:30px 18px!important;
+   padding-top:28px!important;padding-bottom:24px!important;
+ }
+ .footer-brand{grid-column:1/-1!important;padding-bottom:22px!important;border-bottom:1px solid #ffffff20!important}
+ .footer-brand>p{font-size:13px!important;margin:14px 0!important}
+ .footer-location{font-size:8px!important}
+ .footer-nav{gap:12px!important}
+ .footer-nav>.mono{font-size:8px!important;margin-bottom:4px!important}
+ .footer-nav>a{font-size:12px!important}
+ .footer-bottom{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;padding-top:16px!important}
+ .footer-bottom small,.footer-bottom a{font-size:8px!important}
+ .footer-bottom a{grid-column:1/-1!important;justify-self:start!important}
+}
+
+/* Mobile navigation: animate the panel and the hamburger into place */
+@media(max-width:700px){
+ .menu-panel,.menu-panel.open{
+   display:grid!important;position:fixed!important;top:66px!important;left:0!important;right:0!important;bottom:0!important;
+   z-index:502!important;align-content:start!important;gap:0!important;
+   padding:20px 22px 36px!important;
+   background:rgba(244,243,236,.985)!important;
+   border-top:1px solid #d9dfd5!important;border-bottom:0!important;
+   opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+   transform:translate3d(0,-14px,0)!important;
+   transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .52s cubic-bezier(.22,1,.36,1),visibility .52s!important;
+   will-change:opacity,transform;
+ }
+ .menu-panel.open{
+   opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+   transform:translate3d(0,0,0)!important;
+ }
+ .menu-panel a{
+   display:flex!important;align-items:center!important;min-height:62px!important;
+   padding:14px 2px!important;border-bottom:1px solid #d9dfd5!important;
+   color:#1b2a20!important;font-size:clamp(19px,5vw,24px)!important;
+   letter-spacing:-.035em!important;
+   opacity:0;transform:translate3d(0,12px,0)!important;
+   transition:opacity .38s ease,transform .48s cubic-bezier(.22,1,.36,1)!important;
+ }
+ .menu-panel.open a{opacity:1;transform:translate3d(0,0,0)!important}
+ .menu-panel.open a:nth-child(1){transition-delay:.05s!important}
+ .menu-panel.open a:nth-child(2){transition-delay:.10s!important}
+ .menu-panel.open a:nth-child(3){transition-delay:.15s!important}
+ .menu-panel.open a:nth-child(4){transition-delay:.20s!important}
+ .menu-panel.open a:nth-child(5){transition-delay:.25s!important}
+ .menu{position:relative!important;z-index:506!important}
+ .menu .menu-icon{transition:opacity .25s ease,transform .42s cubic-bezier(.22,1,.36,1)!important}
+ .menu .menu-icon-open{transform:rotate(0) scale(1)!important}
+ .menu[aria-expanded="true"] .menu-icon-open{transform:rotate(90deg) scale(.65)!important;opacity:0!important}
+ .menu .menu-icon-close{display:block!important;position:absolute!important;inset:9px!important;opacity:0!important;transform:rotate(-90deg) scale(.65)!important}
+ .menu[aria-expanded="true"] .menu-icon-close{opacity:1!important;transform:rotate(0) scale(1)!important}
+ html.menu-open,body.menu-open{overflow:hidden!important;overscroll-behavior:none!important}
+}
+
+/* Calmer, consistent scroll reveals across sections and cards */
+.reveal{
+ opacity:0!important;transform:translate3d(0,24px,0)!important;
+ transition:opacity .72s cubic-bezier(.22,1,.36,1),
+            transform .78s cubic-bezier(.22,1,.36,1)!important;
+ transition-delay:var(--reveal-delay,0ms)!important;
+}
+.reveal.visible{opacity:1!important;transform:translate3d(0,0,0)!important}
+.service.reveal,.work-row.reveal,.stack-row.reveal,.step.reveal,.feedback-card.reveal,.contact-option.reveal{
+ transition-duration:.7s!important;
+}
+@media(max-width:700px){
+ .reveal{transform:translate3d(0,18px,0)!important;transition-duration:.64s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal,.reveal.visible{opacity:1!important;transform:none!important;transition:none!important}
+ .menu-panel,.menu-panel a,.menu .menu-icon{transition:none!important}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
