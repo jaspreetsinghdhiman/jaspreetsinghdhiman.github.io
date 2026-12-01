@@ -1248,6 +1248,95 @@ button:active{transform:scale(.97)}
  .work .work-row-main p{font-size:12px!important;line-height:1.75!important}
  .work .work-row-bottom{padding:13px 0 0 41px!important;gap:10px 16px!important}
 }
+
+/* Premium illustrative preview panels for the capability cards */
+.work-preview{position:relative;min-height:250px;margin:0 0 26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:24px 26px 34px;isolation:isolate}
+.work-preview:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 10%,#a7bba64a,transparent 38%),linear-gradient(135deg,#e9eee6,#dce5dc)}
+.work-preview-app{background:#e5ebe4}
+.preview-browser,.preview-web-browser{width:min(100%,570px);margin:auto;background:#f9faf7;border:1px solid #cbd5ca;border-radius:9px;overflow:hidden;box-shadow:0 18px 42px #18271d1b;transform:translateY(5px)}
+.preview-browser-bar,.preview-web-bar{height:29px;display:flex;align-items:center;gap:5px;padding:0 11px;background:#f0f2ed;border-bottom:1px solid #e1e5de}
+.preview-browser-bar>span,.preview-web-bar>span{width:6px;height:6px;border-radius:50%;background:#c2c9c0}
+.preview-browser-bar>b,.preview-web-bar>b{margin:auto;font:8px var(--mono);color:#788278;font-weight:500}
+.preview-browser-bar>i{font-style:normal;color:#718b78;font-size:11px}
+.preview-app-layout{display:grid;grid-template-columns:36px 1fr;min-height:160px}
+.preview-sidebar{background:#202e25;display:flex;flex-direction:column;align-items:center;gap:13px;padding:12px 0}
+.preview-sidebar strong{font-size:12px;color:#b8cbb7;margin-bottom:5px}
+.preview-sidebar span{width:12px;height:12px;border-radius:3px;background:#718b786b}
+.preview-sidebar span.active{background:#a7bba6}
+.preview-app-content{padding:13px 17px 10px}
+.preview-app-heading{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#26352a}
+.preview-app-heading i{font-style:normal;color:#9aa398}
+.preview-kpis{display:flex;gap:9px;margin:12px 0}
+.preview-kpis>span{flex:1;padding:8px 10px;background:#f0f3ee;border:1px solid #e5e9e2;border-radius:4px;display:grid;gap:3px}
+.preview-kpis small,.preview-chart-head small{font:7px var(--mono);color:#899489}
+.preview-kpis b{font-size:15px;color:#26352a}
+.preview-kpis i{font:7px var(--mono);font-style:normal;color:#66856b}
+.preview-chart{padding:8px 10px 0;border:1px solid #e8ece6;border-radius:4px}
+.preview-chart-head{display:flex;justify-content:space-between;color:#465448;font-size:8px}
+.preview-chart svg{width:100%;height:54px;margin-top:4px;overflow:visible}
+.chart-fill{fill:#a7bba642}.chart-line{fill:none;stroke:#718b78;stroke-width:2.4;vector-effect:non-scaling-stroke}
+.preview-caption{position:absolute;left:26px;right:26px;bottom:13px;display:flex;justify-content:space-between;color:#738174;font-size:8px;letter-spacing:.12em}
+.preview-caption i{font-style:normal;color:#8e9a8d}
+.work-preview-ai{background:linear-gradient(135deg,#202e25,#263b2d);color:#f4f3ec}
+.work-preview-ai:before{background:radial-gradient(circle at 50% 50%,#718b7844,transparent 58%),linear-gradient(135deg,#24352a,#17211b)}
+.preview-ai-top{display:flex;align-items:center;gap:8px;color:#c6d4c5;font:8px var(--mono);letter-spacing:.12em}
+.preview-ai-dot{width:6px;height:6px;border-radius:50%;background:#a7bba6;box-shadow:0 0 0 4px #a7bba622}
+.preview-ai-top i{margin-left:auto;font-style:normal;color:#a7bba6;font-size:7px}
+.preview-flow-canvas{width:min(100%,480px);margin:17px auto 12px;display:grid;justify-items:center}
+.preview-node{width:65%;padding:10px 13px;border:1px solid #a7bba64d;background:#ffffff0b;border-radius:5px;box-shadow:0 8px 24px #00000012}
+.preview-node small{display:block;color:#a7bba6;font:7px var(--mono);letter-spacing:.12em;margin-bottom:6px}
+.preview-node b{display:block;color:#f4f3ec;font-size:10px;font-weight:600}
+.preview-node b span{color:#b7cdb5;margin-right:5px}
+.preview-node>i{display:block;color:#aebcaf;font-size:8px;font-style:normal;margin-top:4px}
+.preview-connector{height:18px;width:1px;background:#a7bba6;position:relative}
+.preview-connector span{position:absolute;bottom:0;left:-3px;width:7px;height:7px;border-right:1px solid #a7bba6;border-bottom:1px solid #a7bba6;transform:rotate(45deg)}
+.preview-agent{border-color:#a7bba6a8;background:#a7bba61a}
+.preview-branches{width:65%;height:17px;border-top:1px solid #a7bba6;display:flex;justify-content:space-between;margin-top:15px}
+.preview-branches span{height:17px;width:1px;background:#a7bba6}
+.preview-output-row{width:100%;display:flex;justify-content:space-between;gap:12px}
+.preview-output{width:calc(50% - 6px);padding:8px 10px}
+.preview-output b{font-size:8px}
+.preview-output b span{float:right;color:#a7c9a3}
+.preview-ai-foot{display:flex;justify-content:space-between;color:#a7bba6;font:7px var(--mono);letter-spacing:.08em}
+.work-preview-web{background:#e8e5dc}
+.work-preview-web:before{background:radial-gradient(circle at 75% 25%,#a7bba64d,transparent 42%),linear-gradient(135deg,#e8e5dc,#d8ded4)}
+.preview-web-browser{background:#f7f5ee}
+.preview-web-page{padding:0 18px 12px;background:#f7f5ee}
+.preview-web-nav{height:32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e0e2d9;color:#26352a}
+.preview-web-nav b{font-size:10px;letter-spacing:-.04em}
+.preview-web-nav b span{color:#718b78}
+.preview-web-nav small{font:6px var(--mono);color:#788278}
+.preview-web-nav i{font-style:normal;color:#718b78;font-size:11px}
+.preview-web-hero{padding:17px 4px 13px;display:flex;flex-direction:column;align-items:flex-start}
+.preview-web-hero small{font:7px var(--mono);letter-spacing:.12em;color:#718b78}
+.preview-web-hero>b{font-size:clamp(21px,3vw,33px);line-height:.97;letter-spacing:-.07em;color:#1b2920;margin:8px 0}
+.preview-web-hero>b em{font-style:normal;color:#718b78}
+.preview-web-hero>span{font-size:8px;color:#69756a}
+.preview-web-hero>i{margin-top:10px;padding:6px 9px;background:#1c2b21;color:#f4f3ec;font:7px var(--mono);font-style:normal}
+.preview-web-tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;height:30px}
+.preview-web-tiles span{background:#c5d0c3}
+.preview-web-tiles span:nth-child(2){background:#d9d6c9}
+.preview-web-tiles span:nth-child(3){background:#718b78}
+.work-row{display:block}
+.work-row:hover .preview-browser,.work-row:hover .preview-web-browser{transform:translateY(0) scale(1.012)}
+.work-row:hover .preview-flow-canvas{transform:translateY(-2px)}
+.work-preview,.work-preview *{transition:transform .35s ease,filter .35s ease}
+@media(max-width:700px){
+ .work-preview{min-height:205px;padding:18px 15px 31px;margin-bottom:19px}
+ .preview-caption{left:15px;right:15px;font-size:7px}
+ .preview-app-layout{min-height:135px}
+ .preview-app-content{padding:10px}
+ .preview-kpis{margin:8px 0}
+ .preview-kpis>span{padding:6px}
+ .preview-kpis b{font-size:12px}
+ .preview-chart svg{height:42px}
+ .preview-flow-canvas{margin:12px auto 9px}
+ .preview-node{padding:8px 10px}
+ .preview-web-page{padding:0 12px 9px}
+ .preview-web-hero{padding:13px 3px 10px}
+ .preview-web-nav small{font-size:5px}
+}
+@media(prefers-reduced-motion:reduce){.work-preview,.work-preview *{transition:none!important}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
@@ -1261,16 +1350,19 @@ button:active{transform:scale(.97)}
 <div class="work-heading reveal"><div><div class="eyebrow mono">A CLOSER LOOK / WHAT I BUILD</div><h2 class="heading" id="work-heading-title">Web apps, AI<br><span>& digital experiences.</span></h2></div><div class="work-heading-side"><span class="work-heading-tag"><i></i> CAPABILITIES IN PRACTICE</span><p>Full-stack web application development, practical AI automation and responsive website experiences — planned around real users and business goals.</p><a class="work-archive" href="https://www.singhtanveer.com/work" aria-label="Explore selected development projects">EXPLORE SELECTED PROJECTS <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
 <div class="work-list">
 <a class="work-row work-row-feature reveal" href="https://www.singhtanveer.com/work" aria-label="Explore web applications and product engineering work">
+<div class="work-preview work-preview-app" aria-label="Illustrative web application preview"><div class="preview-browser"><div class="preview-browser-bar"><span></span><span></span><span></span><b>workspace.app</b><i>↗</i></div><div class="preview-app-layout"><div class="preview-sidebar"><strong>◈</strong><span class="active"></span><span></span><span></span><span></span></div><div class="preview-app-content"><div class="preview-app-heading"><span>Overview</span><i>•••</i></div><div class="preview-kpis"><span><small>Revenue</small><b>$48.2k</b><i>↗ 12.8%</i></span><span><small>Active users</small><b>2,840</b><i>↗ 8.4%</i></span></div><div class="preview-chart"><div class="preview-chart-head"><b>Performance</b><small>LAST 7 DAYS</small></div><svg viewBox="0 0 420 92" preserveAspectRatio="none" aria-hidden="true"><path class="chart-fill" d="M0 74 C35 69 40 48 78 56 S126 73 160 42 S210 53 245 29 S292 46 328 20 S380 29 420 5 V92 H0Z"/><path class="chart-line" d="M0 74 C35 69 40 48 78 56 S126 73 160 42 S210 53 245 29 S292 46 328 20 S380 29 420 5"/></svg></div></div></div></div><span class="preview-caption mono">ILLUSTRATIVE UI CONCEPT <i>01 / 03</i></span></div>
 <div class="work-row-top"><span class="work-row-index">01</span><span class="work-row-category">PRODUCT ENGINEERING</span><span class="work-row-meta">WEB APPS / PLATFORMS</span></div>
 <div class="work-row-main"><div><h3>Web applications<span>.</span></h3><p>Custom web application development for SaaS products, business dashboards, customer portals and API-connected workflows.</p></div><span class="work-row-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
 <div class="work-row-bottom"><span>01 — STRUCTURE</span><span>02 — INTERACTION</span><span>03 — DELIVERY</span></div>
 </a>
 <a class="work-row reveal" href="https://www.singhtanveer.com/work" aria-label="Explore applied AI and automation work">
+<div class="work-preview work-preview-ai" aria-label="Illustrative AI automation workflow preview"><div class="preview-ai-top"><span class="preview-ai-dot"></span><span>FLOW BUILDER</span><i>ACTIVE FLOW ↗</i></div><div class="preview-flow-canvas"><div class="preview-node preview-trigger"><small>TRIGGER</small><b><span>✳</span> New request</b><i>Incoming event</i></div><div class="preview-connector"><span></span></div><div class="preview-node preview-agent"><small>AI PROCESS</small><b><span>✦</span> AI assistant</b><i>Understand &amp; route</i></div><div class="preview-branches"><span></span><span></span></div><div class="preview-output-row"><div class="preview-node preview-output"><small>OUTPUT 01</small><b>Reply sent <span>✓</span></b></div><div class="preview-node preview-output"><small>OUTPUT 02</small><b>Task created <span>✓</span></b></div></div></div><div class="preview-ai-foot"><span>● ALL SYSTEMS CONNECTED</span><span>3 STEPS · 2 ACTIONS</span></div><span class="preview-caption mono">ILLUSTRATIVE WORKFLOW <i>02 / 03</i></span></div>
 <div class="work-row-top"><span class="work-row-index">02</span><span class="work-row-category">APPLIED AI</span><span class="work-row-meta">AUTOMATION / INTEGRATION</span></div>
 <div class="work-row-main"><div><h3>Intelligent workflows<span>.</span></h3><p>AI automation, intelligent assistants, document search and connected workflows that reduce repetitive tasks and simplify complex processes.</p></div><span class="work-row-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
 <div class="work-row-bottom"><span>01 — CONNECT</span><span>02 — AUTOMATE</span><span>03 — IMPROVE</span></div>
 </a>
 <a class="work-row reveal" href="https://www.singhtanveer.com/work" aria-label="Explore web design and commerce work">
+<div class="work-preview work-preview-web" aria-label="Illustrative responsive website design preview"><div class="preview-web-browser"><div class="preview-web-bar"><span></span><span></span><span></span><b>studio.website</b></div><div class="preview-web-page"><div class="preview-web-nav"><b>STUDIO<span>.</span></b><small>WORK&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</small><i>↗</i></div><div class="preview-web-hero"><small>DESIGN WITH INTENTION</small><b>Make space<br>for <em>better ideas.</em></b><span>Thoughtful digital experiences, made to move people.</span><i>EXPLORE ↗</i></div><div class="preview-web-tiles"><span></span><span></span><span></span></div></div></div><span class="preview-caption mono">ILLUSTRATIVE WEB CONCEPT <i>03 / 03</i></span></div>
 <div class="work-row-top"><span class="work-row-index">03</span><span class="work-row-category">WEB & COMMERCE</span><span class="work-row-meta">BRAND / DIGITAL EXPERIENCE</span></div>
 <div class="work-row-main"><div><h3>Digital experiences<span>.</span></h3><p>Responsive website design, ecommerce storefronts and frontend development focused on accessibility, performance and consistent experiences across devices.</p></div><span class="work-row-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
 <div class="work-row-bottom"><span>01 — DISCOVER</span><span>02 — DESIGN</span><span>03 — BUILD</span></div>
