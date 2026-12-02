@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="JS monogram">
+<defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#c8cbbd"/><stop offset="1" stop-color="#899080"/></linearGradient>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce6a5"/><stop offset=".5" stop-color="#b5c95b"/><stop offset="1" stop-color="#778d31"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-style="italic">
+ <text x="22" y="88" font-size="112" fill="url(#silver)">J</text>
+ <text x="63" y="91" font-size="103" fill="url(#lime)">S</text>
+</g>
+<path d="M14 88 C44 112 103 103 143 35 C112 65 66 76 22 82" fill="none" stroke="url(#lime)" stroke-width="5.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M18 87 C53 101 103 86 135 43" fill="none" stroke="#f1f3df" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M139 12 L143 25 L156 29 L143 33 L139 46 L135 33 L122 29 L135 25Z" fill="#b5c95b"/>
+</svg>
