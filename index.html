@@ -3,12 +3,12 @@
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YGMZKT1KZS"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GMZKT1KZS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-YGMZKT1KZS');
+  gtag('config', 'G-GMZKT1KZS');
 </script>
 
 <meta charset="utf-8"/>
@@ -22,9 +22,9 @@
 <meta content="#0b0d08" name="theme-color"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="nosniff" http-equiv="X-Content-Type-Options"/>
-<meta content="1311" property="og:image:width"/>
-<meta content="1200" property="og:image:height"/>
-<title>Jaspreet Singh Dhiman | Frontend Developer in India</title><meta name="description" content="Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience."><link rel="canonical" href="https://jaspreetsinghdhiman.github.io/"><meta property="og:url" content="https://jaspreetsinghdhiman.github.io/"><meta property="og:description" content="Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience.">
+
+
+<title>Jaspreet Singh | Frontend Developer in India</title><meta name="description" content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress."><link rel="canonical" href="https://jaspreetsinghdhiman.github.io/"><meta property="og:url" content="https://jaspreetsinghdhiman.github.io/"><meta property="og:description" content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -287,7 +287,7 @@ section{padding:var(--sec) var(--pad);position:relative}
 @media(max-width:700px){
  .menu-toggle{display:flex}
  .nav-links>a{display:none}
- .mobile-menu{position:fixed;inset:0;z-index:1100;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:80px var(--pad) 40px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.18,1)}
+ .mobile-menu{position:fixed;inset:68px 0 0;z-index:139;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:28px var(--pad) 40px;overflow-y:auto;overscroll-behavior:contain;transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.18,1)}
  .mobile-menu.open{transform:none}
  .mobile-menu a{font:700 clamp(34px,11vw,58px)/1 "Unbounded",sans-serif;color:var(--fg);text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
  .mobile-menu .mobile-meta{margin-top:22px;color:var(--mute);font-size:10px;line-height:1.6}
@@ -596,9 +596,82 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 .pwa-install-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.pwa-install-btn{min-height:34px;padding:0 11px;font-size:10px}}
 @media(max-width:560px){nav{padding-inline:4vw}.nav-links{gap:9px}.pwa-install-btn{padding:0 9px;min-height:32px;font-size:9px}.pwa-install-btn>span:first-child{display:none}#th{width:31px;height:31px}}
+
+/* --- Interactive 3D hero sculpture --- */
+.hero-stage{position:absolute;z-index:1;right:clamp(24px,7vw,110px);top:17%;width:clamp(250px,32vw,470px);aspect-ratio:1;display:grid;place-items:center;perspective:1100px;pointer-events:auto;isolation:isolate;opacity:.94;transform:translateZ(0)}
+.hero-stage::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb,var(--acc) 22%,transparent),transparent 68%);filter:blur(20px);z-index:-1}
+.hero-core{position:relative;width:43%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--on);font:900 clamp(34px,5vw,68px) "Unbounded",sans-serif;letter-spacing:-.1em;background:radial-gradient(circle at 32% 24%,#f0f5c9 0%,#c5d77a 13%,#849b3e 38%,#35421b 72%,#141a0c 100%);box-shadow:inset -18px -20px 35px rgba(0,0,0,.48),inset 8px 9px 18px rgba(255,255,255,.35),0 0 55px color-mix(in srgb,var(--acc) 30%,transparent),0 28px 60px rgba(0,0,0,.3);transform-style:preserve-3d}
+.hero-core::after{content:"";position:absolute;inset:8%;border:1px solid rgba(255,255,255,.25);border-radius:50%;transform:translateZ(18px)}
+.hero-orbit{position:absolute;inset:7%;border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);border-radius:50%;transform-style:preserve-3d;box-shadow:0 0 22px color-mix(in srgb,var(--acc) 12%,transparent)}
+.hero-orbit.one{transform:rotateX(68deg) rotateZ(-24deg);animation:orbit-drift 18s linear infinite}
+.hero-orbit.two{inset:0;transform:rotateY(68deg) rotateZ(28deg);border-color:color-mix(in srgb,var(--fg) 32%,transparent);animation:orbit-drift 24s linear infinite reverse}
+.hero-orbit.three{inset:17%;transform:rotateX(72deg) rotateZ(70deg);border-style:dashed;opacity:.55;animation:orbit-drift 30s linear infinite}
+.hero-orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--acc2);box-shadow:0 0 18px var(--acc);top:8%;left:18%}
+.hero-orbit.two i{top:76%;left:83%;width:8px;height:8px;background:var(--fg)}
+.hero-orbit.three i{top:48%;left:-4%;width:6px;height:6px}
+.hero-stage-label{position:absolute;right:2%;bottom:13%;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:9px}
+.hero-stage-label::before{content:"";width:24px;height:1px;background:var(--acc)}
+@keyframes orbit-drift{to{rotate:0 0 1 360deg}}
+@media(max-width:900px){.hero-stage{width:clamp(190px,38vw,280px);right:2vw;top:15%;opacity:.55}.hero-stage-label{display:none}.hero h1{max-width:100%;text-shadow:0 2px 25px var(--bg)}}
+@media(max-width:560px){.hero-stage{width:190px;right:-25px;top:13%;opacity:.38}.hero-stage .hero-core{width:39%}.hero h1{position:relative;z-index:3}.hero-copy,.hero-contact-btn{position:relative;z-index:3}}
+@media(prefers-reduced-motion:reduce){.hero-orbit{animation:none!important}}
+
+
+/* Phase 4: consistent keyboard focus and reduced-motion-friendly controls. */
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{
+ outline:2px solid var(--acc);
+ outline-offset:4px;
+}
+:where(button,a){-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed;opacity:.55}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .hero-stage{transform:none!important}
+}
+
+/* --- Phase 3: homepage section and project presentation refinement --- */
+#about,#frontend-specialties,#services,#process,#why,#frontend-craft,#contact{scroll-margin-top:84px}
+#frontend-specialties{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(115deg,color-mix(in srgb,var(--card) 72%,transparent),transparent 72%)}
+#frontend-specialties h2{max-width:1050px;letter-spacing:-.065em}
+#frontend-specialties p{max-width:780px}
+#services .section-head{padding-bottom:18px;border-bottom:1px solid var(--line)}
+#services .side-note{max-width:340px}
+#work{display:flex;flex-direction:column;justify-content:center}
+#work .small-note{max-width:330px;color:var(--mute);font-size:12px;line-height:1.65}
+#work .filters{max-width:70%;padding:3px 0 8px}
+#work .pj{isolation:isolate}
+#work .pj::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,15,9,.02) 0%,transparent 42%,rgba(12,15,9,.08) 100%)}
+#work .pj>*{z-index:1}
+#work .project-preview{height:clamp(170px,25vh,245px);border-radius:20px;background:rgba(255,255,255,.18);box-shadow:0 14px 36px rgba(0,0,0,.1)}
+#work .project-preview img{width:100%;height:100%;object-fit:cover;filter:none;transform:scale(1.001);transition:transform .8s var(--ease),filter .8s var(--ease)}
+#work .pj:hover .project-preview img{transform:scale(1.055);filter:saturate(1.08)}
+#work .pj h3{letter-spacing:-.065em}
+#process .st{box-shadow:0 20px 55px rgba(0,0,0,.08);transition:box-shadow .5s var(--ease)}
+#process .st:hover{box-shadow:0 28px 70px rgba(0,0,0,.18)}
+#why>h2{font-size:clamp(42px,8vw,112px);margin-bottom:12px}
+#contact .cg{position:relative;z-index:2}
+#contact .fm{padding:clamp(20px,3vw,38px);border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--card) 36%,transparent);backdrop-filter:blur(14px)}
+#contact .fd input,#contact .fd textarea,#contact .fd select{min-height:48px}
+#contact .mag{min-height:58px}
+@media(max-width:900px){
+ #work .work-tools{align-items:flex-start;flex-direction:column;margin-inline:0}
+ #work .filters{max-width:100%;width:100%;padding-bottom:10px}
+ #work .pj{min-height:430px}
+ #work .project-preview{height:190px}
+ #contact .fm{padding:22px;border-radius:20px}
+}
+@media(max-width:560px){
+ #work .pj{min-height:390px;padding:20px}
+ #work .project-preview{height:165px;margin:6px 0 12px;border-radius:14px}
+ #work .project-top{gap:8px;align-items:flex-start}
+ #work .project-type{max-width:42%;text-align:right;font-size:8px}
+ #work .pj .go{font-size:9px}
+ #contact .fm{padding:18px}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
-<meta content="Jaspreet Singh Dhiman" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh Dhiman" property="og:site_name"/><meta content="Jaspreet Singh Dhiman | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/jaspreet.webp" property="og:image"/><meta content="Portrait of Jaspreet Singh Dhiman, Frontend Developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh Dhiman | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/jaspreet.webp" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh Dhiman", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh Dhiman | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh Dhiman | Frontend Developer in India", "description": "Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
+<meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
 <link href="quality-fixes.css?v=20261115-4" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a><a class="fix-skip" href="#top">Skip to content</a>
@@ -612,7 +685,7 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 <a class="d nav-logo" href="#top">JS.</a>
 <div class="nav-links">
 <a href="work.html">Work</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
-<button class="pwa-install-btn" id="pwaInstallBtn" type="button"><span aria-hidden="true">↓</span> <span>Install App</span></button><button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn">☰</button><button aria-label="Toggle theme" id="th">◐</button>
+<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn">☰</button><button aria-label="Toggle theme" id="th">◐</button>
 </div>
 </nav>
 <div class="pwa-install-toast" id="pwaInstallToast" role="status" aria-live="polite"></div>
@@ -626,6 +699,10 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 </div>
 <section class="hero" id="top" role="main" tabindex="-1">
 <div class="hero-grid"></div>
+<div class="hero-stage" id="heroStage" role="img" aria-label="Interactive three-dimensional olive and lime orbital sculpture">
+<div class="hero-orbit one"><i></i></div><div class="hero-orbit two"><i></i></div><div class="hero-orbit three"><i></i></div>
+<div class="hero-core" aria-hidden="true">JS</div><div class="hero-stage-label">Digital craft / 3D form</div>
+</div>
 <span class="stk" data-d="40" style="top:23vh;left:8vw">React ⚛</span>
 <span class="stk" data-d="-60" style="top:30vh;right:17vw">GSAP ✦</span>
 <span class="stk" data-d="80" style="top:49vh;left:45vw">● Available for work</span>
@@ -650,9 +727,9 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 <section id="about">
 <div class="lbl">01 — About</div>
 <div class="ab">
-<div class="ph d" id="ph"><picture><source srcset="jaspreet.webp" type="image/webp"/><img alt="Portrait of Jaspreet Singh Dhiman, Frontend Developer" decoding="async" height="1200" loading="lazy" src="jaspreet.jpg" width="1311"/></picture></div>
+<div class="ph d" id="ph"><picture><source srcset="jaspreet.webp" type="image/webp"/><img alt="Portrait of Jaspreet Singh, frontend developer" decoding="async" height="1200" loading="lazy" src="jaspreet.jpg" width="1311"/></picture></div>
 <div>
-<p id="abp">I'm Jaspreet Singh Dhiman, a frontend developer from Punjab, India, focused on turning strong visual ideas into fast, polished and memorable interfaces.</p>
+<p id="abp">I'm Jaspreet Singh, a frontend developer from Punjab, India, focused on turning strong visual ideas into fast, polished and memorable interfaces.</p>
 <div class="stats">
 <div><b class="d fix-experience" data-experience="" data-n="2">Professional Experience</b><span>Frontend development experience</span></div>
 <div><b class="d">Selected</b><span>Frontend demos</span></div>
@@ -859,6 +936,41 @@ if(!reduce){
   gsap.timeline().to(obj,{v:100,duration:1.8,ease:"power2.inOut",onUpdate:()=>$1("#cnt").textContent=Math.round(obj.v)})
  .call(startHero);
 }else startHero();
+
+
+/* Event-driven pointer tilt: animate only while the pointer is active or returning to rest. */
+(function(){
+ const stage=document.getElementById("heroStage");
+ if(!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+ let frame=0, targetX=0, targetY=0, currentX=0, currentY=0, active=false, visible=true;
+ const stop=()=>{if(frame){cancelAnimationFrame(frame);frame=0;}};
+ const render=()=>{
+  frame=0;
+  if(!visible || document.hidden) return;
+  currentX+=(targetX-currentX)*.09;
+  currentY+=(targetY-currentY)*.09;
+  stage.style.transform="perspective(1100px) rotateX("+currentX.toFixed(2)+"deg) rotateY("+currentY.toFixed(2)+"deg)";
+  const settling=Math.abs(targetX-currentX)>.08 || Math.abs(targetY-currentY)>.08;
+  if(active || settling) frame=requestAnimationFrame(render);
+  else stage.style.transform="perspective(1100px) rotateX(0deg) rotateY(0deg)";
+ };
+ const schedule=()=>{if(!frame && visible && !document.hidden) frame=requestAnimationFrame(render);};
+ stage.addEventListener("pointermove",event=>{
+  const rect=stage.getBoundingClientRect();
+  targetY=((event.clientX-rect.left)/rect.width-.5)*14;
+  targetX=-((event.clientY-rect.top)/rect.height-.5)*14;
+  active=true; schedule();
+ },{passive:true});
+ stage.addEventListener("pointerleave",()=>{active=false;targetX=0;targetY=0;schedule();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden) stop();else schedule();});
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+   visible=entries[0].isIntersecting;
+   if(!visible) stop(); else schedule();
+  },{threshold:0.05});
+  observer.observe(stage);
+ }
+})();
 
 const cur=$1("#cur");
 if(!reduce && matchMedia("(hover:hover)").matches){

@@ -1,6 +1,27 @@
 document.addEventListener('DOMContentLoaded',()=>{
-const update=()=>{const n=new Date();let m=Math.max(0,(n.getFullYear()-2025)*12+n.getMonth()-7);const y=Math.floor(m/12),r=m%12;document.querySelectorAll('[data-experience]').forEach(e=>e.textContent=(y?`${y} year${y!==1?'s':''}`:'')+(y&&r?' ':'')+(r?`${r} month${r!==1?'s':''}`:'')||'Less than a month')};update();setInterval(update,60000);
-document.querySelectorAll('form').forEach(old=>{if(!old.querySelector('[name="email"]')||!old.querySelector('textarea'))return;const form=old.cloneNode(true);old.replaceWith(form);form.removeAttribute('novalidate');form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),name=String(d.get('name')||'').trim(),email=String(d.get('email')||'').trim(),subject=String(d.get('subject')||d.get('type')||'Portfolio enquiry'),message=String(d.get('message')||d.get('msg')||'');const body=`Name: ${name}\nEmail: ${email}\n\n${message}`;location.href='mailto:jassp708737@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);let note=form.querySelector('.email-note');if(!note){note=document.createElement('p');note.className='email-note';note.setAttribute('role','status');form.append(note)}note.textContent='Your email application should open. Press Send there to deliver your message. Nothing has been sent by this website.'})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('#mobileMenu');menu?.classList.remove('open');menu?.setAttribute('aria-hidden','true');document.querySelector('#menuBtn')?.setAttribute('aria-expanded','false')}});
-document.querySelectorAll('[data-demo-url]').forEach(c=>{c.addEventListener('click',e=>{e.stopImmediatePropagation();location.href=c.dataset.demoUrl},true);c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();location.href=c.dataset.demoUrl}},true)});
+  // Keep the experience counter, but update it without replacing existing page nodes.
+  const updateExperience=()=>{
+    const now=new Date();
+    const months=Math.max(0,(now.getFullYear()-2025)*12+now.getMonth()-7);
+    const years=Math.floor(months/12), remainder=months%12;
+    const value=(years?years+' year'+(years!==1?'s':''):'')+(years&&remainder?' ':'')+(remainder?remainder+' month'+(remainder!==1?'s':''):'')||'Less than a month';
+    document.querySelectorAll('[data-experience]').forEach(el=>{el.textContent=value;});
+  };
+  updateExperience();
+  // Escape closes the existing menu through its own button handler so all states stay in sync.
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape') return;
+    const menu=document.getElementById('mobileMenu');
+    const button=document.getElementById('menuBtn');
+    if(menu?.classList.contains('open')) button?.click();
+  });
+  // Keep keyboard activation for project cards with explicit demo destinations.
+  document.querySelectorAll('[data-demo-url]').forEach(card=>{
+    card.addEventListener('keydown',event=>{
+      if(event.key==='Enter'){
+        event.preventDefault();
+        window.location.href=card.dataset.demoUrl;
+      }
+    });
+  });
 });
