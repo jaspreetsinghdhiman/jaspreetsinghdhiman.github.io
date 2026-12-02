@@ -596,6 +596,26 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 .pwa-install-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.pwa-install-btn{min-height:34px;padding:0 11px;font-size:10px}}
 @media(max-width:560px){nav{padding-inline:4vw}.nav-links{gap:9px}.pwa-install-btn{padding:0 9px;min-height:32px;font-size:9px}.pwa-install-btn>span:first-child{display:none}#th{width:31px;height:31px}}
+
+/* --- Interactive 3D hero sculpture --- */
+.hero-stage{position:absolute;z-index:1;right:clamp(24px,7vw,110px);top:17%;width:clamp(250px,32vw,470px);aspect-ratio:1;display:grid;place-items:center;perspective:1100px;pointer-events:auto;isolation:isolate;opacity:.94;transform:translateZ(0)}
+.hero-stage::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb,var(--acc) 22%,transparent),transparent 68%);filter:blur(20px);z-index:-1}
+.hero-core{position:relative;width:43%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--on);font:900 clamp(34px,5vw,68px) "Unbounded",sans-serif;letter-spacing:-.1em;background:radial-gradient(circle at 32% 24%,#f0f5c9 0%,#c5d77a 13%,#849b3e 38%,#35421b 72%,#141a0c 100%);box-shadow:inset -18px -20px 35px rgba(0,0,0,.48),inset 8px 9px 18px rgba(255,255,255,.35),0 0 55px color-mix(in srgb,var(--acc) 30%,transparent),0 28px 60px rgba(0,0,0,.3);transform-style:preserve-3d}
+.hero-core::after{content:"";position:absolute;inset:8%;border:1px solid rgba(255,255,255,.25);border-radius:50%;transform:translateZ(18px)}
+.hero-orbit{position:absolute;inset:7%;border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);border-radius:50%;transform-style:preserve-3d;box-shadow:0 0 22px color-mix(in srgb,var(--acc) 12%,transparent)}
+.hero-orbit.one{transform:rotateX(68deg) rotateZ(-24deg);animation:orbit-drift 18s linear infinite}
+.hero-orbit.two{inset:0;transform:rotateY(68deg) rotateZ(28deg);border-color:color-mix(in srgb,var(--fg) 32%,transparent);animation:orbit-drift 24s linear infinite reverse}
+.hero-orbit.three{inset:17%;transform:rotateX(72deg) rotateZ(70deg);border-style:dashed;opacity:.55;animation:orbit-drift 30s linear infinite}
+.hero-orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--acc2);box-shadow:0 0 18px var(--acc);top:8%;left:18%}
+.hero-orbit.two i{top:76%;left:83%;width:8px;height:8px;background:var(--fg)}
+.hero-orbit.three i{top:48%;left:-4%;width:6px;height:6px}
+.hero-stage-label{position:absolute;right:2%;bottom:13%;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:9px}
+.hero-stage-label::before{content:"";width:24px;height:1px;background:var(--acc)}
+@keyframes orbit-drift{to{rotate:0 0 1 360deg}}
+@media(max-width:900px){.hero-stage{width:clamp(190px,38vw,280px);right:2vw;top:15%;opacity:.55}.hero-stage-label{display:none}.hero h1{max-width:100%;text-shadow:0 2px 25px var(--bg)}}
+@media(max-width:560px){.hero-stage{width:190px;right:-25px;top:13%;opacity:.38}.hero-stage .hero-core{width:39%}.hero h1{position:relative;z-index:3}.hero-copy,.hero-contact-btn{position:relative;z-index:3}}
+@media(prefers-reduced-motion:reduce){.hero-orbit{animation:none!important}}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh Dhiman" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh Dhiman" property="og:site_name"/><meta content="Jaspreet Singh Dhiman | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/jaspreet.webp" property="og:image"/><meta content="Portrait of Jaspreet Singh Dhiman, Frontend Developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh Dhiman | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/jaspreet.webp" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh Dhiman", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh Dhiman | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh Dhiman | Frontend Developer in India", "description": "Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
@@ -626,6 +646,10 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 </div>
 <section class="hero" id="top" role="main" tabindex="-1">
 <div class="hero-grid"></div>
+<div class="hero-stage" id="heroStage" role="img" aria-label="Interactive three-dimensional olive and lime orbital sculpture">
+<div class="hero-orbit one"><i></i></div><div class="hero-orbit two"><i></i></div><div class="hero-orbit three"><i></i></div>
+<div class="hero-core" aria-hidden="true">JS</div><div class="hero-stage-label">Digital craft / 3D form</div>
+</div>
 <span class="stk" data-d="40" style="top:23vh;left:8vw">React ⚛</span>
 <span class="stk" data-d="-60" style="top:30vh;right:17vw">GSAP ✦</span>
 <span class="stk" data-d="80" style="top:49vh;left:45vw">● Available for work</span>
@@ -859,6 +883,27 @@ if(!reduce){
   gsap.timeline().to(obj,{v:100,duration:1.8,ease:"power2.inOut",onUpdate:()=>$1("#cnt").textContent=Math.round(obj.v)})
  .call(startHero);
 }else startHero();
+
+
+/* Lightweight pointer-responsive 3D hero; CSS-only fallback remains visible without JS. */
+(function(){
+ const stage=document.getElementById("heroStage");
+ if(!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+ let frame=0, targetX=0, targetY=0, currentX=0, currentY=0;
+ stage.addEventListener("pointermove",event=>{
+  const rect=stage.getBoundingClientRect();
+  targetY=((event.clientX-rect.left)/rect.width-.5)*18;
+  targetX=-((event.clientY-rect.top)/rect.height-.5)*18;
+ });
+ stage.addEventListener("pointerleave",()=>{targetX=0;targetY=0;});
+ const render=()=>{
+  currentX+=(targetX-currentX)*.07; currentY+=(targetY-currentY)*.07;
+  stage.style.transform="perspective(1100px) rotateX("+currentX+"deg) rotateY("+currentY+"deg)";
+  frame=requestAnimationFrame(render);
+ };
+ frame=requestAnimationFrame(render);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(frame);}else{cancelAnimationFrame(frame);frame=requestAnimationFrame(render);}});
+})();
 
 const cur=$1("#cur");
 if(!reduce && matchMedia("(hover:hover)").matches){
