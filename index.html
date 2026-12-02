@@ -616,6 +616,47 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 @media(max-width:560px){.hero-stage{width:190px;right:-25px;top:13%;opacity:.38}.hero-stage .hero-core{width:39%}.hero h1{position:relative;z-index:3}.hero-copy,.hero-contact-btn{position:relative;z-index:3}}
 @media(prefers-reduced-motion:reduce){.hero-orbit{animation:none!important}}
 
+
+/* --- Phase 3: homepage section and project presentation refinement --- */
+#about,#frontend-specialties,#services,#process,#why,#frontend-craft,#contact{scroll-margin-top:84px}
+#frontend-specialties{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(115deg,color-mix(in srgb,var(--card) 72%,transparent),transparent 72%)}
+#frontend-specialties h2{max-width:1050px;letter-spacing:-.065em}
+#frontend-specialties p{max-width:780px}
+#services .section-head{padding-bottom:18px;border-bottom:1px solid var(--line)}
+#services .side-note{max-width:340px}
+#work{display:flex;flex-direction:column;justify-content:center}
+#work .small-note{max-width:330px;color:var(--mute);font-size:12px;line-height:1.65}
+#work .filters{max-width:70%;padding:3px 0 8px}
+#work .pj{isolation:isolate}
+#work .pj::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,15,9,.02) 0%,transparent 42%,rgba(12,15,9,.08) 100%)}
+#work .pj>*{z-index:1}
+#work .project-preview{height:clamp(170px,25vh,245px);border-radius:20px;background:rgba(255,255,255,.18);box-shadow:0 14px 36px rgba(0,0,0,.1)}
+#work .project-preview img{width:100%;height:100%;object-fit:cover;filter:none;transform:scale(1.001);transition:transform .8s var(--ease),filter .8s var(--ease)}
+#work .pj:hover .project-preview img{transform:scale(1.055);filter:saturate(1.08)}
+#work .pj h3{letter-spacing:-.065em}
+#process .st{box-shadow:0 20px 55px rgba(0,0,0,.08);transition:box-shadow .5s var(--ease)}
+#process .st:hover{box-shadow:0 28px 70px rgba(0,0,0,.18)}
+#why>h2{font-size:clamp(42px,8vw,112px);margin-bottom:12px}
+#contact .cg{position:relative;z-index:2}
+#contact .fm{padding:clamp(20px,3vw,38px);border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--card) 36%,transparent);backdrop-filter:blur(14px)}
+#contact .fd input,#contact .fd textarea,#contact .fd select{min-height:48px}
+#contact .mag{min-height:58px}
+@media(max-width:900px){
+ #work .work-tools{align-items:flex-start;flex-direction:column;margin-inline:0}
+ #work .filters{max-width:100%;width:100%;padding-bottom:10px}
+ #work .pj{min-height:430px}
+ #work .project-preview{height:190px}
+ #contact .fm{padding:22px;border-radius:20px}
+}
+@media(max-width:560px){
+ #work .pj{min-height:390px;padding:20px}
+ #work .project-preview{height:165px;margin:6px 0 12px;border-radius:14px}
+ #work .project-top{gap:8px;align-items:flex-start}
+ #work .project-type{max-width:42%;text-align:right;font-size:8px}
+ #work .pj .go{font-size:9px}
+ #contact .fm{padding:18px}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh Dhiman" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh Dhiman" property="og:site_name"/><meta content="Jaspreet Singh Dhiman | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/jaspreet.webp" property="og:image"/><meta content="Portrait of Jaspreet Singh Dhiman, Frontend Developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh Dhiman | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/jaspreet.webp" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh Dhiman", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh Dhiman | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh Dhiman | Frontend Developer in India", "description": "Jaspreet Singh Dhiman is a frontend developer based in Punjab, India, building responsive websites and interactive user interfaces with JavaScript, React, HTML, CSS and WordPress. Explore selected projects, skills and experience.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
