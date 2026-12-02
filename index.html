@@ -65,7 +65,7 @@ nav{
  mix-blend-mode:difference;pointer-events:none
 }
 nav>*{pointer-events:auto}
-.nav-logo{display:flex;align-items:center;width:56px;height:56px;mix-blend-mode:normal;flex:none}.nav-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 8px color-mix(in srgb,var(--acc) 18%,transparent))}
+.nav-logo{font-size:17px;letter-spacing:-.04em}
 .nav-links{display:flex;gap:28px;align-items:center;font-size:13px}
 .nav-links a{position:relative}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
@@ -722,7 +722,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </div>
 </div>
 <nav aria-label="Primary navigation">
-<a aria-label="Jaspreet Singh — home" class="nav-logo" href="#top"><img src="js-monogram.svg" alt="JS monogram" width="56" height="56"></a>
+<a class="d nav-logo" href="#top">JS.</a>
 <div class="nav-links">
 <a href="work.html">Work</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
 <button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn">☰</button><button aria-label="Toggle theme" id="th">◐</button>
