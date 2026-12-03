@@ -1027,6 +1027,75 @@ button:disabled{cursor:not-allowed;opacity:.55}
   nav .menu-toggle{flex-basis:36px!important;width:36px!important;height:36px!important}
 }
 
+
+
+/* FINAL MOBILE HEADER CORRECTION — one icon source, restored brand colour */
+.menu-toggle::before,
+.menu-toggle::after{
+  content:none!important;
+  display:none!important;
+}
+.menu-toggle .menu-icon{
+  display:block!important;
+  position:relative!important;
+  width:18px!important;
+  height:1.5px!important;
+  flex:0 0 18px!important;
+  background:currentColor!important;
+  border:0!important;
+  border-radius:2px!important;
+  opacity:1!important;
+  transform:none!important;
+}
+.menu-toggle .menu-icon::before,
+.menu-toggle .menu-icon::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:0!important;
+  width:18px!important;
+  height:1.5px!important;
+  background:currentColor!important;
+  border:0!important;
+  border-radius:2px!important;
+  opacity:1!important;
+}
+.menu-toggle .menu-icon::before{top:-5px!important;transform:none!important}
+.menu-toggle .menu-icon::after{top:5px!important;width:13px!important;transform:none!important}
+.menu-toggle.is-open .menu-icon{background:transparent!important}
+.menu-toggle.is-open .menu-icon::before{top:0!important;transform:rotate(45deg)!important}
+.menu-toggle.is-open .menu-icon::after{top:0!important;width:18px!important;transform:rotate(-45deg)!important}
+@media(max-width:700px){
+  nav{
+    height:72px!important;
+    min-height:72px!important;
+    padding-top:4px!important;
+    padding-bottom:4px!important;
+    align-items:center!important;
+  }
+  nav .nav-logo{
+    align-items:center!important;
+    gap:12px!important;
+    min-height:44px!important;
+  }
+  nav .nav-name{
+    color:var(--acc)!important;
+    font-size:14px!important;
+    font-weight:500!important;
+    line-height:1.25!important;
+    white-space:nowrap!important;
+  }
+  nav .menu-toggle{
+    width:40px!important;height:40px!important;min-width:40px!important;
+    flex:0 0 40px!important;padding:0!important;margin:0!important;
+    display:grid!important;place-items:center!important;
+  }
+}
+@media(max-width:380px){
+  nav .nav-name{font-size:13px!important}
+  nav .menu-toggle{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
