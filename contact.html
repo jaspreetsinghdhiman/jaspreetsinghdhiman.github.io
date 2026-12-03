@@ -530,8 +530,8 @@ const f=document.getElementById("fm");
   const d=new FormData(form);
   const name=d.get("name").trim();
   const body="Name: "+name+"\nEmail: "+d.get("email")+"\nProject: "+d.get("type")+"\n\n"+d.get("msg");
-  location.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Portfolio enquiry: "+d.get("type"))+"&body="+encodeURIComponent(body);
-  showSuccess(name);
+  statusEl.textContent="Your email app should open with the message ready. Review it and press Send to deliver your enquiry. If no email app opens, write directly to "+OWNER_EMAIL+".";
+  window.location.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Portfolio enquiry: "+d.get("type"))+"&body="+encodeURIComponent(body);
  });
 })();
 document.getElementById("copyMail").addEventListener("click",async()=>{
