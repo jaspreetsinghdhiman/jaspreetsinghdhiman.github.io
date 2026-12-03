@@ -779,6 +779,29 @@ button:disabled{cursor:not-allowed;opacity:.55}
 }
 @media(prefers-reduced-motion:reduce){.craft-card,.craft-symbol{transition:none!important}.craft-card:hover{transform:none}}
 
+
+/* Why work with me — stronger editorial hierarchy */
+#why{position:relative;isolation:isolate}
+.why-heading{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:clamp(24px,5vw,72px);align-items:end;margin:20px 0 42px}
+.why-heading h2{font-size:clamp(42px,8vw,112px);line-height:.98;max-width:900px}
+.why-heading>p{max-width:390px;padding-bottom:7px;color:var(--mute);font-size:13px;line-height:1.85}
+.why-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:transparent;border:0;margin-top:0}
+.why-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:300px;padding:24px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--bg) 96%,transparent));overflow:hidden;transition:transform .6s var(--ease),border-color .4s,box-shadow .6s var(--ease),background .4s}
+.why-card:after{content:"";position:absolute;width:130px;height:130px;right:-72px;bottom:-78px;border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--acc) 3%,transparent);transition:transform .7s var(--ease)}
+.why-card:hover{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 100%,transparent),color-mix(in srgb,var(--acc) 5%,var(--bg)));border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.16)}
+.why-card:hover:after{transform:scale(1.2)}
+.why-index{font:600 9px/1.4 "DM Sans",sans-serif;letter-spacing:.16em;color:var(--acc)}
+.why-icon{width:44px;height:44px;margin:28px 0 20px;border-radius:13px;border-color:color-mix(in srgb,var(--acc) 32%,var(--line));background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:18px}
+.why-card h3{font-size:clamp(15px,1.35vw,18px);letter-spacing:-.035em;margin-bottom:10px}
+.why-card p{font-size:11px;line-height:1.8;max-width:250px}
+.why-tag{margin-top:auto;padding-top:22px;color:var(--acc);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.why-footer{display:flex;justify-content:space-between;gap:14px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font:600 8px/1.5 "DM Sans",sans-serif;letter-spacing:.15em}
+.why-footer span:last-child{display:flex;align-items:center;gap:7px;color:var(--acc)}
+.why-footer i{width:12px;height:12px}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why-card{min-height:270px}}
+@media(max-width:700px){.why-heading{grid-template-columns:1fr;gap:14px;margin:18px 0 28px}.why-heading h2{font-size:clamp(42px,10vw,68px)}.why-heading>p{font-size:12px}.why-grid{grid-template-columns:1fr;gap:10px}.why-card{min-height:235px;padding:22px}.why-icon{margin:22px 0 16px}.why-card p{font-size:12px;max-width:100%}.why-tag{padding-top:18px}.why-footer{flex-direction:column;gap:6px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.why-card,.why-card:after{transition:none!important}.why-card:hover{transform:none}}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
@@ -917,15 +940,19 @@ button:disabled{cursor:not-allowed;opacity:.55}
 <span><i class="tool-icon" data-lucide="sparkles"></i>GSAP</span><span><i class="tool-icon" data-lucide="move-3d"></i>Framer Motion</span><span><i class="tool-icon" data-lucide="box"></i>Three.js</span><span><i class="tool-icon" data-lucide="wind"></i>Tailwind</span><span><i class="tool-icon" data-lucide="figma"></i>Figma</span><span><i class="tool-icon" data-lucide="git-branch"></i>Git</span>
 </div>
 </section>
-<section id="why">
+<section id="why" aria-labelledby="why-title">
 <div class="lbl">06 — Why work with me</div>
-<h2 class="d">Built for <span class="s">impact.</span></h2>
-<div class="why-grid">
-<article class="why-card"><div class="why-icon"><i data-lucide="gauge"></i></div><h3>Performance first</h3><p>Fast interfaces, sensible assets and clean front-end decisions without sacrificing visual quality.</p></article>
-<article class="why-card"><div class="why-icon"><i data-lucide="sparkles"></i></div><h3>Motion with purpose</h3><p>GSAP, scroll effects and micro-interactions guide attention without creating noise.</p></article>
-<article class="why-card"><div class="why-icon"><i data-lucide="smartphone"></i></div><h3>Responsive by design</h3><p>Desktop and mobile are treated as real experiences with touch-safe interactions.</p></article>
-<article class="why-card"><div class="why-icon"><i data-lucide="code-2"></i></div><h3>Clean engineering</h3><p>Reusable components, semantic structure and maintainable front-end code behind the visuals.</p></article>
+<div class="why-heading">
+<h2 class="d" id="why-title">Built for <span class="s">impact.</span></h2>
+<p>I bring thoughtful design decisions and dependable frontend execution together—so the finished experience looks considered, feels intuitive and works across devices.</p>
 </div>
+<div class="why-grid">
+<article class="why-card"><span class="why-index">01 / SPEED</span><div class="why-icon"><i data-lucide="gauge"></i></div><h3>Performance first</h3><p>Lean assets, efficient layouts and careful implementation help pages feel quick without compromising the visual finish.</p><span class="why-tag">Fast by default</span></article>
+<article class="why-card"><span class="why-index">02 / MOTION</span><div class="why-icon"><i data-lucide="sparkles"></i></div><h3>Motion with purpose</h3><p>Scroll details and micro-interactions add clarity and personality instead of distracting from the content.</p><span class="why-tag">Designed to guide</span></article>
+<article class="why-card"><span class="why-index">03 / DEVICES</span><div class="why-icon"><i data-lucide="smartphone"></i></div><h3>Responsive by design</h3><p>Every layout is considered for desktop, tablet and mobile, including readable type and touch-friendly controls.</p><span class="why-tag">Made for every screen</span></article>
+<article class="why-card"><span class="why-index">04 / QUALITY</span><div class="why-icon"><i data-lucide="code-2"></i></div><h3>Clean engineering</h3><p>Semantic markup, reusable patterns and accessible interactions keep the experience reliable and maintainable.</p><span class="why-tag">Built with care</span></article>
+</div>
+<div class="why-footer"><span>DESIGN CONSIDERED. DETAILS RESPECTED.</span><span>FROM FIRST CLICK TO FINAL PIXEL <i data-lucide="arrow-up-right"></i></span></div>
 </section>
 <section class="craft-section" id="frontend-craft" aria-labelledby="craft-title">
 <div class="lbl">07 — Frontend craft</div>
