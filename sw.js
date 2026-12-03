@@ -3,7 +3,7 @@
  * Only portfolio routes are cached; Punjab Roots/Heritage sub-sites are excluded.
  */
 const CACHE_PREFIX = 'jaspreet-portfolio';
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = CACHE_PREFIX + '-' + CACHE_VERSION;
 const OFFLINE_URL = '/offline.html';
 const MAX_ASSET_ENTRIES = 80;
