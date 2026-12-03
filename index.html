@@ -1451,3 +1451,23 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
+
+/* FINAL MENU ICON FIX: render the three bars only from the inner span */
+.menu-toggle::before,
+.menu-toggle::after{content:none!important;display:none!important}
+.menu-toggle .menu-icon{
+  display:block!important;position:relative;width:18px;height:2px;
+  flex:0 0 18px;background:currentColor;border-radius:2px;
+  transition:background .2s ease;
+}
+.menu-toggle .menu-icon::before,
+.menu-toggle .menu-icon::after{
+  content:"";display:block;position:absolute;left:0;width:18px;height:2px;
+  background:currentColor;border-radius:2px;
+  transition:transform .2s ease,top .2s ease;
+}
+.menu-toggle .menu-icon::before{top:-6px}
+.menu-toggle .menu-icon::after{top:6px}
+.menu-toggle.is-open .menu-icon{background:transparent}
+.menu-toggle.is-open .menu-icon::before{top:0;transform:rotate(45deg)}
+.menu-toggle.is-open .menu-icon::after{top:0;transform:rotate(-45deg)}
