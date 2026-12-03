@@ -1588,3 +1588,25 @@ if ('serviceWorker' in navigator) {
   nav .nav-logo{gap:8px}
   nav .nav-name{font-size:13px}
 }
+
+
+/* REFINED HAMBURGER — slim, balanced three-line mark */
+.menu-toggle::before{content:none!important;display:none!important}
+.menu-toggle .menu-icon{
+  width:18px!important;height:1.5px!important;flex:0 0 18px!important;
+  border-radius:2px!important;
+}
+.menu-toggle .menu-icon::before,
+.menu-toggle .menu-icon::after{
+  height:1.5px!important;width:18px!important;border-radius:2px!important;
+  left:0!important;
+}
+.menu-toggle .menu-icon::before{top:-5px!important}
+.menu-toggle .menu-icon::after{top:5px!important;width:13px!important}
+.menu-toggle.is-open .menu-icon::after{width:18px!important}
+@media(max-width:700px){
+  .menu-toggle .menu-icon{width:18px!important;flex-basis:18px!important}
+  .menu-toggle .menu-icon::before{width:18px!important}
+  .menu-toggle .menu-icon::after{width:13px!important}
+  .menu-toggle.is-open .menu-icon::after{width:18px!important}
+}
