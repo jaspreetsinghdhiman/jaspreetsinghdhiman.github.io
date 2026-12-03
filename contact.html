@@ -497,18 +497,18 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 </div>
 <form aria-label="Project enquiry form" class="fm" id="fm" novalidate="">
 <div class="fr">
-<div class="fd"><label for="n">Name</label><input autocomplete="name" id="n" name="name" required=""/><div class="er">Please enter your name.</div></div>
-<div class="fd"><label for="e">Email</label><input autocomplete="email" id="e" name="email" required="" type="email"/><div class="er">Please enter a valid email.</div></div>
+<div class="fd"><label for="n">Name</label><input autocomplete="name" id="n" name="name" aria-describedby="nameError" required=""/><div class="er" id="nameError">Please enter your name.</div></div>
+<div class="fd"><label for="e">Email</label><input autocomplete="email" id="e" name="email" aria-describedby="emailError" required="" type="email"/><div class="er" id="emailError">Please enter a valid email.</div></div>
 </div>
 <div class="fd"><label for="t">Project type</label><select id="t" name="type"><option>Website / Portfolio</option><option>Web App</option><option>Animation / GSAP</option><option>UI / Frontend Development</option><option>Something else</option></select></div>
-<div class="fd"><label for="m">Message</label><textarea id="m" name="msg" required=""></textarea><div class="er">Please write a message.</div></div>
+<div class="fd"><label for="m">Message</label><textarea id="m" name="msg" aria-describedby="messageError" required=""></textarea><div class="er" id="messageError">Please write a message.</div></div>
 <button class="mag" data-cur="Send" type="submit">Send message <span>↗</span></button>
 <div aria-live="polite" id="st2" role="status"></div>
 </form>
 <div aria-live="polite" class="sent-panel" id="sentPanel" role="status">
 <svg aria-hidden="true" class="sent-check" viewbox="0 0 52 52"><circle class="sc-circle" cx="26" cy="26" r="24"></circle><path class="sc-tick" d="M15 27l7 7 15-16"></path></svg>
 <div class="lbl" style="margin-top:28px">Message ready</div>
-<h3 class="d sent-title">Thank you, <span class="s" id="sentName"></span></h3>
+<h2 class="d sent-title">Thank you, <span class="s" id="sentName"></span></h2>
 <p class="sent-text">Your email app should open with your message. Review it and press Send to deliver it. This website does not send or store messages.</p>
 <button class="case-action alt" id="sentAgain" type="button">Send another message</button>
 </div>
@@ -549,9 +549,10 @@ const f=document.getElementById("fm");
   form.querySelectorAll("[required]").forEach(i=>{
    const v=i.value.trim(),bad=!v||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(v));
    i.closest(".fd").classList.toggle("bad",bad);
+   i.setAttribute("aria-invalid",String(bad));
    if(bad) ok=false;
   });
-  if(!ok){statusEl.textContent="Please fix the highlighted fields.";return;}
+  if(!ok){statusEl.textContent="Please fix the highlighted fields.";form.querySelector("[aria-invalid=\"true\"]")?.focus();return;}
   const d=new FormData(form);
   const name=d.get("name").trim();
   const body="Name: "+name+"\nEmail: "+d.get("email")+"\nProject: "+d.get("type")+"\n\n"+d.get("msg");
