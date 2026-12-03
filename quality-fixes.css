@@ -720,3 +720,87 @@ picture{display:block;max-width:100%}
   body:has(#projGrid) .page-hero h1 { font-size: 38px !important; }
   body:has(#projGrid) #projGrid .project-card h2 { font-size: 27px; }
 }
+
+
+/* Premium portfolio header refinement */
+body:not(.project-page) nav{
+  height:78px;
+  padding-inline:clamp(22px,5.5vw,84px);
+  color:var(--fg);
+  mix-blend-mode:normal;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg) 72%,transparent));
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  backdrop-filter:blur(16px) saturate(130%);
+  border-bottom:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+  box-shadow:0 8px 28px rgba(0,0,0,.06);
+  transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+body:not(.project-page) .nav-logo{
+  display:inline-flex;align-items:center;gap:11px;
+  color:var(--fg);font:600 14px/1 "Instrument Sans",sans-serif;
+  letter-spacing:-.035em;text-decoration:none;white-space:nowrap;
+}
+body:not(.project-page) .nav-monogram{
+  width:38px;height:38px;display:grid;place-items:center;
+  border-radius:12px;background:var(--acc);color:var(--on);
+  font:700 14px/1 "Unbounded",sans-serif;letter-spacing:-.08em;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on) 12%,transparent);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-radius .35s ease;
+}
+body:not(.project-page) .nav-logo:hover .nav-monogram{transform:rotate(-7deg) translateY(-2px);border-radius:15px}
+body:not(.project-page) .nav-name{font-size:14px}
+body:not(.project-page) .nav-links{
+  gap:clamp(16px,2.1vw,30px);align-items:center;
+  padding:7px 9px 7px 20px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);
+  border-radius:999px;background:color-mix(in srgb,var(--card) 78%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 4px 18px rgba(0,0,0,.06);
+}
+body:not(.project-page) .nav-links>a{
+  color:var(--fg);font-size:12px;font-weight:550;letter-spacing:.015em;
+  padding:10px 0;opacity:.78;transition:opacity .25s ease,color .25s ease;
+}
+body:not(.project-page) .nav-links>a:hover{opacity:1;color:var(--acc)}
+body:not(.project-page) .nav-links>a::after{bottom:3px;height:2px;background:var(--acc)}
+body:not(.project-page) #th,
+body:not(.project-page) .menu-toggle{
+  width:38px;height:38px;min-width:38px;border:1px solid color-mix(in srgb,var(--fg) 16%,transparent);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);color:var(--fg);
+  border-radius:50%;display:grid;place-items:center;
+}
+body:not(.project-page) #th:hover{background:var(--acc);color:var(--on);border-color:var(--acc);transform:rotate(20deg)}
+body:not(.project-page) .menu-toggle{display:none}
+@media(min-width:701px) and (max-width:900px){
+  body:not(.project-page) nav{height:72px;padding-inline:26px}
+  body:not(.project-page) .nav-links{gap:8px;padding:6px 8px 6px 16px}
+  body:not(.project-page) .menu-toggle{display:grid}
+}
+@media(max-width:700px){
+  body:not(.project-page) nav{
+    height:68px;padding-inline:var(--pad);
+    background:color-mix(in srgb,var(--bg) 91%,transparent);
+    border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent);
+    box-shadow:0 5px 22px rgba(0,0,0,.12);
+  }
+  body:not(.project-page) .nav-monogram{width:36px;height:36px;border-radius:11px}
+  body:not(.project-page) .nav-name{font-size:13px}
+  body:not(.project-page) .nav-links{
+    gap:9px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  body:not(.project-page) .menu-toggle{
+    display:grid;width:38px;height:38px;min-width:38px;
+    border-color:color-mix(in srgb,var(--fg) 18%,transparent);
+    background:color-mix(in srgb,var(--card) 88%,transparent);
+  }
+  body:not(.project-page) #th{width:38px;height:38px;min-width:38px}
+}
+@media(max-width:560px){
+  body:not(.project-page) nav{padding-inline: max(18px,4vw)}
+  body:not(.project-page) .nav-name{font-size:12px}
+  body:not(.project-page) .nav-monogram{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.project-page) nav,body:not(.project-page) .nav-monogram,
+  body:not(.project-page) .nav-links>a{transition:none}
+}
