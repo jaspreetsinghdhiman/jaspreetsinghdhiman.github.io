@@ -1096,6 +1096,112 @@ button:disabled{cursor:not-allowed;opacity:.55}
   nav .menu-toggle{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
 }
 
+
+
+/* Screenshot-led final mobile correction: stable SVG icon and restored hero start */
+.menu-toggle::before,.menu-toggle::after{content:none!important;display:none!important}
+.menu-toggle .menu-icon{display:none!important}
+.menu-toggle .menu-svg{
+  display:block!important;
+  width:21px!important;height:21px!important;
+  flex:0 0 21px!important;
+  overflow:visible!important;
+}
+.menu-toggle .menu-svg path{
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.menu-toggle .menu-svg .menu-x{display:none!important}
+.menu-toggle.is-open .menu-svg .menu-lines{display:none!important}
+.menu-toggle.is-open .menu-svg .menu-x{display:block!important}
+@media(max-width:700px){
+  nav{
+    height:72px!important;
+    min-height:72px!important;
+    padding:0 var(--pad)!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+  }
+  nav .nav-logo{
+    display:flex!important;
+    align-items:center!important;
+    gap:11px!important;
+    min-width:0!important;
+    min-height:44px!important;
+  }
+  nav .nav-name{
+    color:#f4f3e8!important;
+    font-size:14px!important;
+    font-weight:500!important;
+    line-height:1.25!important;
+    white-space:nowrap!important;
+  }
+  nav .nav-links{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:12px!important;
+    margin-left:auto!important;
+    min-width:max-content!important;
+  }
+  nav .menu-toggle,nav #th{
+    display:grid!important;
+    place-items:center!important;
+    align-self:center!important;
+    flex:0 0 40px!important;
+    width:40px!important;height:40px!important;
+    min-width:40px!important;min-height:40px!important;
+    margin:0!important;padding:0!important;
+    line-height:0!important;
+    box-sizing:border-box!important;
+  }
+  #top.hero{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    align-items:stretch!important;
+    height:auto!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    padding:108px var(--pad) 48px!important;
+    overflow:visible!important;
+  }
+  #top .hero-grid{top:72px!important;inset-inline:var(--pad)!important}
+  #top .lbl{
+    display:flex!important;
+    position:relative!important;
+    z-index:2!important;
+    margin:0 0 20px!important;
+    font-size:9px!important;
+    line-height:1.5!important;
+  }
+  #top h1{
+    display:block!important;
+    position:relative!important;
+    z-index:2!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    font-size:clamp(42px,10.7vw,72px)!important;
+    line-height:.9!important;
+    letter-spacing:-.065em!important;
+    overflow:visible!important;
+  }
+  #top h1>span:first-child{display:block!important;white-space:nowrap!important}
+  #top h1 .s{
+    display:block!important;
+    margin:2px 0 0!important;
+    font-size:1.25em!important;
+    line-height:.92!important;
+  }
+  #top .hero-copy{margin-top:24px!important}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
@@ -1112,7 +1218,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 <a class="nav-logo" href="#top" aria-label="Jaspreet Singh — home"><span class="nav-monogram">JS</span><span class="nav-name">Jaspreet Singh</span></a>
 <div class="nav-links">
 <a href="work.html">Work</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
-<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn"><span class="menu-icon" aria-hidden="true"></span></button><button aria-label="Toggle theme" id="th">◐</button>
+<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn"><svg class="menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="menu-lines" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-x" d="M5 5l14 14M19 5L5 19"/></svg></button><button aria-label="Toggle theme" id="th">◐</button>
 </div>
 </nav>
 <div class="pwa-install-toast" id="pwaInstallToast" role="status" aria-live="polite"></div>
