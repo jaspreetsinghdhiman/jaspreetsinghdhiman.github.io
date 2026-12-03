@@ -802,6 +802,19 @@ button:disabled{cursor:not-allowed;opacity:.55}
 @media(max-width:700px){.why-heading{grid-template-columns:1fr;gap:14px;margin:18px 0 28px}.why-heading h2{font-size:clamp(42px,10vw,68px)}.why-heading>p{font-size:12px}.why-grid{grid-template-columns:1fr;gap:10px}.why-card{min-height:235px;padding:22px}.why-icon{margin:22px 0 16px}.why-card p{font-size:12px;max-width:100%}.why-tag{padding-top:18px}.why-footer{flex-direction:column;gap:6px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.why-card,.why-card:after{transition:none!important}.why-card:hover{transform:none}}
 
+
+/* Clear breathing room between the redesigned card groups */
+#why .why-grid{display:grid;column-gap:20px;row-gap:20px;background:transparent;border:0;padding:0}
+#frontend-craft .craft-grid{column-gap:18px;row-gap:18px}
+@media(max-width:900px){
+ #why .why-grid{column-gap:16px;row-gap:16px}
+ #frontend-craft .craft-grid{column-gap:14px;row-gap:14px}
+}
+@media(max-width:700px){
+ #why .why-grid{column-gap:0;row-gap:14px}
+ #frontend-craft .craft-grid{column-gap:0;row-gap:14px}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
