@@ -815,6 +815,165 @@ button:disabled{cursor:not-allowed;opacity:.55}
  #frontend-craft .craft-grid{column-gap:0;row-gap:14px}
 }
 
+/* FINAL MENU ICON FIX: render the three bars only from the inner span */
+.menu-toggle::before,
+.menu-toggle::after{content:none!important;display:none!important}
+.menu-toggle .menu-icon{
+  display:block!important;position:relative;width:18px;height:2px;
+  flex:0 0 18px;background:currentColor;border-radius:2px;
+  transition:background .2s ease;
+}
+.menu-toggle .menu-icon::before,
+.menu-toggle .menu-icon::after{
+  content:"";display:block;position:absolute;left:0;width:18px;height:2px;
+  background:currentColor;border-radius:2px;
+  transition:transform .2s ease,top .2s ease;
+}
+.menu-toggle .menu-icon::before{top:-6px}
+.menu-toggle .menu-icon::after{top:6px}
+.menu-toggle.is-open .menu-icon{background:transparent}
+.menu-toggle.is-open .menu-icon::before{top:0;transform:rotate(45deg)}
+.menu-toggle.is-open .menu-icon::after{top:0;transform:rotate(-45deg)}
+
+
+/* MOBILE HEADER + HERO SPACING REFINEMENT */
+@media(max-width:700px){
+  nav{
+    height:68px;
+    padding-left:var(--pad);
+    padding-right:var(--pad);
+  }
+  .nav-logo{
+    display:flex;align-items:center;gap:10px;
+    min-width:0;font-size:14px;letter-spacing:-.035em;
+  }
+  .nav-monogram{
+    width:34px;height:34px;min-width:34px;
+    display:grid;place-items:center;border-radius:10px;
+    font-size:14px;line-height:1;
+  }
+  .nav-name{white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:10px}
+  .menu-toggle,#th{
+    width:38px;height:38px;min-width:38px;min-height:38px;
+    display:grid;place-items:center;
+  }
+  .menu-toggle .menu-icon{width:16px;flex-basis:16px}
+  .menu-toggle .menu-icon::before,
+  .menu-toggle .menu-icon::after{width:16px}
+  #th{font-size:14px}
+  .hero{
+    padding-top:calc(38px + env(safe-area-inset-top));
+    padding-bottom:44px;
+  }
+  .hero .lbl{
+    margin-bottom:16px;
+    font-size:9px;letter-spacing:.16em;line-height:1.5;
+    gap:9px;
+  }
+  .hero .lbl::before{width:30px}
+  .hero h1{
+    width:100%;font-size:clamp(42px,10.7vw,72px);
+    line-height:.88;letter-spacing:-.065em;
+  }
+  .hero h1>span:first-child{display:block;white-space:nowrap}
+  .hero h1 .s{
+    display:block;font-size:1.25em;
+    line-height:.92;margin-top:2px;letter-spacing:-.055em;
+  }
+  .hero-copy{margin-top:22px;gap:16px}
+  .hero p{font-size:15px;line-height:1.65}
+  .hero-meta{font-size:9px;letter-spacing:.11em}
+  .hero-contact-btn{margin-top:26px}
+  .scroll-note{margin-top:28px}
+}
+
+
+/* MOBILE NAV ALIGNMENT — consistent button sizing and breathing room */
+@media (max-width:700px){
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-sizing:border-box;
+    gap:14px;
+    padding-inline:var(--pad);
+  }
+  nav .nav-logo{
+    display:flex;
+    align-items:center;
+    flex:0 1 auto;
+    min-width:0;
+    gap:11px;
+    line-height:1;
+  }
+  nav .nav-monogram{
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+    box-sizing:border-box;
+  }
+  nav .nav-name{
+    display:block;
+    white-space:nowrap;
+    line-height:1.2;
+  }
+  nav .nav-links{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex:0 0 auto;
+    gap:12px;
+    margin-left:auto;
+    min-width:max-content;
+  }
+  nav .menu-toggle,
+  nav #th{
+    position:relative;
+    flex:0 0 40px;
+    width:40px;
+    min-width:40px;
+    height:40px;
+    min-height:40px;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+  }
+}
+@media (max-width:380px){
+  nav{gap:8px}
+  nav .nav-links{gap:8px}
+  nav .nav-monogram{flex-basis:34px;width:34px;height:34px}
+  nav .menu-toggle,nav #th{flex-basis:36px;width:36px;min-width:36px;height:36px;min-height:36px}
+  nav .nav-logo{gap:8px}
+  nav .nav-name{font-size:13px}
+}
+
+
+/* REFINED HAMBURGER — slim, balanced three-line mark */
+.menu-toggle::before{content:none!important;display:none!important}
+.menu-toggle .menu-icon{
+  width:18px!important;height:1.5px!important;flex:0 0 18px!important;
+  border-radius:2px!important;
+}
+.menu-toggle .menu-icon::before,
+.menu-toggle .menu-icon::after{
+  height:1.5px!important;width:18px!important;border-radius:2px!important;
+  left:0!important;
+}
+.menu-toggle .menu-icon::before{top:-5px!important}
+.menu-toggle .menu-icon::after{top:5px!important;width:13px!important}
+.menu-toggle.is-open .menu-icon::after{width:18px!important}
+@media(max-width:700px){
+  .menu-toggle .menu-icon{width:18px!important;flex-basis:18px!important}
+  .menu-toggle .menu-icon::before{width:18px!important}
+  .menu-toggle .menu-icon::after{width:13px!important}
+  .menu-toggle.is-open .menu-icon::after{width:18px!important}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
@@ -1451,162 +1610,3 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
-
-/* FINAL MENU ICON FIX: render the three bars only from the inner span */
-.menu-toggle::before,
-.menu-toggle::after{content:none!important;display:none!important}
-.menu-toggle .menu-icon{
-  display:block!important;position:relative;width:18px;height:2px;
-  flex:0 0 18px;background:currentColor;border-radius:2px;
-  transition:background .2s ease;
-}
-.menu-toggle .menu-icon::before,
-.menu-toggle .menu-icon::after{
-  content:"";display:block;position:absolute;left:0;width:18px;height:2px;
-  background:currentColor;border-radius:2px;
-  transition:transform .2s ease,top .2s ease;
-}
-.menu-toggle .menu-icon::before{top:-6px}
-.menu-toggle .menu-icon::after{top:6px}
-.menu-toggle.is-open .menu-icon{background:transparent}
-.menu-toggle.is-open .menu-icon::before{top:0;transform:rotate(45deg)}
-.menu-toggle.is-open .menu-icon::after{top:0;transform:rotate(-45deg)}
-
-
-/* MOBILE HEADER + HERO SPACING REFINEMENT */
-@media(max-width:700px){
-  nav{
-    height:68px;
-    padding-left:var(--pad);
-    padding-right:var(--pad);
-  }
-  .nav-logo{
-    display:flex;align-items:center;gap:10px;
-    min-width:0;font-size:14px;letter-spacing:-.035em;
-  }
-  .nav-monogram{
-    width:34px;height:34px;min-width:34px;
-    display:grid;place-items:center;border-radius:10px;
-    font-size:14px;line-height:1;
-  }
-  .nav-name{white-space:nowrap}
-  .nav-links{display:flex;align-items:center;gap:10px}
-  .menu-toggle,#th{
-    width:38px;height:38px;min-width:38px;min-height:38px;
-    display:grid;place-items:center;
-  }
-  .menu-toggle .menu-icon{width:16px;flex-basis:16px}
-  .menu-toggle .menu-icon::before,
-  .menu-toggle .menu-icon::after{width:16px}
-  #th{font-size:14px}
-  .hero{
-    padding-top:calc(38px + env(safe-area-inset-top));
-    padding-bottom:44px;
-  }
-  .hero .lbl{
-    margin-bottom:16px;
-    font-size:9px;letter-spacing:.16em;line-height:1.5;
-    gap:9px;
-  }
-  .hero .lbl::before{width:30px}
-  .hero h1{
-    width:100%;font-size:clamp(42px,10.7vw,72px);
-    line-height:.88;letter-spacing:-.065em;
-  }
-  .hero h1>span:first-child{display:block;white-space:nowrap}
-  .hero h1 .s{
-    display:block;font-size:1.25em;
-    line-height:.92;margin-top:2px;letter-spacing:-.055em;
-  }
-  .hero-copy{margin-top:22px;gap:16px}
-  .hero p{font-size:15px;line-height:1.65}
-  .hero-meta{font-size:9px;letter-spacing:.11em}
-  .hero-contact-btn{margin-top:26px}
-  .scroll-note{margin-top:28px}
-}
-
-
-/* MOBILE NAV ALIGNMENT — consistent button sizing and breathing room */
-@media (max-width:700px){
-  nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    box-sizing:border-box;
-    gap:14px;
-    padding-inline:var(--pad);
-  }
-  nav .nav-logo{
-    display:flex;
-    align-items:center;
-    flex:0 1 auto;
-    min-width:0;
-    gap:11px;
-    line-height:1;
-  }
-  nav .nav-monogram{
-    flex:0 0 36px;
-    width:36px;
-    height:36px;
-    box-sizing:border-box;
-  }
-  nav .nav-name{
-    display:block;
-    white-space:nowrap;
-    line-height:1.2;
-  }
-  nav .nav-links{
-    display:flex;
-    align-items:center;
-    justify-content:flex-end;
-    flex:0 0 auto;
-    gap:12px;
-    margin-left:auto;
-    min-width:max-content;
-  }
-  nav .menu-toggle,
-  nav #th{
-    position:relative;
-    flex:0 0 40px;
-    width:40px;
-    min-width:40px;
-    height:40px;
-    min-height:40px;
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-  }
-}
-@media (max-width:380px){
-  nav{gap:8px}
-  nav .nav-links{gap:8px}
-  nav .nav-monogram{flex-basis:34px;width:34px;height:34px}
-  nav .menu-toggle,nav #th{flex-basis:36px;width:36px;min-width:36px;height:36px;min-height:36px}
-  nav .nav-logo{gap:8px}
-  nav .nav-name{font-size:13px}
-}
-
-
-/* REFINED HAMBURGER — slim, balanced three-line mark */
-.menu-toggle::before{content:none!important;display:none!important}
-.menu-toggle .menu-icon{
-  width:18px!important;height:1.5px!important;flex:0 0 18px!important;
-  border-radius:2px!important;
-}
-.menu-toggle .menu-icon::before,
-.menu-toggle .menu-icon::after{
-  height:1.5px!important;width:18px!important;border-radius:2px!important;
-  left:0!important;
-}
-.menu-toggle .menu-icon::before{top:-5px!important}
-.menu-toggle .menu-icon::after{top:5px!important;width:13px!important}
-.menu-toggle.is-open .menu-icon::after{width:18px!important}
-@media(max-width:700px){
-  .menu-toggle .menu-icon{width:18px!important;flex-basis:18px!important}
-  .menu-toggle .menu-icon::before{width:18px!important}
-  .menu-toggle .menu-icon::after{width:13px!important}
-  .menu-toggle.is-open .menu-icon::after{width:18px!important}
-}
