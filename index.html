@@ -921,11 +921,11 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </div>
 <form aria-label="Project enquiry form" class="fm" id="fm" novalidate="">
 <div class="fr">
-<div class="fd"><label for="n">Name</label><input autocomplete="name" id="n" name="name" required=""/><div class="er">Please enter your name.</div></div>
-<div class="fd"><label for="e">Email</label><input autocomplete="email" id="e" name="email" required="" type="email"/><div class="er">Please enter a valid email.</div></div>
+<div class="fd"><label for="n">Name</label><input autocomplete="name" id="n" name="name" aria-describedby="nameError" required=""/><div class="er" id="nameError">Please enter your name.</div></div>
+<div class="fd"><label for="e">Email</label><input autocomplete="email" id="e" name="email" aria-describedby="emailError" required="" type="email"/><div class="er" id="emailError">Please enter a valid email.</div></div>
 </div>
 <div class="fd"><label for="t">Project type</label><select id="t" name="type"><option>Website / Portfolio</option><option>Web App</option><option>Animation / GSAP</option><option>UI / Frontend Development</option><option>Something else</option></select></div>
-<div class="fd"><label for="m">Message</label><textarea id="m" name="msg" required=""></textarea><div class="er">Please write a message.</div></div>
+<div class="fd"><label for="m">Message</label><textarea id="m" name="msg" aria-describedby="messageError" required=""></textarea><div class="er" id="messageError">Please write a message.</div></div>
 <button class="mag" data-cur="Send" type="submit">Send message <span>↗</span></button>
 <div aria-live="polite" id="st2" role="status"></div>
 </form>
@@ -1165,9 +1165,10 @@ const f=$1("#fm");
   form.querySelectorAll("[required]").forEach(i=>{
    const v=i.value.trim(),bad=!v||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(v));
    i.closest(".fd").classList.toggle("bad",bad);
+   i.setAttribute("aria-invalid",String(bad));
    if(bad) ok=false;
   });
-  if(!ok){statusEl.textContent="Please fix the highlighted fields.";return;}
+  if(!ok){statusEl.textContent="Please fix the highlighted fields.";form.querySelector("[aria-invalid=\"true\"]")?.focus();return;}
   const d=new FormData(form);
   const name=d.get("name").trim();
   const body="Name: "+name+"\nEmail: "+d.get("email")+"\nProject: "+d.get("type")+"\n\n"+d.get("msg");
