@@ -804,3 +804,65 @@ body:not(.project-page) .menu-toggle{display:none}
   body:not(.project-page) nav,body:not(.project-page) .nav-monogram,
   body:not(.project-page) .nav-links>a{transition:none}
 }
+
+
+/* Screenshot-led mobile header correction: prevent display-font inheritance
+   and keep the action controls compact and aligned. */
+body:not(.project-page) nav .nav-logo{
+  flex:0 1 auto!important;min-width:0!important;display:inline-flex!important;
+  align-items:center!important;gap:10px!important;
+  font-family:"Instrument Sans",sans-serif!important;font-size:14px!important;
+  font-weight:600!important;line-height:1!important;letter-spacing:-.025em!important;
+  text-transform:none!important;white-space:nowrap!important;
+}
+body:not(.project-page) nav .nav-monogram{
+  flex:0 0 36px!important;width:36px!important;height:36px!important;
+  min-width:36px!important;min-height:36px!important;
+  display:grid!important;place-items:center!important;
+  font-family:"Unbounded",sans-serif!important;font-size:12px!important;
+  line-height:1!important;letter-spacing:-.08em!important;
+}
+body:not(.project-page) nav .nav-name{
+  display:inline-block!important;font-family:"Instrument Sans",sans-serif!important;
+  font-size:14px!important;font-weight:600!important;line-height:1!important;
+  letter-spacing:-.035em!important;text-transform:none!important;
+}
+body:not(.project-page) nav .nav-links{
+  flex:0 0 auto!important;min-width:0!important;display:flex!important;
+  align-items:center!important;
+}
+body:not(.project-page) nav .menu-toggle,
+body:not(.project-page) nav #th{
+  box-sizing:border-box!important;flex:0 0 40px!important;
+  width:40px!important;min-width:40px!important;max-width:40px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  padding:0!important;margin:0!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  font-size:17px!important;line-height:1!important;
+}
+@media(max-width:700px){
+  body:not(.project-page) nav{
+    height:68px!important;min-height:68px!important;
+    padding-inline:max(18px,4.5vw)!important;gap:10px!important;
+  }
+  body:not(.project-page) nav .nav-logo{gap:9px!important}
+  body:not(.project-page) nav .nav-monogram{
+    flex-basis:34px!important;width:34px!important;height:34px!important;
+    min-width:34px!important;min-height:34px!important;
+  }
+  body:not(.project-page) nav .nav-name{font-size:13px!important}
+  body:not(.project-page) nav .nav-links{
+    gap:8px!important;padding:0!important;border:0!important;
+    border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  body:not(.project-page) nav .menu-toggle,
+  body:not(.project-page) nav #th{
+    flex-basis:38px!important;width:38px!important;min-width:38px!important;
+    max-width:38px!important;height:38px!important;min-height:38px!important;
+    max-height:38px!important;
+  }
+}
+@media(max-width:360px){
+  body:not(.project-page) nav .nav-name{font-size:12px!important}
+  body:not(.project-page) nav .nav-links{gap:6px!important}
+}
