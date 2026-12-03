@@ -974,6 +974,59 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .menu-toggle.is-open .menu-icon::after{width:18px!important}
 }
 
+
+
+/* MOBILE HERO TYPE + MENU CONTROL — restore stable alignment */
+@media (max-width:700px){
+  #top h1{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    font-size:clamp(40px,10.2vw,58px)!important;
+    line-height:.9!important;
+    letter-spacing:-.075em!important;
+    overflow:visible!important;
+  }
+  #top h1>span:first-child{
+    display:inline-block!important;
+    width:max-content!important;
+    max-width:100%!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+  }
+  #top h1>.s{
+    display:block!important;
+    width:max-content!important;
+    max-width:100%!important;
+    font-size:1.2em!important;
+    line-height:.92!important;
+    margin-top:2px!important;
+  }
+  nav .menu-toggle{
+    display:grid!important;
+    align-items:center!important;
+    justify-items:center!important;
+    align-content:center!important;
+    position:relative!important;
+    transform:none!important;
+    flex:0 0 40px!important;
+    width:40px!important;height:40px!important;
+    margin:0!important;padding:0!important;
+    line-height:0!important;
+  }
+  nav .menu-toggle .menu-icon{
+    position:relative!important;
+    display:block!important;
+    left:auto!important;top:auto!important;
+    margin:0!important;
+    transform:none!important;
+  }
+}
+@media(max-width:380px){
+  #top h1{font-size:clamp(38px,9.8vw,48px)!important}
+  nav .menu-toggle{flex-basis:36px!important;width:36px!important;height:36px!important}
+}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
