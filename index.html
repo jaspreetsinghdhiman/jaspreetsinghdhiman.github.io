@@ -597,6 +597,9 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 @media(max-width:900px){.pwa-install-btn{min-height:34px;padding:0 11px;font-size:10px}}
 @media(max-width:560px){nav{padding-inline:4vw}.nav-links{gap:9px}.pwa-install-btn{padding:0 9px;min-height:32px;font-size:9px}.pwa-install-btn>span:first-child{display:none}#th{width:31px;height:31px}}
 
+
+.work-section-label{display:block;margin-bottom:10px;color:var(--acc);font:600 10px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+
 /* Phase 4: consistent keyboard focus and reduced-motion-friendly controls. */
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{
  outline:2px solid var(--acc);
@@ -801,7 +804,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </section>
 <section class="hz" id="work">
 <div class="work-tools">
-<div class="small-note">Four real-world business website concepts. Explore each distinct brand and working frontend demo.</div>
+<div class="small-note"><span class="work-section-label">03 — Selected work</span>Four real-world business website concepts. Explore each distinct brand and working frontend demo.</div>
 <div aria-label="Project filters" class="filters" role="group">
 <button class="filter-btn active" data-filter="all">All</button>
 <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
@@ -835,21 +838,21 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </div>
 </section>
 <section class="stack" id="process">
-<div class="lbl">03 — Process</div>
+<div class="lbl">04 — Process</div>
 <div class="st" style="--i:0;--c:#b5c95b"><div class="process-index">01 / Strategy</div><b class="d">01</b><div><h3 class="d">Discover</h3><p>Understand the goal, audience, content and references before writing the first line of code.</p><div class="mini-icon"><i class="icon" data-lucide="search"></i></div></div></div>
 <div class="st" style="--i:1;--c:#d0da91"><div class="process-index">02 / Direction</div><b class="d">02</b><div><h3 class="d">Design</h3><p>Shape layout, type, hierarchy and motion into a clear visual system that feels intentional.</p></div></div>
 <div class="st" style="--i:2;--c:#919f42"><div class="process-index">03 / Engineering</div><b class="d">03</b><div><h3 class="d">Build</h3><p>Develop responsive, reusable interfaces with React, Next.js, TypeScript and production-ready motion.</p><div class="mini-icon"><i class="icon" data-lucide="braces"></i></div></div></div>
 <div class="st" style="--i:3;--c:#e0e6b8"><div class="process-index">04 / Delivery</div><b class="d">04</b><div><h3 class="d">Launch</h3><p>Test, refine, optimize and deploy—with performance and maintainability considered from the start.</p><div class="mini-icon"><i class="icon" data-lucide="rocket"></i></div></div></div>
 </section>
 <section>
-<div class="lbl">04 — Toolkit</div>
+<div class="lbl">05 — Toolkit</div>
 <div class="sk skill-cloud">
 <span><i class="tool-icon" data-lucide="code-2"></i>HTML5</span><span><i class="tool-icon" data-lucide="palette"></i>CSS3 / Sass</span><span><i class="tool-icon" data-lucide="braces"></i>JavaScript</span><span><i class="tool-icon" data-lucide="file-code-2"></i>TypeScript</span><span><i class="tool-icon" data-lucide="atom"></i>React</span><span><i class="tool-icon" data-lucide="layers-2"></i>Next.js</span>
 <span><i class="tool-icon" data-lucide="sparkles"></i>GSAP</span><span><i class="tool-icon" data-lucide="move-3d"></i>Framer Motion</span><span><i class="tool-icon" data-lucide="box"></i>Three.js</span><span><i class="tool-icon" data-lucide="wind"></i>Tailwind</span><span><i class="tool-icon" data-lucide="figma"></i>Figma</span><span><i class="tool-icon" data-lucide="git-branch"></i>Git</span>
 </div>
 </section>
 <section id="why">
-<div class="lbl">— Why work with me</div>
+<div class="lbl">06 — Why work with me</div>
 <h2 class="d">Built for <span class="s">impact.</span></h2>
 <div class="why-grid">
 <article class="why-card"><div class="why-icon"><i data-lucide="gauge"></i></div><h3>Performance first</h3><p>Fast interfaces, sensible assets and clean front-end decisions without sacrificing visual quality.</p></article>
@@ -859,7 +862,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </div>
 </section>
 <section class="craft-section" id="frontend-craft" aria-labelledby="craft-title">
-<div class="lbl">05 — Frontend craft</div>
+<div class="lbl">07 — Frontend craft</div>
 <div class="craft-heading"><h2 class="d" id="craft-title">Good interfaces are <span class="s">built in layers.</span></h2><p>Visual design is only the beginning. A useful frontend experience brings structure, interaction, accessibility and responsive behaviour together.</p></div>
 <div class="craft-grid">
 <article class="craft-card craft-card-feature"><span class="craft-number">01 / STRUCTURE</span><div class="craft-symbol"><i data-lucide="blocks"></i></div><h3 class="d">Clear structure</h3><p>Semantic HTML and considered content hierarchy help people understand a page and navigate it with confidence.</p><div class="craft-visual structure-visual"><span>header</span><span>main</span><span>section</span><span>footer</span></div></article>
@@ -874,7 +877,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 <div class="contact-orbit"><div class="orbit-dot"></div></div>
 <div class="cg">
 <div>
-<div class="lbl">07 — Contact</div>
+<div class="lbl">08 — Contact</div>
 <h2 class="d"><span data-split="">Let's</span><br/><span class="s" data-split="">talk</span></h2>
 <p class="ct-copy">Have a project in mind? Tell me what you're building and I'll get back to you with the next step.</p>
 <a class="ml" data-cur="Mail" href="mailto:jassp708737@gmail.com">jassp708737@gmail.com ↗</a> <button class="copy-mail" id="copyMail" type="button">Copy email</button><span class="copy-note" id="copyNote">Copied</span>
