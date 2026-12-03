@@ -738,6 +738,47 @@ button:disabled{cursor:not-allowed;opacity:.55}
 @media (prefers-reduced-motion:reduce){
   .mobile-menu{transition:none!important}
 }
+
+/* Frontend Craft — editorial capability showcase */
+.craft-section{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 86% 18%,color-mix(in srgb,var(--acc) 11%,transparent),transparent 36%),linear-gradient(145deg,color-mix(in srgb,var(--card) 48%,transparent),transparent 68%)}
+.craft-section:before{content:"";position:absolute;z-index:-1;width:42vw;height:42vw;min-width:300px;min-height:300px;right:-18vw;bottom:-24vw;border:1px solid color-mix(in srgb,var(--acc) 17%,transparent);border-radius:50%;box-shadow:0 0 0 48px color-mix(in srgb,var(--acc) 2%,transparent),0 0 0 96px color-mix(in srgb,var(--acc) 2%,transparent)}
+.craft-heading{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:clamp(24px,5vw,76px);align-items:end;margin:22px 0 54px}
+.craft-heading h2{max-width:900px;font-size:clamp(38px,7.2vw,100px);line-height:.98}
+.craft-heading>p{max-width:390px;color:var(--mute);font-size:clamp(13px,1.2vw,15px);line-height:1.85;padding-bottom:7px}
+.craft-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.craft-card{position:relative;min-height:310px;grid-column:span 6;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,38px);overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--card) 94%,transparent),color-mix(in srgb,var(--bg) 92%,transparent));transition:transform .65s var(--ease),border-color .45s,background .45s,box-shadow .6s var(--ease)}
+.craft-card:nth-child(1),.craft-card:nth-child(4){grid-column:span 7}
+.craft-card:nth-child(2),.craft-card:nth-child(3){grid-column:span 5}
+.craft-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 58%,var(--line));box-shadow:0 24px 65px rgba(0,0,0,.17);background:linear-gradient(145deg,color-mix(in srgb,var(--card) 100%,transparent),color-mix(in srgb,var(--acc) 5%,var(--bg)))}
+.craft-number{color:var(--acc);font:600 9px/1.4 "DM Sans",sans-serif;letter-spacing:.17em}
+.craft-symbol{width:46px;height:46px;display:grid;place-items:center;margin:24px 0 18px;border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-radius:14px;color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:20px;transition:transform .55s var(--ease),background .4s}
+.craft-card:hover .craft-symbol{transform:translateY(-3px) rotate(-5deg);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.craft-card h3{font-size:clamp(19px,2vw,27px);letter-spacing:-.055em;line-height:1.1;margin-bottom:11px}
+.craft-card>p{max-width:510px;color:var(--mute);font-size:13px;line-height:1.8}
+.craft-visual{width:100%;min-height:76px;margin-top:auto;padding-top:25px;display:flex;align-items:center;gap:9px;color:var(--mute);font:500 10px/1.2 "DM Sans",sans-serif;letter-spacing:.04em}
+.structure-visual span,.interaction-visual span{padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--bg) 75%,transparent)}
+.structure-visual span:nth-child(2){border-color:color-mix(in srgb,var(--acc) 48%,var(--line));color:var(--acc)}
+.interaction-visual b{color:var(--acc);font-size:18px;font-weight:400}
+.device-visual{align-items:flex-end;gap:12px}
+.device{display:block;border:1px solid color-mix(in srgb,var(--acc) 48%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 14%,transparent),transparent);border-radius:7px 7px 3px 3px}
+.device-phone{width:25px;height:48px}.device-tablet{width:54px;height:43px}.device-desktop{width:92px;height:52px;position:relative}
+.device-desktop:after{content:"";position:absolute;left:42%;right:42%;height:5px;bottom:-7px;background:var(--acc);opacity:.5}
+.quality-visual{gap:10px}
+.quality-visual span{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--acc);font-size:12px}
+.craft-footnote{margin-top:26px;color:var(--mute);font-size:11px;line-height:1.8}
+.craft-footnote a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+@media(max-width:700px){
+ .craft-heading{grid-template-columns:1fr;gap:16px;margin:18px 0 30px}
+ .craft-heading h2{font-size:clamp(38px,10vw,64px)}
+ .craft-heading>p{max-width:540px;font-size:13px}
+ .craft-grid{grid-template-columns:1fr;gap:11px}
+ .craft-card,.craft-card:nth-child(n){grid-column:1;min-height:280px;padding:23px;border-radius:18px}
+ .craft-symbol{margin:20px 0 15px}
+ .craft-card>p{font-size:12px}
+ .craft-visual{min-height:66px;padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){.craft-card,.craft-symbol{transition:none!important}.craft-card:hover{transform:none}}
+
 </style>
 <!-- Deployment security headers are configured separately in vercel.json. -->
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Jaspreet Singh | Frontend Developer in India" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Portrait of Jaspreet Singh, frontend developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Jaspreet Singh | Frontend Developer in India" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/brand-social.svg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "alternateName": "Jaspreet Singh", "jobTitle": "Frontend Developer", "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"], "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer in India", "description": "Jaspreet Singh is a frontend developer in Punjab, India, creating responsive, accessible websites and polished digital experiences with JavaScript, React and WordPress.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><!-- Google Search Console: paste your verification tag here, e.g. <meta name="google-site-verification" content="YOUR_CODE"/> -->
