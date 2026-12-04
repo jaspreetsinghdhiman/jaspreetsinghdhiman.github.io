@@ -1,204 +1,211 @@
-/* About page — capabilities, toolkit and value proposition polish */
-.capability-list{margin-top:14px}
-.capability-list>a{grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(14px,2.5vw,30px);padding:30px 0}
-.capability-list .service-meta{display:flex;align-items:center;gap:clamp(15px,2.5vw,28px);min-width:0}
-.capability-list .service-icon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 42%,var(--line));background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--acc) 17%,transparent),transparent 68%);box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--acc) 4%,transparent);position:relative}
-.capability-list .service-icon:after{content:"";position:absolute;inset:-5px;border:1px solid color-mix(in srgb,var(--acc) 17%,transparent);border-radius:50%;transition:transform .6s var(--ease),opacity .4s}
-.capability-list .service-icon svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.65}
-.capability-list>a:hover .service-icon:after{transform:scale(1.16);opacity:.35}
-.capability-list .capability-copy{min-width:0}
-.capability-list .capability-copy h2{font-size:clamp(24px,4vw,56px);line-height:1.05}
-.capability-list .capability-copy p{margin-top:9px;max-width:560px;color:var(--mute);font-size:clamp(12px,1.1vw,14px);line-height:1.65;letter-spacing:0}
-.capability-list>a:hover .capability-copy p{color:color-mix(in srgb,var(--on) 75%,transparent)}
-.capability-list .capability-arrow{font-size:25px;color:var(--acc);transition:transform .4s var(--ease),color .3s}
-.capability-list>a:hover .capability-arrow{transform:translate(5px,-5px);color:var(--on)}
-/* Toolkit chips: force clear labels and crisp icons in both themes. */
-.sub-section:has(.skill-chip) .sk{display:flex;flex-wrap:wrap;gap:12px}
-.sub-section:has(.skill-chip) .sk .skill-chip{display:inline-flex!important;align-items:center!important;gap:10px!important;padding:13px 17px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--card)!important;color:var(--fg)!important;font:500 14px/1.2 "DM Sans",sans-serif!important;white-space:nowrap!important;opacity:1!important;visibility:visible!important}
-.sub-section:has(.skill-chip) .sk .skill-chip svg{display:block!important;visibility:visible!important;opacity:1!important;width:19px!important;height:19px!important;flex:0 0 19px!important;fill:none!important;stroke:var(--acc)!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.sub-section:has(.skill-chip) .sk .skill-chip:hover{background:var(--acc)!important;color:var(--on)!important;border-color:var(--acc)!important;transform:translateY(-3px)}
-.sub-section:has(.skill-chip) .sk .skill-chip:hover svg{stroke:var(--on)!important}
-/* Why work with me: editorial heading + visual card system. */
-.about-why{isolation:isolate;overflow:hidden}
-.about-why:before{content:"";position:absolute;z-index:-1;right:-10vw;top:12%;width:clamp(220px,34vw,480px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--acc) 13%,transparent);border-radius:50%;box-shadow:0 0 0 28px color-mix(in srgb,var(--acc) 2%,transparent),0 0 0 68px color-mix(in srgb,var(--acc) 2%,transparent);pointer-events:none}
-.about-why-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.65fr);gap:clamp(24px,5vw,76px);align-items:end;margin:20px 0 44px}
-.about-why-heading h2{font-size:clamp(43px,8.4vw,116px);line-height:.98;max-width:820px}
-.about-why-heading>p{max-width:390px;padding-bottom:7px;color:var(--mute);font-size:14px;line-height:1.85}
-.about-why-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin-top:0!important;background:transparent!important;border:0!important}
-.about-why-grid .why-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:310px;padding:22px 20px 20px!important;border:1px solid var(--line)!important;border-radius:18px!important;background:linear-gradient(155deg,color-mix(in srgb,var(--card) 94%,transparent),color-mix(in srgb,var(--bg) 96%,transparent))!important;overflow:hidden;transition:transform .55s var(--ease),border-color .35s,box-shadow .55s var(--ease)!important}
-.about-why-grid .why-card:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-112px;top:42px;border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--acc) 3%,transparent),0 0 0 38px color-mix(in srgb,var(--acc) 2%,transparent);transition:transform .7s var(--ease)}
-.about-why-grid .why-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,transparent),transparent 60%);opacity:0;transition:opacity .4s}
-.about-why-grid .why-card:hover{transform:translateY(-7px)!important;border-color:color-mix(in srgb,var(--acc) 60%,var(--line))!important;box-shadow:0 22px 50px rgba(0,0,0,.18)!important}
-.about-why-grid .why-card:hover:before{transform:scale(1.18)}
-.about-why-grid .why-card:hover:after{opacity:1}
-.why-card-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px;margin-bottom:auto}
-.about-why-grid .why-index{font:600 9px/1.4 "DM Sans",sans-serif;letter-spacing:.16em;color:var(--acc)}
-.about-why-grid .why-icon{width:52px;height:52px;flex:0 0 52px;margin:0!important;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))!important;border-radius:50%!important;display:grid;place-items:center;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 7%,transparent)}
-.about-why-grid .why-icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65}
-.about-why-grid .why-card h3{margin:30px 0 10px!important;font-size:clamp(16px,1.45vw,20px)!important;line-height:1.25;letter-spacing:-.035em}
-.about-why-grid .why-card p{max-width:260px;color:var(--mute)!important;font-size:12px!important;line-height:1.8!important}
-.about-why-grid .why-tag{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:24px;color:var(--acc);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.about-why-grid .why-tag b{font-size:17px;font-weight:400;transition:transform .35s var(--ease)}
-.about-why-grid .why-card:hover .why-tag b{transform:translate(3px,-3px)}
-@media(max-width:900px){
- .capability-list>a{grid-template-columns:28px minmax(0,1fr) 22px;gap:12px;padding:25px 0}
- .capability-list .service-icon{width:48px;height:48px;flex-basis:48px}
- .about-why-heading{grid-template-columns:1fr;gap:18px}
- .about-why-heading>p{max-width:560px}
- .about-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .about-why-grid .why-card{min-height:275px}
-}
-@media(max-width:560px){
- .capability-list>a{grid-template-columns:22px minmax(0,1fr) 18px;gap:9px;padding:22px 0}
- .capability-list .service-meta{gap:12px}
- .capability-list .service-icon{width:42px;height:42px;flex-basis:42px}
- .capability-list .service-icon svg{width:19px;height:19px}
- .capability-list .capability-copy h2{font-size:clamp(21px,6vw,30px);line-height:1.12}
- .capability-list .capability-copy p{font-size:11px;line-height:1.55;margin-top:6px}
- .capability-list .capability-arrow{font-size:20px}
- .sub-section:has(.skill-chip) .sk{gap:8px}
- .sub-section:has(.skill-chip) .sk .skill-chip{padding:10px 12px!important;font-size:12px!important;gap:8px!important}
- .sub-section:has(.skill-chip) .sk .skill-chip svg{width:16px!important;height:16px!important;flex-basis:16px!important}
- .about-why-heading h2{font-size:clamp(40px,11vw,62px)}
- .about-why-heading>p{font-size:13px;line-height:1.75}
- .about-why-grid{grid-template-columns:1fr!important;gap:10px!important}
- .about-why-grid .why-card{min-height:230px;padding:19px!important}
- .about-why-grid .why-card h3{margin-top:23px!important}
-}
-@media(prefers-reduced-motion:reduce){.capability-list *,.about-why-grid *{transition:none!important}}
+/* About page — clean editorial system
+   Replaces accumulated overrides with one responsive, predictable layer. */
 
-
-/* Distinct editorial direction: remove repeated circular/card motifs. */
-.capability-editorial{margin-top:20px;border-top:1px solid var(--line)}
-.capability-row{display:grid;grid-template-columns:52px 54px minmax(0,1fr) 34px;align-items:center;gap:clamp(14px,2.4vw,30px);padding:27px 8px;border-bottom:1px solid var(--line);position:relative;isolation:isolate;transition:padding .45s var(--ease),color .35s}
-.capability-row:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
-.capability-row:hover{padding-inline:22px;color:var(--on)}
-.capability-row:hover:before{transform:scaleX(1)}
-.cap-no{font:500 12px/1 "DM Sans",sans-serif;letter-spacing:.12em;color:var(--mute)}
-.capability-row:hover .cap-no,.capability-row:hover .cap-main small{color:color-mix(in srgb,var(--on) 72%,transparent)}
-.cap-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--acc);transition:transform .45s var(--ease),background .35s,border-color .35s}
-.cap-icon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7}
-.capability-row:hover .cap-icon{transform:rotate(-7deg) translateY(-2px);background:var(--on);border-color:var(--on);color:var(--acc)}
-.cap-main{display:flex;flex-direction:column;gap:7px;min-width:0}
-.cap-main strong{font:600 clamp(19px,2.5vw,31px)/1.1 "DM Sans",sans-serif;letter-spacing:-.045em}
-.cap-main small{max-width:590px;color:var(--mute);font-size:13px;line-height:1.6}
-.cap-arrow{font-size:24px;color:var(--acc);justify-self:end;transition:transform .35s,color .35s}
-.capability-row:hover .cap-arrow{transform:translate(4px,-4px);color:var(--on)}
-/* A typographic manifesto replaces the uniform four-card grid. */
-.manifesto{overflow:hidden}
-.manifesto-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);gap:clamp(40px,8vw,130px);align-items:start;margin-top:22px}
-.manifesto-lead{position:sticky;top:120px;min-height:420px;display:flex;flex-direction:column;align-items:flex-start}
-.manifesto-kicker{font:600 9px/1 "DM Sans",sans-serif;letter-spacing:.2em;color:var(--acc);margin-bottom:28px}
-.manifesto-lead h2{font-size:clamp(45px,7.2vw,100px);line-height:.96;letter-spacing:-.075em}
-.manifesto-lead>p{max-width:350px;margin-top:25px;color:var(--mute);font-size:15px;line-height:1.8}
-.manifesto-stamp{position:absolute;right:4%;bottom:0;width:108px;height:108px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:1px solid var(--acc);border-radius:50%;font:700 10px/1.2 "DM Sans",sans-serif;letter-spacing:.14em;text-align:center;color:var(--acc);transform:rotate(-12deg)}
-.manifesto-stamp span{font-size:23px;line-height:1}
-.manifesto-points{border-top:1px solid var(--line)}
-.manifesto-point{display:grid;grid-template-columns:42px minmax(0,1fr) 28px;gap:18px;align-items:start;padding:27px 0 30px;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
-.manifesto-point:hover{padding-left:12px}
-.point-no{font:500 11px/1.5 "DM Sans",sans-serif;letter-spacing:.1em;color:var(--acc);padding-top:3px}
-.manifesto-point h3{font:600 clamp(19px,2vw,26px)/1.2 "DM Sans",sans-serif;letter-spacing:-.04em}
-.manifesto-point p{max-width:480px;margin-top:10px;color:var(--mute);font-size:13px;line-height:1.75}
-.point-mark{font-size:22px;color:var(--acc);justify-self:end;transition:transform .35s var(--ease)}
-.manifesto-point:hover .point-mark{transform:rotate(45deg)}
-@media(max-width:900px){
- .capability-row{grid-template-columns:32px 48px minmax(0,1fr) 24px;gap:13px;padding:23px 3px}
- .manifesto-layout{grid-template-columns:1fr;gap:34px}
- .manifesto-lead{position:relative;top:auto;min-height:0;padding-bottom:30px}
- .manifesto-stamp{right:5%;bottom:10px}
+.page-hero:not(.ct-page){
+  min-height:clamp(560px,78vh,820px);
+  padding-top:clamp(118px,15vh,170px);
+  padding-bottom:clamp(64px,9vh,110px);
 }
-@media(max-width:560px){
- .capability-row{grid-template-columns:25px 42px minmax(0,1fr) 18px;gap:10px;padding:20px 0}
- .cap-icon{width:40px;height:40px;border-radius:8px}
- .cap-icon svg{width:19px;height:19px}
- .cap-no{font-size:10px}
- .cap-main strong{font-size:18px}
- .cap-main small{font-size:11px;line-height:1.5}
- .cap-arrow{font-size:19px}
- .capability-row:hover{padding-inline:7px}
- .manifesto-lead h2{font-size:clamp(43px,12vw,64px)}
- .manifesto-lead>p{max-width:260px;font-size:13px}
- .manifesto-stamp{width:78px;height:78px;font-size:8px;right:0;bottom:12px}
- .manifesto-stamp span{font-size:17px}
- .manifesto-point{grid-template-columns:28px minmax(0,1fr) 18px;gap:11px;padding:21px 0 23px}
- .manifesto-point h3{font-size:18px}
- .manifesto-point p{font-size:12px;line-height:1.65}
- .manifesto-point:hover{padding-left:4px}
+.page-hero .intro-big{
+  max-width:850px;
+  margin-top:clamp(24px,4vw,48px);
+  font-size:clamp(20px,2.45vw,34px);
+  line-height:1.38;
+  letter-spacing:-.035em;
 }
-@media(prefers-reduced-motion:reduce){.capability-row,.capability-row:before,.cap-icon,.manifesto-point,.point-mark{transition:none!important}}
+.page-hero .stats{
+  max-width:920px;
+  margin-top:clamp(54px,8vw,100px)!important;
+  gap:clamp(14px,3vw,38px);
+}
+.page-hero .stats>div{min-width:0}
+.page-hero .stats b{font-size:clamp(27px,4.1vw,58px);letter-spacing:-.055em}
+.page-hero .stats span{font-size:10px;line-height:1.5;letter-spacing:.12em}
 
-
-/* New art direction: capability index + contrasting manifesto panel. */
+/* Capabilities: one calm editorial index, not a collection of cards. */
 .capability-editorial{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:0 26px;margin-top:28px;border-top:1px solid var(--line)
+  margin-top:28px;
+  border-top:1px solid var(--line);
 }
 .capability-row{
- min-height:215px;display:grid;
- grid-template-columns:48px minmax(0,1fr) 24px;
- grid-template-rows:1fr auto;align-items:start;gap:14px 18px;
- padding:25px 12px 27px 0;border-bottom:1px solid var(--line);
- transition:background .4s,padding .4s,border-color .4s
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:48px 48px minmax(0,1fr) 28px;
+  align-items:center;
+  gap:clamp(14px,2.4vw,28px);
+  min-height:132px;
+  padding:24px 10px;
+  border-bottom:1px solid var(--line);
+  transition:padding .45s var(--ease),background .4s var(--ease);
 }
-.capability-row:before{display:none}
-.capability-row:hover{padding:25px 14px 27px;background:var(--card);color:var(--fg)}
-.cap-no{grid-column:1;grid-row:1;font:500 11px/1 "DM Sans",sans-serif;color:var(--acc);padding-top:5px}
-.cap-icon{grid-column:1;grid-row:2;width:44px;height:44px;border-radius:7px;background:var(--acc);border:0;color:var(--on);align-self:end;transition:transform .45s var(--ease)}
-.cap-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7}
-.capability-row:hover .cap-icon{background:var(--acc);color:var(--on);transform:translateY(-4px) rotate(-5deg)}
-.cap-main{grid-column:2;grid-row:1 / span 2;align-self:center;gap:12px}
-.cap-main strong{font:700 clamp(20px,2.6vw,34px)/1.08 "Unbounded",sans-serif;letter-spacing:-.065em;text-transform:uppercase}
-.cap-main small{max-width:310px;font-size:12px;line-height:1.7;color:var(--mute)}
-.cap-arrow{grid-column:3;grid-row:1;color:var(--acc);font-size:22px}
-.capability-row:hover .cap-arrow{color:var(--acc);transform:translate(3px,-3px)}
-/* Full-width lime manifesto: intentionally contrasts with the dark editorial sections. */
+.capability-row:before{
+  content:"";
+  position:absolute;inset:0;z-index:-1;
+  background:color-mix(in srgb,var(--acc) 9%,transparent);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .45s var(--ease);
+}
+.capability-row:hover{padding-inline:20px}
+.capability-row:hover:before{transform:scaleY(1)}
+.cap-no{font-size:11px;letter-spacing:.13em;color:var(--acc)}
+.cap-icon{
+  width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));
+  border-radius:12px;color:var(--acc);background:var(--card);
+  transition:transform .45s var(--ease),background .35s;
+}
+.cap-icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65}
+.capability-row:hover .cap-icon{transform:translateY(-3px);background:var(--bg)}
+.cap-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cap-main strong{
+  font:600 clamp(20px,2.5vw,31px)/1.15 "DM Sans",sans-serif;
+  letter-spacing:-.045em;color:var(--fg);
+}
+.cap-main small{max-width:620px;color:var(--mute);font-size:13px;line-height:1.65}
+.cap-arrow{justify-self:end;color:var(--acc);font-size:23px;transition:transform .35s var(--ease)}
+.capability-row:hover .cap-arrow{transform:translate(4px,-4px)}
+
+/* Toolkit: restrained, legible chips with consistent icon sizing. */
+.sub-section:has(.skill-chip) .sk{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;
+}
+.sub-section:has(.skill-chip) .skill-chip{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 15px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);color:var(--fg);
+  font:500 13px/1.2 "DM Sans",sans-serif;white-space:nowrap;
+  transition:transform .35s var(--ease),border-color .35s,background .35s;
+}
+.sub-section:has(.skill-chip) .skill-chip svg{
+  display:block;width:18px;height:18px;flex:0 0 18px;
+  fill:none;stroke:var(--acc);stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.95;
+}
+.sub-section:has(.skill-chip) .skill-chip:hover{
+  transform:translateY(-3px);border-color:var(--acc);
+  background:color-mix(in srgb,var(--acc) 8%,var(--card));
+}
+
+/* Why work with me: a typographic editorial split with numbered principles. */
 .manifesto{
- background:var(--acc);color:var(--on);padding-top:clamp(80px,10vw,145px);padding-bottom:clamp(80px,10vw,145px);
+  overflow:hidden;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
-.manifesto:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.13;background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--on) 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),var(--on) 50%,transparent calc(50% + .5px));background-size:84px 84px;mask-image:linear-gradient(110deg,black,transparent 75%)}
-.manifesto>.lbl,.manifesto>.manifesto-layout{position:relative;z-index:1}
-.manifesto .lbl{color:color-mix(in srgb,var(--on) 65%,transparent)}
-.manifesto .lbl:before{background:var(--on)}
-.manifesto-layout{grid-template-columns:minmax(250px,.9fr) minmax(0,1.1fr);gap:clamp(35px,7vw,110px);margin-top:35px}
-.manifesto-lead{min-height:450px}
-.manifesto-kicker{color:color-mix(in srgb,var(--on) 65%,transparent)}
-.manifesto-lead h2{font-size:clamp(50px,8vw,112px);color:var(--on);max-width:580px}
-.manifesto-lead h2 .s{color:var(--on);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
-.manifesto-lead>p{color:color-mix(in srgb,var(--on) 78%,transparent);font-size:15px;max-width:330px}
-.manifesto-stamp{border:1px solid color-mix(in srgb,var(--on) 55%,transparent);color:var(--on);width:105px;height:105px}
-.manifesto-points{border-top:1px solid color-mix(in srgb,var(--on) 32%,transparent)}
-.manifesto-point{grid-template-columns:46px minmax(0,1fr) 24px;border-bottom:1px solid color-mix(in srgb,var(--on) 32%,transparent);padding:25px 0 28px}
-.manifesto-point:hover{padding-left:13px}
-.point-no{color:color-mix(in srgb,var(--on) 58%,transparent)}
-.manifesto-point h3{font:700 clamp(18px,2.1vw,26px)/1.18 "Unbounded",sans-serif;text-transform:uppercase;letter-spacing:-.055em;color:var(--on)}
-.manifesto-point p{color:color-mix(in srgb,var(--on) 76%,transparent);font-size:13px;max-width:450px}
-.point-mark{color:var(--on);font-size:20px}
+.manifesto:before{
+  content:"";
+  position:absolute;right:-170px;top:8%;width:420px;aspect-ratio:1;
+  border:1px solid color-mix(in srgb,var(--acc) 14%,transparent);
+  border-radius:50%;
+  box-shadow:0 0 0 34px color-mix(in srgb,var(--acc) 2%,transparent),
+             0 0 0 78px color-mix(in srgb,var(--acc) 2%,transparent);
+  pointer-events:none;
+}
+.manifesto-layout{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);
+  gap:clamp(38px,8vw,120px);align-items:start;margin-top:28px;
+}
+.manifesto-lead{position:sticky;top:115px;min-height:390px;display:flex;flex-direction:column;align-items:flex-start}
+.manifesto-kicker{font-size:10px;letter-spacing:.2em;color:var(--acc);margin-bottom:27px}
+.manifesto-lead h2{font-size:clamp(45px,7vw,96px);line-height:.98;letter-spacing:-.07em}
+.manifesto-lead>p{max-width:350px;margin-top:24px;color:var(--mute);font-size:14px;line-height:1.8}
+.manifesto-stamp{
+  position:absolute;right:3%;bottom:5px;width:88px;height:88px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1px solid var(--acc);border-radius:50%;color:var(--acc);
+  font-size:9px;font-weight:700;line-height:1.3;letter-spacing:.13em;text-align:center;
+  transform:rotate(-10deg);
+}
+.manifesto-stamp span{font-size:19px;line-height:1}
+.manifesto-points{border-top:1px solid var(--line)}
+.manifesto-point{
+  display:grid;grid-template-columns:38px minmax(0,1fr) 24px;
+  gap:16px;align-items:start;padding:25px 0 27px;
+  border-bottom:1px solid var(--line);
+  transition:padding .4s var(--ease);
+}
+.manifesto-point:hover{padding-left:10px}
+.point-no{padding-top:4px;color:var(--acc);font-size:11px;letter-spacing:.1em}
+.manifesto-point h3{font-size:clamp(18px,2vw,25px);line-height:1.25;letter-spacing:-.035em}
+.manifesto-point p{max-width:480px;margin-top:9px;color:var(--mute);font-size:13px;line-height:1.75}
+.point-mark{justify-self:end;color:var(--acc);font-size:21px;transition:transform .35s var(--ease)}
+.manifesto-point:hover .point-mark{transform:translate(3px,-3px)}
+
+/* GitHub section: balanced image/copy and clean repository rows. */
+.github-profile-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);
+  gap:clamp(28px,6vw,82px);align-items:center;margin-top:28px;
+}
+.github-profile-copy{position:relative;padding-left:clamp(0px,12vw,175px);min-width:0}
+.github-profile-photo{
+  position:absolute;left:0;top:5px;width:clamp(76px,9vw,125px);height:clamp(76px,9vw,125px);
+  object-fit:cover;object-position:center 20%;border-radius:12px;
+  border:1px solid var(--line);
+}
+.github-profile-copy h2{font-size:clamp(30px,4.5vw,60px);line-height:1.08;letter-spacing:-.06em}
+.github-profile-copy p{max-width:520px;margin-top:18px;color:var(--mute);font-size:13px;line-height:1.8}
+.github-profile-link{display:inline-flex;gap:14px;align-items:center;margin-top:23px;padding-bottom:7px;border-bottom:1px solid var(--acc);font-size:13px}
+.github-profile-link span{color:var(--acc)}
+.github-repo-list{border-top:1px solid var(--line)}
+.github-repo-list>a{
+  display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:8px 13px;
+  align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);
+  transition:padding .35s var(--ease),background .35s;
+}
+.github-repo-list>a:hover{padding-inline:12px;background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.github-repo-list>a>span{grid-row:1 / span 2;color:var(--acc);font-size:10px}
+.github-repo-list strong{font-size:14px;font-weight:600}
+.github-repo-list small{grid-column:2;color:var(--mute);font-size:11px;line-height:1.5}
+.github-repo-list b{grid-column:3;grid-row:1 / span 2;color:var(--acc);font-size:18px;font-weight:400}
+
+/* Mobile: stack cleanly without shrinking text or creating horizontal overflow. */
 @media(max-width:900px){
- .capability-editorial{gap:0 16px}
- .capability-row{min-height:205px;grid-template-columns:42px minmax(0,1fr) 20px;gap:12px}
- .manifesto-layout{grid-template-columns:1fr;gap:30px}
- .manifesto-lead{min-height:300px}
+  .page-hero:not(.ct-page){min-height:0;padding-top:130px}
+  .manifesto-layout{grid-template-columns:1fr;gap:28px}
+  .manifesto-lead{position:relative;top:auto;min-height:280px}
+  .github-profile-grid{grid-template-columns:1fr}
+  .github-profile-copy{padding-left:110px;min-height:100px}
 }
 @media(max-width:560px){
- .capability-editorial{grid-template-columns:1fr;gap:0;margin-top:18px}
- .capability-row{min-height:0;grid-template-columns:37px minmax(0,1fr) 18px;grid-template-rows:auto;gap:10px 12px;padding:18px 5px}
- .cap-no{grid-column:1;grid-row:1;font-size:10px}
- .cap-icon{grid-column:1;grid-row:2;width:36px;height:36px}
- .cap-main{grid-column:2;grid-row:1 / span 2;gap:7px}
- .cap-main strong{font-size:18px;line-height:1.18}
- .cap-main small{font-size:11px;line-height:1.55}
- .cap-arrow{grid-column:3;grid-row:1;font-size:19px}
- .capability-row:hover{padding:18px 9px}
- .manifesto{padding-top:75px;padding-bottom:75px}
- .manifesto-layout{gap:22px;margin-top:24px}
- .manifesto-lead{min-height:270px;padding-bottom:15px}
- .manifesto-lead h2{font-size:clamp(44px,12vw,66px)}
- .manifesto-lead>p{font-size:13px;max-width:260px;margin-top:18px}
- .manifesto-stamp{width:76px;height:76px;font-size:8px;right:0;bottom:8px}
- .manifesto-stamp span{font-size:16px}
- .manifesto-point{grid-template-columns:27px minmax(0,1fr) 18px;gap:10px;padding:20px 0 22px}
- .manifesto-point h3{font-size:16px}
- .manifesto-point p{font-size:11px;line-height:1.65;margin-top:8px}
- .manifesto-point:hover{padding-left:4px}
+  .page-hero:not(.ct-page){padding:112px var(--pad) 52px}
+  .page-hero .intro-big{font-size:19px;line-height:1.48;margin-top:19px}
+  .page-hero .stats{margin-top:42px!important;padding-top:19px;gap:10px}
+  .page-hero .stats b{font-size:clamp(21px,7vw,31px);line-height:1.1;overflow-wrap:anywhere}
+  .page-hero .stats span{font-size:8px;letter-spacing:.07em}
+  .capability-editorial{margin-top:18px}
+  .capability-row{grid-template-columns:24px 38px minmax(0,1fr) 17px;gap:9px;padding:18px 0;min-height:0}
+  .capability-row:hover{padding-inline:5px}
+  .cap-icon{width:36px;height:36px;border-radius:9px}
+  .cap-icon svg{width:18px;height:18px}
+  .cap-no{font-size:9px}
+  .cap-main{gap:6px}
+  .cap-main strong{font-size:17px;line-height:1.2}
+  .cap-main small{font-size:11px;line-height:1.55}
+  .cap-arrow{font-size:18px}
+  .sub-section:has(.skill-chip) .sk{gap:8px;margin-top:18px}
+  .sub-section:has(.skill-chip) .skill-chip{padding:10px 11px;font-size:11px;gap:7px}
+  .sub-section:has(.skill-chip) .skill-chip svg{width:15px;height:15px;flex-basis:15px}
+  .manifesto{padding-top:70px;padding-bottom:70px}
+  .manifesto-layout{gap:18px;margin-top:20px}
+  .manifesto-lead{min-height:250px;padding-bottom:12px}
+  .manifesto-lead h2{font-size:clamp(43px,12vw,62px)}
+  .manifesto-lead>p{max-width:245px;margin-top:16px;font-size:12px;line-height:1.7}
+  .manifesto-stamp{width:70px;height:70px;right:0;bottom:7px;font-size:7px}
+  .manifesto-stamp span{font-size:15px}
+  .manifesto-point{grid-template-columns:25px minmax(0,1fr) 17px;gap:9px;padding:19px 0 21px}
+  .manifesto-point:hover{padding-left:4px}
+  .manifesto-point h3{font-size:16px}
+  .manifesto-point p{font-size:11px;line-height:1.65;margin-top:7px}
+  .github-profile-grid{gap:24px}
+  .github-profile-copy{padding-left:0;padding-top:92px}
+  .github-profile-photo{width:76px;height:76px;top:0}
+  .github-profile-copy h2{font-size:clamp(29px,9vw,42px)}
+  .github-profile-copy p{font-size:12px;line-height:1.7}
+  .github-repo-list>a{padding:15px 2px}
 }
-@media(prefers-reduced-motion:reduce){.capability-row,.cap-icon,.manifesto-point{transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .capability-row,.capability-row:before,.cap-icon,.skill-chip,.manifesto-point,.point-mark,.github-repo-list>a{transition:none!important}
+}
