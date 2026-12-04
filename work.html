@@ -540,6 +540,23 @@ nav .menu-toggle.is-open::before{content:"×";font-size:25px}
 }
 /* Contact form surface intentionally remains transparent; preserve its existing background treatment. */
 
+
+/* ===== MOBILE DETAIL REPAIR ===== */
+nav .menu-toggle{display:none;position:relative;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;flex:0 0 42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--fg);font-size:0}
+nav .menu-toggle::before,nav .menu-toggle::after{content:none!important;display:none!important}
+nav .menu-toggle .menu-svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav .menu-toggle .menu-x{display:none}
+nav .menu-toggle.is-open .menu-lines{display:none}
+nav .menu-toggle.is-open .menu-x{display:block}
+@media(max-width:700px){
+ nav{height:68px;z-index:1201}
+ nav .menu-toggle{display:flex!important}
+ nav .nav-links{display:flex;align-items:center;gap:10px}
+ nav .nav-links>a{display:none!important}
+ .mobile-menu{z-index:1200;padding-top:88px}
+}
+@media(min-width:701px){nav .menu-toggle{display:none!important}}
+
 </style>
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Frontend Developer Projects | Jaspreet Singh" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Jaspreet Singh — Frontend Developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Frontend Developer Projects | Jaspreet Singh" name="twitter:title"/><meta content="Explore four independent frontend demo concepts across fashion e-commerce, real estate, hospitality and interior design. View responsive builds and design case studies." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "jobTitle": "Frontend Developer", "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"], "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/work.html", "name": "Frontend Developer Projects | Jaspreet Singh", "description": "Explore four real-world business website concepts by Jaspreet Singh: fashion e-commerce, real estate, restaurant and interior design.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><link href="quality-fixes.css" rel="stylesheet"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Frontend Developer Projects | Jaspreet Singh","url":"https://jaspreetsinghdhiman.github.io/work.html","description":"Four independent frontend demo concepts: fashion e-commerce, real estate, restaurant and interior design.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Maison Thread","url":"https://jaspreetsinghdhiman.github.io/projects/maison-thread/"},{"@type":"ListItem","position":2,"name":"Fieldstone Realty","url":"https://jaspreetsinghdhiman.github.io/projects/fieldstone-realty/"},{"@type":"ListItem","position":3,"name":"Saffron Table","url":"https://jaspreetsinghdhiman.github.io/projects/saffron-table/"},{"@type":"ListItem","position":4,"name":"Form & Field","url":"https://jaspreetsinghdhiman.github.io/projects/form-and-field/"}]}}</script>
 </head>
@@ -550,7 +567,7 @@ nav .menu-toggle.is-open::before{content:"×";font-size:25px}
 <a class="d nav-logo" href="index.html">JS.</a>
 <div class="nav-links">
 <a class="active" href="work.html">Work</a><a class="none" href="about.html">About</a><a class="none" href="experience.html">Experience</a><a class="none" href="blog.html">Blog</a><a class="none" href="contact.html">Contact</a>
-<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn">☰</button><button aria-label="Toggle theme" id="th">◐</button>
+<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuBtn"><svg class="menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="menu-lines" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-x" d="M5 5l14 14M19 5L5 19"/></svg></button><button aria-label="Toggle theme" id="th">◐</button>
 </div>
 </nav>
 <div aria-hidden="true" class="mobile-menu" id="mobileMenu" inert>
