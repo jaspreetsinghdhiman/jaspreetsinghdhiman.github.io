@@ -443,6 +443,85 @@ html{overflow-x:clip}body{overflow-x:clip}:focus-visible{outline:2px solid var(-
 .why-card:hover{transform:translateY(-6px);border-color:var(--acc)}
 @media(max-width:650px){.experience-entry{grid-template-columns:1fr!important;gap:18px!important}.experience-entry>div:first-child:before{display:none}.page-hero{min-height:430px}}
 
+
+/* ===== INNER PAGE NAV / CONTRAST FIX ===== */
+nav{
+  color:var(--fg)!important;
+  mix-blend-mode:normal!important;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+nav .nav-logo{color:var(--fg)!important;opacity:1}
+nav .nav-links{color:var(--fg)!important}
+nav .nav-links a{color:var(--fg)}
+nav #th{
+  color:var(--fg)!important;
+  border-color:var(--line);
+  background:var(--card);
+  width:42px;height:42px;min-width:42px;
+}
+nav .menu-toggle{
+  position:relative;
+  z-index:1202;
+  display:none;
+  flex:0 0 42px;
+  width:42px;height:42px;min-width:42px;
+  padding:0;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--fg)!important;
+  font-size:0;
+  line-height:1;
+  align-items:center;
+  justify-content:center;
+  -webkit-appearance:none;
+  appearance:none;
+}
+nav .menu-toggle::before{
+  content:"☰";
+  display:block;
+  color:var(--fg);
+  font:600 19px/1 "DM Sans",sans-serif;
+}
+nav .menu-toggle.is-open::before{content:"×";font-size:25px}
+@media(max-width:700px){
+  nav{z-index:1201;height:68px;padding-top:env(safe-area-inset-top)}
+  nav .nav-links{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+  nav .nav-links>a{display:none!important}
+  nav .menu-toggle{display:flex!important}
+  nav #th{display:grid!important}
+  nav .nav-logo{font-size:16px;white-space:nowrap}
+  .mobile-menu{z-index:1200;padding-top:calc(82px + env(safe-area-inset-top))}
+}
+@media(min-width:701px){
+  nav .menu-toggle{display:none!important}
+}
+.mobile-menu a{color:var(--fg)}
+.mobile-menu .mobile-meta{color:var(--mute)}
+/* Restore dependable foreground contrast on inner-page text. */
+.page-hero,.page-hero h1,.sub-section,.intro-big,.post-body,
+.contact-info,.contact-info span,.contact-info small,
+.ct-page,.ct-page h1,.ct-copy,.fd label,.fd input,.fd textarea,.fd select,
+#st2,.sent-title,.sent-text,.case-panel,.case-title,.case-desc,
+.case-meta-box strong,.why-card h3,.why-card p{
+  color:var(--fg);
+}
+.page-hero .ct-copy,.post-body p:first-child,.contact-info small,
+.fd label,#st2,.sent-text,.case-desc,.why-card p{color:var(--mute)}
+.fd input::placeholder,.fd textarea::placeholder{color:var(--mute);opacity:1}
+.fd select option{background:var(--bg);color:var(--fg)}
+@media(max-width:700px){
+  .page-hero h1{line-height:.98}
+  .intro-big{line-height:1.22}
+  .post-list a{min-width:0;gap:12px}
+  .post-list a h3,.post-list a .service-meta{min-width:0}
+  .contact-info div{align-items:flex-start}
+  .fm{width:100%;min-width:0}
+  .fr{gap:20px}
+}
+/* Contact form surface intentionally remains transparent; preserve its existing background treatment. */
+
 </style>
 <meta content="Jaspreet Singh" name="author"/><meta content="index,follow" name="robots"/><meta content="website" property="og:type"/><meta content="Jaspreet Singh" property="og:site_name"/><meta content="Frontend Developer Experience | Jaspreet Singh" property="og:title"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" property="og:image"/><meta content="Jaspreet Singh — Frontend Developer" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Frontend Developer Experience | Jaspreet Singh" name="twitter:title"/><meta content="Jaspreet Singh is a frontend developer in India with skills in JavaScript, React, responsive interfaces and WordPress." name="twitter:description"/><meta content="https://jaspreetsinghdhiman.github.io/og-image.jpg" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jaspreetsinghdhiman.github.io/#person", "name": "Jaspreet Singh", "jobTitle": "Frontend Developer", "url": "https://jaspreetsinghdhiman.github.io/", "email": "mailto:jassp708737@gmail.com", "image": "https://jaspreetsinghdhiman.github.io/jaspreet.jpg", "knowsAbout": ["HTML5", "CSS3", "JavaScript", "React", "WordPress", "Figma", "Adobe Photoshop", "Responsive Web Design", "Frontend Development"], "address": {"@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "IN"}, "sameAs": ["https://github.com/jaspreetsinghdhiman", "https://www.linkedin.com/in/jaspreet-singh-49abb8314", "https://www.instagram.com/jaspreet.dhiman__"]}, {"@type": "WebSite", "@id": "https://jaspreetsinghdhiman.github.io/#website", "url": "https://jaspreetsinghdhiman.github.io/", "name": "Jaspreet Singh | Frontend Developer", "publisher": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}, {"@type": "WebPage", "url": "https://jaspreetsinghdhiman.github.io/experience.html", "name": "Frontend Developer Experience | Jaspreet Singh", "description": "Explore Jaspreet Singh’s frontend development experience, including responsive websites, JavaScript interfaces, React and WordPress projects.", "isPartOf": {"@id": "https://jaspreetsinghdhiman.github.io/#website"}, "about": {"@id": "https://jaspreetsinghdhiman.github.io/#person"}}]}</script><link href="quality-fixes.css" rel="stylesheet"/></head>
 <body>
