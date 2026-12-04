@@ -1,0 +1,101 @@
+/* Inner-page repair pass — keep the homepage styles untouched. */
+:root{--inner-nav-height:72px}
+body>nav[aria-label="Primary navigation"]{
+  position:fixed!important;inset:0 0 auto!important;height:var(--inner-nav-height)!important;
+  min-height:var(--inner-nav-height)!important;padding:0 var(--pad)!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;box-sizing:border-box!important;z-index:1400!important;
+  color:var(--fg)!important;background:color-mix(in srgb,var(--bg) 94%,transparent)!important;
+  border-bottom:1px solid var(--line)!important;mix-blend-mode:normal!important;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+body>nav .nav-logo{
+  display:flex!important;align-items:center!important;flex:0 0 auto!important;
+  min-width:42px!important;min-height:44px!important;color:var(--fg)!important;
+  opacity:1!important;visibility:visible!important;text-shadow:none!important;
+  mix-blend-mode:normal!important;line-height:1!important;z-index:2;
+}
+body>nav .nav-links{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(10px,1.7vw,26px)!important;min-width:0!important;color:var(--fg)!important}
+body>nav .nav-links>a{color:var(--fg)!important}
+body>nav #th{display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;border-radius:50%!important;color:var(--fg)!important;background:var(--card)!important;border:1px solid var(--line)!important}
+body>nav .menu-toggle{position:relative!important;z-index:1402!important;display:none;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:1px solid var(--line)!important;border-radius:50%!important;background:var(--card)!important;color:var(--fg)!important;font-size:0!important;line-height:1!important}
+body>nav .menu-toggle .menu-svg{display:block!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;overflow:visible}
+body>nav .menu-toggle .menu-lines{display:block}
+body>nav .menu-toggle .menu-x{display:none}
+body>nav .menu-toggle.is-open .menu-lines{display:none}
+body>nav .menu-toggle.is-open .menu-x{display:block}
+.mobile-menu{z-index:1390!important}
+@media(max-width:700px){
+  body>nav[aria-label="Primary navigation"]{height:68px!important;min-height:68px!important;padding:0 var(--pad)!important}
+  body>nav .nav-logo{font-size:16px!important}
+  body>nav .nav-links{gap:10px!important;margin-left:auto!important}
+  body>nav .nav-links>a{display:none!important}
+  body>nav .menu-toggle{display:flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
+  body>nav #th{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
+  .mobile-menu{padding-top:88px!important}
+  .page-hero:not(.ct-page){
+    min-height:0!important;height:auto!important;justify-content:flex-start!important;
+    padding:calc(68px + 30px + env(safe-area-inset-top)) var(--pad) 38px!important;
+  }
+  .page-hero:not(.ct-page):before{top:calc(68px + 28px + env(safe-area-inset-top))!important}
+  .page-hero:not(.ct-page):after{top:28%!important}
+  .page-hero .lbl{margin-bottom:22px!important}
+  .page-hero h1{margin:0!important;line-height:.94!important;overflow-wrap:normal}
+  .page-hero .intro-big{margin-top:20px!important;line-height:1.5!important}
+  .ct-page{
+    min-height:0!important;padding:calc(68px + 28px + env(safe-area-inset-top)) var(--pad) 54px!important;
+  }
+  .ct-page .cg{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+  .ct-page h1{margin:0!important;line-height:.9!important}
+  .ct-page .ct-copy{margin-top:22px!important;line-height:1.55!important}
+  .ct-page .ml{margin-top:28px!important;max-width:100%;overflow-wrap:anywhere}
+  .ct-page .fm,.ct-page form.fm{
+    width:100%!important;min-width:0!important;padding:0!important;margin:0!important;
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .ct-page .fr{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+  .ct-page .fd{min-width:0!important}
+  .ct-page .mag{width:100%!important}
+  .ct-page .contact-info{margin-top:32px!important}
+  .experience-entry{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:24px 0!important}
+  .sub-section:has(.experience-entry){padding-top:16px!important;padding-bottom:26px!important}
+  .sub-section:has(.experience-entry)+.sub-section{padding-top:36px!important}
+  .experience-entry>div:first-child:before{display:none!important}
+  .experience-entry h2{line-height:1.08!important}
+  .experience-entry p{line-height:1.65!important}
+  .work-tools{display:block!important;margin:0 var(--pad) 28px!important;padding:20px 0!important}
+  .work-tools .small-note{margin-bottom:16px!important;line-height:1.5}
+  .work-tools .filters{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px!important}
+  .work-tools .filter-btn{max-width:100%;white-space:normal!important;line-height:1.25!important;padding:10px 12px!important;font-size:8px!important}
+  #projGrid.pj-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:0 var(--pad) 60px!important}
+  #projGrid .project-card{
+    min-width:0!important;min-height:0!important;height:auto!important;
+    color:var(--fg)!important;background:var(--card)!important;
+    padding:20px!important;display:flex!important;flex-direction:column!important;
+    gap:0!important;overflow:hidden!important;
+  }
+  #projGrid .project-card h2,#projGrid .project-card h3{color:var(--fg)!important;line-height:1.08!important;overflow-wrap:anywhere}
+  #projGrid .project-card p{color:var(--mute)!important;line-height:1.6!important}
+  #projGrid .project-card .project-type{color:var(--mute)!important}
+  #projGrid .project-card .project-preview{width:100%!important;height:auto!important;aspect-ratio:16/10!important;margin:16px 0 20px!important}
+  #projGrid .project-card .project-preview img{width:100%!important;height:100%!important;object-fit:cover!important}
+  #projGrid .project-card .t{gap:7px!important;flex-wrap:wrap!important}
+  #projGrid .project-card .t i{color:var(--fg)!important;border-color:var(--line)!important}
+  #projGrid .project-card .project-links{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:18px!important}
+  .blog-featured{padding-top:12px!important}
+  .blog-feature-card{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:16px!important;min-width:0!important}
+  .blog-feature-card img{display:block!important;width:100%!important;height:auto!important;max-height:190px!important;aspect-ratio:16/9!important;object-fit:cover!important}
+  .blog-feature-card h2{font-size:clamp(25px,7vw,34px)!important;line-height:1.08!important;overflow-wrap:anywhere}
+  .post-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .post-list>a{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:18px!important;min-width:0!important;overflow:hidden!important}
+  .post-list .post-thumb{display:block!important;width:100%!important;height:auto!important;max-height:175px!important;aspect-ratio:16/9!important;object-fit:cover!important;margin:0 0 4px!important}
+  .post-list .service-meta{min-width:0!important;padding-right:0!important;gap:8px!important}
+  .post-list h2,.post-list h3,.post-list p{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;line-height:1.12!important}
+  .post-list>a>em{position:static!important;justify-self:end!important}
+}
+@media(min-width:701px) and (max-width:900px){
+  body>nav .menu-toggle{display:flex!important}
+  body>nav .nav-links>a{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){body>nav .menu-toggle,.page-hero,.project-card{transition:none!important}}
