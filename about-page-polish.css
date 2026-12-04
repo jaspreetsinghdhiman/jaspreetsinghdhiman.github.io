@@ -126,3 +126,79 @@
  .manifesto-point:hover{padding-left:4px}
 }
 @media(prefers-reduced-motion:reduce){.capability-row,.capability-row:before,.cap-icon,.manifesto-point,.point-mark{transition:none!important}}
+
+
+/* New art direction: capability index + contrasting manifesto panel. */
+.capability-editorial{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:0 26px;margin-top:28px;border-top:1px solid var(--line)
+}
+.capability-row{
+ min-height:215px;display:grid;
+ grid-template-columns:48px minmax(0,1fr) 24px;
+ grid-template-rows:1fr auto;align-items:start;gap:14px 18px;
+ padding:25px 12px 27px 0;border-bottom:1px solid var(--line);
+ transition:background .4s,padding .4s,border-color .4s
+}
+.capability-row:before{display:none}
+.capability-row:hover{padding:25px 14px 27px;background:var(--card);color:var(--fg)}
+.cap-no{grid-column:1;grid-row:1;font:500 11px/1 "DM Sans",sans-serif;color:var(--acc);padding-top:5px}
+.cap-icon{grid-column:1;grid-row:2;width:44px;height:44px;border-radius:7px;background:var(--acc);border:0;color:var(--on);align-self:end;transition:transform .45s var(--ease)}
+.cap-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7}
+.capability-row:hover .cap-icon{background:var(--acc);color:var(--on);transform:translateY(-4px) rotate(-5deg)}
+.cap-main{grid-column:2;grid-row:1 / span 2;align-self:center;gap:12px}
+.cap-main strong{font:700 clamp(20px,2.6vw,34px)/1.08 "Unbounded",sans-serif;letter-spacing:-.065em;text-transform:uppercase}
+.cap-main small{max-width:310px;font-size:12px;line-height:1.7;color:var(--mute)}
+.cap-arrow{grid-column:3;grid-row:1;color:var(--acc);font-size:22px}
+.capability-row:hover .cap-arrow{color:var(--acc);transform:translate(3px,-3px)}
+/* Full-width lime manifesto: intentionally contrasts with the dark editorial sections. */
+.manifesto{
+ background:var(--acc);color:var(--on);padding-top:clamp(80px,10vw,145px);padding-bottom:clamp(80px,10vw,145px);
+}
+.manifesto:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.13;background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--on) 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),var(--on) 50%,transparent calc(50% + .5px));background-size:84px 84px;mask-image:linear-gradient(110deg,black,transparent 75%)}
+.manifesto>.lbl,.manifesto>.manifesto-layout{position:relative;z-index:1}
+.manifesto .lbl{color:color-mix(in srgb,var(--on) 65%,transparent)}
+.manifesto .lbl:before{background:var(--on)}
+.manifesto-layout{grid-template-columns:minmax(250px,.9fr) minmax(0,1.1fr);gap:clamp(35px,7vw,110px);margin-top:35px}
+.manifesto-lead{min-height:450px}
+.manifesto-kicker{color:color-mix(in srgb,var(--on) 65%,transparent)}
+.manifesto-lead h2{font-size:clamp(50px,8vw,112px);color:var(--on);max-width:580px}
+.manifesto-lead h2 .s{color:var(--on);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.manifesto-lead>p{color:color-mix(in srgb,var(--on) 78%,transparent);font-size:15px;max-width:330px}
+.manifesto-stamp{border:1px solid color-mix(in srgb,var(--on) 55%,transparent);color:var(--on);width:105px;height:105px}
+.manifesto-points{border-top:1px solid color-mix(in srgb,var(--on) 32%,transparent)}
+.manifesto-point{grid-template-columns:46px minmax(0,1fr) 24px;border-bottom:1px solid color-mix(in srgb,var(--on) 32%,transparent);padding:25px 0 28px}
+.manifesto-point:hover{padding-left:13px}
+.point-no{color:color-mix(in srgb,var(--on) 58%,transparent)}
+.manifesto-point h3{font:700 clamp(18px,2.1vw,26px)/1.18 "Unbounded",sans-serif;text-transform:uppercase;letter-spacing:-.055em;color:var(--on)}
+.manifesto-point p{color:color-mix(in srgb,var(--on) 76%,transparent);font-size:13px;max-width:450px}
+.point-mark{color:var(--on);font-size:20px}
+@media(max-width:900px){
+ .capability-editorial{gap:0 16px}
+ .capability-row{min-height:205px;grid-template-columns:42px minmax(0,1fr) 20px;gap:12px}
+ .manifesto-layout{grid-template-columns:1fr;gap:30px}
+ .manifesto-lead{min-height:300px}
+}
+@media(max-width:560px){
+ .capability-editorial{grid-template-columns:1fr;gap:0;margin-top:18px}
+ .capability-row{min-height:0;grid-template-columns:37px minmax(0,1fr) 18px;grid-template-rows:auto;gap:10px 12px;padding:18px 5px}
+ .cap-no{grid-column:1;grid-row:1;font-size:10px}
+ .cap-icon{grid-column:1;grid-row:2;width:36px;height:36px}
+ .cap-main{grid-column:2;grid-row:1 / span 2;gap:7px}
+ .cap-main strong{font-size:18px;line-height:1.18}
+ .cap-main small{font-size:11px;line-height:1.55}
+ .cap-arrow{grid-column:3;grid-row:1;font-size:19px}
+ .capability-row:hover{padding:18px 9px}
+ .manifesto{padding-top:75px;padding-bottom:75px}
+ .manifesto-layout{gap:22px;margin-top:24px}
+ .manifesto-lead{min-height:270px;padding-bottom:15px}
+ .manifesto-lead h2{font-size:clamp(44px,12vw,66px)}
+ .manifesto-lead>p{font-size:13px;max-width:260px;margin-top:18px}
+ .manifesto-stamp{width:76px;height:76px;font-size:8px;right:0;bottom:8px}
+ .manifesto-stamp span{font-size:16px}
+ .manifesto-point{grid-template-columns:27px minmax(0,1fr) 18px;gap:10px;padding:20px 0 22px}
+ .manifesto-point h3{font-size:16px}
+ .manifesto-point p{font-size:11px;line-height:1.65;margin-top:8px}
+ .manifesto-point:hover{padding-left:4px}
+}
+@media(prefers-reduced-motion:reduce){.capability-row,.cap-icon,.manifesto-point{transition:none!important}}
