@@ -882,3 +882,46 @@ body:not(.project-page) nav .menu-toggle.is-open .menu-icon{
  background:linear-gradient(45deg,transparent 46%,currentColor 47%,currentColor 54%,transparent 55%) center/19px 19px no-repeat,
  linear-gradient(-45deg,transparent 46%,currentColor 47%,currentColor 54%,transparent 55%) center/19px 19px no-repeat;
 }
+
+
+/* Homepage corrections: desktop navigation stays link-based; process cards align in a single row. */
+body:not(.project-page) nav .menu-toggle{display:none!important}
+@media(max-width:900px){
+  body:not(.project-page) nav .menu-toggle{display:grid!important}
+}
+@media(min-width:901px){
+  #process{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:stretch;
+    gap:14px;
+  }
+  #process>.lbl{grid-column:1/-1;margin-bottom:8px}
+  #process>.st{
+    position:relative;
+    top:auto;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    min-height:390px;
+    margin:0;
+    padding:clamp(22px,2vw,30px);
+    border-radius:22px;
+    transform:none!important;
+    opacity:1!important;
+    filter:none!important;
+  }
+  #process>.st>b{font-size:clamp(58px,6vw,92px)}
+  #process>.st h3{font-size:clamp(23px,2vw,32px)}
+  #process>.st p{font-size:13px;line-height:1.65;max-width:100%}
+  #process>.st .mini-icon{width:48px;height:48px;right:20px;bottom:20px}
+}
+@media(min-width:701px) and (max-width:1100px){
+  #process{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #process>.lbl{grid-column:1/-1}
+  #process>.st{position:relative;top:auto;width:100%;min-height:340px;margin:0}
+}
+@media(max-width:700px){
+  #process{display:block}
+  #process>.st{position:sticky}
+}
