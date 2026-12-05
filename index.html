@@ -1557,25 +1557,16 @@ ScrollTrigger.matchMedia({
 });
 
 
-if(!reduce){
- const processCards=gsap.utils.toArray(".stack .st");
+/* Keep the layered vertical process-card animation only on smaller screens.
+   Desktop uses a clean four-column row, matching the Frontend Craft section. */
+if(!reduce && window.matchMedia("(max-width:1100px)").matches){
+ const processCards=gsap.utils.toArray("#process .st");
  processCards.forEach((card,i)=>{
   gsap.fromTo(card,
-   {y:70,rotateX:4,transformPerspective:1000},
-   {y:0,rotateX:0,duration:1,ease:"power3.out",
+   {y:40,opacity:0},
+   {y:0,opacity:1,duration:.8,ease:"power3.out",
     scrollTrigger:{trigger:card,start:"top 88%",once:true}}
   );
-  if(i<processCards.length-1){
-   gsap.to(card,{scale:.94,opacity:.62,filter:"blur(.3px)",ease:"none",
-    scrollTrigger:{trigger:processCards[i+1],start:"top 72%",end:"top 18%",scrub:true}});
-  }
- });
-}
-
-if(!reduce){
- const st=gsap.utils.toArray(".st");
- st.forEach((c,i)=>{
-  if(i<st.length-1)gsap.to(c,{scale:.95,opacity:.72,ease:"none",scrollTrigger:{trigger:st[i+1],start:"top 70%",end:"top 20%",scrub:true}});
  });
 }
 
