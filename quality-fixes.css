@@ -947,3 +947,24 @@ body:not(.project-page) nav .menu-toggle{display:none!important}
   #frontend-craft .craft-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #frontend-craft .craft-card{width:100%!important;max-width:none!important;min-width:0!important}
 }
+
+
+/* FINAL FIX: four equal Frontend Craft cards in one desktop row. */
+@media (min-width:901px){
+  #frontend-craft .craft-grid{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:stretch;
+  }
+  #frontend-craft .craft-grid>.craft-card,
+  #frontend-craft .craft-grid>.craft-card:nth-child(1),
+  #frontend-craft .craft-grid>.craft-card:nth-child(2),
+  #frontend-craft .craft-grid>.craft-card:nth-child(3),
+  #frontend-craft .craft-grid>.craft-card:nth-child(4){
+    grid-column:span 1!important;
+    width:auto!important;
+    max-width:none!important;
+    min-width:0!important;
+    box-sizing:border-box;
+  }
+}
