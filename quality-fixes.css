@@ -1094,3 +1094,37 @@ body:has(.sv) .sv a:hover .service-icon{transform:rotate(-7deg) scale(1.08);back
 #contact .fm{max-width:100%;min-width:0}
 #contact .fm .fd{min-width:0}
 @media(min-width:901px){#contact .cg{align-items:start;gap:clamp(36px,7vw,110px)}}
+
+
+/* Corrective pass — process reveal, capability legibility, clean single icons, contact form */
+#process .st{opacity:0;transform:translateX(-64px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.2,1);will-change:transform,opacity}
+#process .st:nth-of-type(even){transform:translateX(64px)}
+#process .st.is-visible{opacity:1;transform:translateX(0)}
+#process .st:nth-of-type(2).is-visible{transition-delay:.06s}
+#process .st:nth-of-type(3).is-visible{transition-delay:.12s}
+#process .st:nth-of-type(4).is-visible{transition-delay:.18s}
+@media(prefers-reduced-motion:reduce){#process .st,#process .st:nth-of-type(even){opacity:1;transform:none;transition:none;will-change:auto}}
+
+/* One real Lucide icon per capability — remove duplicate pseudo-symbols. */
+body:has(.sv) .sv a .service-icon:before{content:none!important;display:none!important}
+body:has(.sv) .sv a .service-icon{flex:0 0 48px!important;min-width:48px!important;min-height:48px!important;color:var(--acc)!important;overflow:visible!important}
+body:has(.sv) .sv a .service-icon svg{display:block!important;width:22px!important;height:22px!important;color:var(--acc)!important;stroke:currentColor!important;opacity:1!important}
+body:has(.sv) .sv>a,body:has(.sv) .sv>a .service-meta,body:has(.sv) .sv>a h3{color:var(--fg)!important;opacity:1!important}
+body:has(.sv) .sv>a em,body:has(.sv) .sv>a>span:last-child{color:var(--acc)!important;opacity:1!important}
+body:has(.sv) .sv>a h3 .s,body:has(.sv) .sv .section-head .side-note{color:var(--mute)!important;opacity:1!important}
+body:has(.sv) .sv>a h3{line-height:1.15!important;visibility:visible!important}
+
+/* Clear, readable homepage contact form without a filled outer panel. */
+#contact .cg{align-items:start!important}
+#contact .fm,#contact form.fm{display:flex!important;flex-direction:column!important;gap:20px!important;width:100%!important;max-width:680px!important;margin:0!important;padding:8px 0 0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#contact .fm .fr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+#contact .fm .fd{display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0}
+#contact .fm label{display:block!important;color:var(--fg)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.045em!important;opacity:1!important}
+#contact .fm input,#contact .fm textarea,#contact .fm select{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;min-height:54px!important;padding:14px 16px!important;color:var(--fg)!important;background:color-mix(in srgb,var(--card) 78%,var(--bg))!important;border:1px solid color-mix(in srgb,var(--line) 88%,var(--mute))!important;border-radius:9px!important;font-family:inherit!important;font-size:14px!important;line-height:1.5!important;opacity:1!important}
+#contact .fm textarea{min-height:132px!important;resize:vertical!important}
+#contact .fm input::placeholder,#contact .fm textarea::placeholder{color:var(--mute)!important;opacity:.85!important}
+#contact .fm input:focus,#contact .fm textarea:focus,#contact .fm select:focus{outline:none!important;border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)!important}
+#contact .fm .er{color:#d58a78!important;font-size:11px!important}
+#contact .fm button[type=submit]{align-self:flex-start!important;min-width:190px!important;margin-top:2px!important}
+#contact #st2{color:var(--fg)!important;font-size:13px!important}
+@media(max-width:700px){#contact .fm .fr{grid-template-columns:1fr!important;gap:18px!important}#contact .fm button[type=submit]{width:100%!important}}
