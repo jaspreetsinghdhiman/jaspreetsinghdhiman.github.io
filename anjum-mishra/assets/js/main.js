@@ -1,0 +1,11 @@
+(() => {
+ const body=document.body,menuButton=document.querySelector(".menu-toggle"),mobilePanel=document.querySelector(".mobile-panel"),themeButton=document.querySelector(".theme-toggle"),progress=document.querySelector(".scroll-progress");
+ const hydrate=()=>{if(window.lucide)window.lucide.createIcons()};hydrate();window.addEventListener("load",hydrate);
+ const closeMenu=()=>{if(!menuButton||!mobilePanel)return;menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Open menu");mobilePanel.classList.remove("open");mobilePanel.setAttribute("aria-hidden","true")};
+ menuButton?.addEventListener("click",()=>{const open=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!open));menuButton.setAttribute("aria-label",open?"Open menu":"Close menu");mobilePanel.classList.toggle("open",!open);mobilePanel.setAttribute("aria-hidden",String(open))});
+ mobilePanel?.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+ themeButton?.addEventListener("click",()=>{body.classList.toggle("dark-mode");const dark=body.classList.contains("dark-mode");themeButton.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")});
+ if("IntersectionObserver"in window){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%4,3)*70)+"ms";observer.observe(el)})}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("is-visible"))}
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform="scaleX("+(max>0?scrollY/max:0)+")"};addEventListener("scroll",update,{passive:true});update();
+ const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+})();
