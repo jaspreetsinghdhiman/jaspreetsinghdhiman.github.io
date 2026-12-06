@@ -25,3 +25,44 @@
 .project-stage{grid-template-columns:1fr}.project-stage-visual{min-height:270px}.stage-window{width:70%;min-height:190px}.stage-window-content{min-height:155px;padding:19px}.stage-shape{width:70px;height:70px}.project-stage-copy{padding:27px 23px 25px}.project-stage-copy h3{font-size:44px}.project-stage-copy p{font-size:12px}.project-stage-meta{font-size:6px}.approach-grid{grid-template-columns:1fr;border-bottom:0}.approach-card,.approach-card:not(:first-child){min-height:0;padding:21px 0;border-right:0;border-bottom:1px solid rgba(23,37,30,.16)}.approach-card>i{right:5px;top:22px}.approach-card h3{margin:25px 0 7px;font-size:21px}.approach-card p{font-size:12px}.contact{padding-top:15px}.contact-panel{padding:22px 20px 18px}.contact-topline{font-size:6px}.contact-main{grid-template-columns:1fr;gap:27px;padding:48px 0}.contact-main h2{font-size:clamp(57px,14vw,90px)}.contact-side p{font-size:13px}.contact-note{margin-top:17px}.contact-bottom{font-size:6px}.site-footer{padding-top:34px;padding-bottom:18px}.footer-main{grid-template-columns:1fr 1fr;gap:30px 20px;padding-bottom:32px}.footer-main>p{font-size:12px}.footer-nav,.footer-location{gap:9px}.footer-bottom{flex-wrap:wrap;gap:12px;font-size:6px}.footer-bottom span:nth-child(2){order:3;width:100%}}
 @media(max-width:380px){.hero-title{font-size:13.2vw}.hero-visual{width:91%}.visual-top{padding:0 15px}.visual-caption{left:15px;right:15px;font-size:6px}.float-chip{font-size:9px;padding:8px 10px}.skill-card{min-height:250px}.footer-main{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* --- Visual polish: spacing, iconography and responsive rhythm --- */
+.hero-sparkle{position:absolute;top:24%;right:22%;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(220,230,208,.3);border-radius:50%;color:#dce6d0;background:rgba(220,230,208,.08)}
+.hero-sparkle svg{width:17px;height:17px}
+.float-chip>span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:rgba(220,230,208,.15);color:#dce6d0}
+.float-chip>span svg{width:13px;height:13px}
+.skill-logo{flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 10px 24px rgba(23,37,30,.06);transition:transform .35s}
+.skill-card:hover .skill-logo{transform:translateY(-4px) rotate(-5deg)}
+.skill-logo svg{width:34px;height:34px;stroke-width:1.65}
+.mongo-logo svg{color:#4c7047}.express-logo svg{color:#3c4940}.react-logo svg{color:#218c9a}.node-logo svg{color:#4a7947}
+.skill-card-dark .skill-logo{background:#d8e6cb}
+.skill-card-dark .skill-logo svg{color:#4a7947}
+.section-head{min-height:18px}
+.about-layout{margin-top:clamp(48px,6vw,82px)}
+.about-visual{box-shadow:0 22px 55px rgba(23,37,30,.08)}
+.expertise-intro,.projects-heading,.approach-heading{margin-top:clamp(42px,5.4vw,72px)}
+.skill-grid{gap:clamp(10px,1.4vw,18px)}
+.skill-card{padding:clamp(18px,2.1vw,27px);min-height:350px}
+.skill-logo{width:88px;height:88px}
+.project-stage{box-shadow:0 24px 55px rgba(23,37,30,.08)}
+.project-stage-visual{background-image:radial-gradient(circle at 50% 45%,#506e53,#263f30 60%,#1d3428)}
+.approach-card{padding-top:30px;padding-bottom:30px}
+.approach-card:not(:first-child){padding-left:clamp(22px,3vw,42px)}
+.approach-card h3{margin-top:68px}
+.contact-panel{box-shadow:0 25px 65px rgba(23,37,30,.12)}
+.footer-main{gap:clamp(24px,4vw,58px)}
+@media(max-width:1050px){.skill-card{min-height:320px}.skill-logo{width:78px;height:78px}}
+@media(max-width:700px){
+ .hero-sparkle{top:22%;right:18%;width:32px;height:32px}
+ .hero-sparkle svg{width:14px;height:14px}
+ .about-layout{margin-top:38px}
+ .skill-card{min-height:285px;padding:17px}
+ .skill-logo{width:68px;height:68px}
+ .skill-logo svg{width:29px;height:29px}
+ .approach-card h3{margin-top:28px}
+ .approach-card:not(:first-child){padding-left:0}
+ .approach-card{padding:22px 0}
+ .project-stage{box-shadow:0 15px 35px rgba(23,37,30,.08)}
+}
+@media(max-width:380px){.skill-card{min-height:265px;padding:14px}.skill-logo{width:60px;height:60px}.skill-logo svg{width:25px;height:25px}}
