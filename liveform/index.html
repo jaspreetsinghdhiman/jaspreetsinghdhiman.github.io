@@ -89,9 +89,9 @@ if(item.type==='text'){bind('pText','text');bind('pFont','fontSize',Number)}else
 $('duplicateBtn').onclick=()=>{checkpoint();const copy={...item,id:uid(),name:item.name+' copy',x:item.x+20,y:item.y+20};items.push(copy);selected=copy.id;render();persist()};
 $('deleteBtn').onclick=removeSelected;
 }
-function startDrag(e){if(tool!=='select')return;e.stopPropagation();const item=items.find(x=>x.id===e.currentTarget.dataset.id);selected=item.id;const rect=stage.getBoundingClientRect();const sx=(e.clientX-rect.left)/zoom,sy=(e.clientY-rect.top)/zoom;const resize=e.target.classList.contains('resize');checkpoint();drag={item,sx,sy,x:item.x,y:item.y,w:item.w,h:item.h,resize};e.currentTarget.setPointerCapture(e.pointerId);renderInspector();renderLayers();e.currentTarget.addEventListener('pointermove',moveDrag);e.currentTarget.addEventListener('pointerup',endDrag,{once:true})}
-function moveDrag(e){if(!drag)return;const rect=stage.getBoundingClientRect();const x=(e.clientX-rect.left)/zoom,y=(e.clientY-rect.top)/zoom;if(drag.resize){drag.item.w=Math.max(20,drag.w+x-drag.sx);drag.item.h=Math.max(20,drag.h+y-drag.sy)}else{drag.item.x=Math.max(0,drag.x+x-drag.sx);drag.item.y=Math.max(0,drag.y+y-drag.sy)}render();persist()}
-function endDrag(){drag=null}
+function startDrag(e){if(tool!=='select')return;e.stopPropagation();const item=items.find(x=>x.id===e.currentTarget.dataset.id);selected=item.id;const rect=stage.getBoundingClientRect();const sx=(e.clientX-rect.left)/zoom,sy=(e.clientY-rect.top)/zoom;const resize=e.target.classList.contains('resize');checkpoint();drag={item,sx,sy,x:item.x,y:item.y,w:item.w,h:item.h,resize};stage.setPointerCapture(e.pointerId);renderInspector();renderLayers()}
+stage.addEventListener('pointermove',moveDrag);stage.addEventListener('pointerup',endDrag);\nfunction moveDrag(e){if(!drag)return;const rect=stage.getBoundingClientRect();const x=(e.clientX-rect.left)/zoom,y=(e.clientY-rect.top)/zoom;if(drag.resize){drag.item.w=Math.max(20,drag.w+x-drag.sx);drag.item.h=Math.max(20,drag.h+y-drag.sy)}else{drag.item.x=Math.max(0,drag.x+x-drag.sx);drag.item.y=Math.max(0,drag.y+y-drag.sy)}render();persist()}
+function endDrag(){drag=null}\n
 function removeSelected(){if(!selected)return;checkpoint();items=items.filter(x=>x.id!==selected);selected=null;render();persist()}
 stage.addEventListener('click',()=>{selected=null;render()});
 document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));if(tool!=='select')add(tool)});
