@@ -4,7 +4,7 @@
 
 Liveform is an experimental, local-first foundation for a visual authoring environment that connects visual creation, behaviour, motion, testing and publishing.
 
-## Current prototype (0.4)
+## Current prototype (0.5)
 
 - Canvas with rectangle, ellipse and text elements
 - Select, move, resize, duplicate and delete
@@ -14,18 +14,21 @@ Liveform is an experimental, local-first foundation for a visual authoring envir
 - Version 2 project JSON export, including project variables
 - Live preview with click and hover interactions
 - Project variables and equality-based conditional execution
-- Draggable event, condition and action nodes in a dedicated graph editor
-- Connectable node ports, saved node positions and graph connections
-- Preview checks the required Event → Condition → Action path before running a graph-backed behaviour
+- Dedicated node canvas with draggable Event, Condition and Action nodes
+- Add multiple Action and Condition nodes to a behaviour graph
+- Condition nodes expose separate True and False output ports
+- Connectable ports, saved node positions and graph connections
+- Double-click an Action node to configure its action type and value
+- Preview traverses connected graph paths and executes reachable Action nodes; a Condition selects the True or False branch
 
-## Important graph-editor limitation
+## Current limitations
 
-The graph editor currently provides a first working three-node flow (Event, Condition, Action). Node positions and connections are editable, and the preview respects whether the main flow is connected. It is not yet a general-purpose graph system: arbitrary node types, branching, multiple execution paths, typed variables, custom expressions, reusable subgraphs and collaborative editing remain future work.
+This is an early graph engine, not a general-purpose visual programming language. Conditions currently use the behaviour's single equality check against a project variable. Action nodes support the prototype actions: change colour, change text, toggle visibility and move. There is no typed variable system, expression editor, nested logic, graph validation UI, execution debugger, reusable subgraphs or collaborative editing yet.
 
 ## Planned milestones
 
 1. **Editor foundation:** stronger document model, selection, transforms, layers, keyboard shortcuts and project persistence.
-2. **Behaviour engine:** additional node types, branching, typed variables, richer conditions, reusable interactions and execution debugging.
+2. **Behaviour engine:** richer conditions, typed variables, graph validation, execution debugging and reusable interactions.
 3. **Motion engine:** timeline, keyframes, easing and state-driven transitions.
 4. **Runtime and export:** responsive previews, reusable web components and production export.
 5. **Platform:** accounts, cloud projects, collaboration, version history, plugins and publishing.
