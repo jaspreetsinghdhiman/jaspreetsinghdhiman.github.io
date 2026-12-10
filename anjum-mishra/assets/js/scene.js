@@ -269,12 +269,32 @@ if (canvas && host && !reduceMotion) {
       renderer.render(scene, camera);
     };
 
-    onResize();
-    frame = requestAnimationFrame(animate);
+    let inViewport = true;
+    let loopActive = false;
+    const stopLoop = () => {
+      loopActive = false;
+      cancelAnimationFrame(frame);
+    };
+    const startLoop = () => {
+      if (!loopActive && !document.hidden && inViewport) {
+        loopActive = true;
+        frame = requestAnimationFrame(animate);
+      }
+    };
+    const viewportObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        inViewport = entry.isIntersecting;
+        if (inViewport) startLoop();
+        else stopLoop();
+      });
+    }, { threshold: 0 });
+    viewportObserver.observe(host);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) cancelAnimationFrame(frame);
-      else frame = requestAnimationFrame(animate);
+      if (document.hidden) stopLoop();
+      else startLoop();
     });
+    onResize();
+    startLoop();
   } catch (error) {
     canvas.style.display = 'none';
     console.warn('3D scene unavailable; using the CSS fallback.', error);
