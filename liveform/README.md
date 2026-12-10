@@ -2,9 +2,9 @@
 
 **An interactive experience creation studio.**
 
-Liveform is an early, local-first foundation for a visual authoring environment that aims to connect visual creation, behaviour, motion, testing and publishing in one workflow.
+Liveform is an experimental, local-first foundation for a visual authoring environment that connects visual creation, behaviour, motion, testing and publishing.
 
-## Current prototype (0.3)
+## Current prototype (0.4)
 
 - Canvas with rectangle, ellipse and text elements
 - Select, move, resize, duplicate and delete
@@ -13,21 +13,26 @@ Liveform is an early, local-first foundation for a visual authoring environment 
 - Local browser persistence with migration from the original saved-project format
 - Version 2 project JSON export, including project variables
 - Live preview with click and hover interactions
-- Visual event → condition → action flow cards for each interaction
-- Project variables with editable values
-- Conditional execution when a variable equals a configured value
+- Project variables and equality-based conditional execution
+- Draggable event, condition and action nodes in a dedicated graph editor
+- Connectable node ports, saved node positions and graph connections
+- Preview checks the required Event → Condition → Action path before running a graph-backed behaviour
+
+## Important graph-editor limitation
+
+The graph editor currently provides a first working three-node flow (Event, Condition, Action). Node positions and connections are editable, and the preview respects whether the main flow is connected. It is not yet a general-purpose graph system: arbitrary node types, branching, multiple execution paths, typed variables, custom expressions, reusable subgraphs and collaborative editing remain future work.
 
 ## Planned milestones
 
-1. **Editor foundation:** robust document model, selection, transforms, layers, keyboard shortcuts and project persistence.
-2. **Behaviour engine:** a full node-canvas editor, typed variables, richer conditions, branching, reusable interactions and event connections.
+1. **Editor foundation:** stronger document model, selection, transforms, layers, keyboard shortcuts and project persistence.
+2. **Behaviour engine:** additional node types, branching, typed variables, richer conditions, reusable interactions and execution debugging.
 3. **Motion engine:** timeline, keyframes, easing and state-driven transitions.
 4. **Runtime and export:** responsive previews, reusable web components and production export.
 5. **Platform:** accounts, cloud projects, collaboration, version history, plugins and publishing.
 
 ## Important status
 
-This is an experimental prototype, not a finished Figma/Rive/ProtoPie competitor. The current behaviour graph is a structured visual flow inside the inspector; it is not yet a freeform drag-and-connect node canvas. Variables are local project values, and the current condition operator is equality. A production-grade animation engine, cloud collaboration and hosted publishing are not implemented.
+This is a prototype, not a finished Figma/Rive/ProtoPie competitor. A production-grade animation engine, cloud collaboration and hosted publishing are not implemented.
 
 Projects are stored in this browser's local storage. Export a JSON project file regularly while testing.
 
