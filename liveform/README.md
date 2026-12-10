@@ -4,13 +4,13 @@
 
 Liveform is an experimental, local-first foundation for a visual authoring environment that connects visual creation, behaviour, motion, testing and publishing.
 
-## Current prototype (0.6)
+## Current prototype (0.7)
 
 - Canvas with rectangle, ellipse and text elements
 - Select, move, resize, duplicate and delete
 - Layer list and property inspector
 - Undo and redo
-- Local browser persistence and versioned JSON project export
+- Local browser persistence and versioned JSON project export (v4)
 - Project variables and equality-based conditional execution
 - Dedicated node canvas with draggable Event, Condition and Action nodes
 - Multiple Action and Condition nodes, True/False condition output ports
@@ -19,17 +19,20 @@ Liveform is an experimental, local-first foundation for a visual authoring envir
 - Capture keyframes at the current playhead position
 - Scrub the timeline ruler and interpolate values between keyframes
 - Play and pause the local timeline animation
+- Easing curves per keyframe segment: linear, ease-in, ease-out and ease-in-out
+- Rotation and scale animation tracks alongside X, Y and opacity
+- One-click Fade in, Slide up, Pop and Spin animation presets
 - Timeline keyframes, project variables and graph data are included in local project persistence and JSON export
 
 ## Current limitations
 
-This is an early prototype, not a production animation or visual programming system. Timeline keyframes currently animate position (X/Y) and opacity with linear interpolation; there are no easing curves, rotation, scale, nested timelines, audio sync or animation export yet. Behaviour conditions currently use one equality check against a project variable. Graph diagnostics are a local reachability test, not a full runtime debugger with breakpoints or variable inspection. The editor has no cloud collaboration or publishing backend.
+This is an early prototype, not a production animation or visual programming system. Timeline keyframes animate X, Y, opacity, rotation and scale with linear/ease-in/ease-out/ease-in-out interpolation. Presets are simple two-keyframe starters; there are no nested timelines, audio sync or animation export yet. Behaviour conditions currently use one equality check against a project variable. Graph diagnostics are a local reachability test, not a full runtime debugger with breakpoints or variable inspection. The editor has no cloud collaboration or publishing backend.
 
 ## Planned milestones
 
 1. **Editor foundation:** stronger document model, selection, transforms, layers, keyboard shortcuts and project persistence.
 2. **Behaviour engine:** richer conditions, typed variables, graph validation, breakpoints, execution tracing and reusable interactions.
-3. **Motion engine:** easing curves, more animatable properties, timeline clips, responsive animation preview and export.
+3. **Motion engine:** timeline clips, responsive animation preview and animation export.
 4. **Runtime and export:** responsive previews, reusable web components and production export.
 5. **Platform:** accounts, cloud projects, collaboration, version history, plugins and publishing.
 
