@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://jaspreetsinghdhiman.github.io/pixelorea/sitemap.xml
