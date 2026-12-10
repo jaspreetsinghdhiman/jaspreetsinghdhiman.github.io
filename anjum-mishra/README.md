@@ -1,22 +1,23 @@
-# Anjum Mishra — Portfolio
+# Anjum Mishra — Immersive Portfolio
 
 A standalone, responsive MERN Stack Developer portfolio inside the Jaspreet Singh GitHub Pages repository.
 
 Live path: https://jaspreetsinghdhiman.github.io/anjum-mishra/
 
+## Experience
+- Custom Three.js hero scene with pointer-reactive 3D geometry, floating interface panels and orbital elements.
+- Scroll-linked scene movement, editorial transitions and interactive card depth.
+- Responsive layout, mobile navigation and reduced-motion fallback.
+- No backend or paid service required.
+
 ## Structure
-- `index.html` — portfolio markup and metadata
-- `assets/css/style.css` — visual system and responsive styles
-- `assets/js/main.js` — navigation, theme switch, reveal and scroll progress
+- \`index.html\` — semantic markup, page metadata and portfolio content
+- \`assets/css/style.css\` — visual system, responsive layouts and motion design
+- \`assets/js/main.js\` — navigation, reveal, scroll progress and pointer interactions
+- \`assets/js/scene.js\` — custom Three.js experience
+
+## Content integrity
+The three portfolio examples are clearly presented as concept explorations, not client work or live products. Verified project links, contact details, social links and a profile photograph can be added when Anjum supplies them.
 
 ## Deployment
-This is a static site and does not require a Node.js server or backend. GitHub Pages can serve the folder directly from the repository's published branch.
-
-## Content to confirm
-- Profile photograph
-- Verified project names, descriptions, screenshots and links
-- Email address
-- LinkedIn and GitHub profile URLs
-- Detailed experience and any additional skills
-
-No fictional projects, testimonials, employers or metrics have been added.
+Static GitHub Pages site. Three.js is loaded as a pinned ES module from jsDelivr; a CSS fallback remains visible when WebGL is unavailable or reduced motion is enabled.
