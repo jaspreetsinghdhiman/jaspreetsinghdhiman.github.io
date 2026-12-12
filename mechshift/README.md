@@ -1,4 +1,4 @@
-# MECHSHIFT: LAST PROTOCOL — Alpha 0.2
+# MECHSHIFT: LAST PROTOCOL — Alpha 0.5
 
 Browser-based third-person transforming mech combat prototype.
 
@@ -14,9 +14,10 @@ https://jaspreetsinghdhiman.github.io/mechshift/
 - **Q** — Fire plasma (robot mode only)
 - **On-screen buttons** — Transform and fire
 
-## Alpha 0.2 features
+## Alpha 0.5 features
 - Procedural NOVA CITY skyline, street and day/night lighting cycle
-- AXION-07 layered mech blockout and vehicle form
+- AXION-07 layered hard-surface mech with shoulder shells, chest plating, hydraulic pistons, knee guards, toe armor and rear thruster details
+- Robot-to-vehicle conversion with articulated limb folding and wheel rotation
 - Third-person movement, sprint, jump and camera orbit
 - Plasma projectile combat with hit detection
 - Hostile sentinel pursuit and return fire
@@ -25,6 +26,6 @@ https://jaspreetsinghdhiman.github.io/mechshift/
 - Responsive HUD for desktop and mobile screens
 
 ## Current limitations
-This remains a prototype using procedural geometry. It does not yet include custom rigged character/vehicle assets, a physically continuous mechanical transformation, advanced animation, sound, save system, full mission progression or production open-world streaming. React and Three.js load from esm.sh, so an internet connection is required.
+This remains a browser prototype using custom procedural Three.js geometry and code-driven folding animation. It is not yet a professionally sculpted Blender model, a separately authored GLB asset, or a physically continuous mechanical transformation. Advanced animation, sound, save system, full mission progression and production open-world streaming are still future work. React and Three.js load from esm.sh, so an internet connection is required.
 
 The project is isolated in this folder; portfolio root files are not changed.
