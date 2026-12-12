@@ -47,7 +47,8 @@ function App(){
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(""),2600);return()=>clearTimeout(t)},[notice]);
  const avg=report?Math.round(Object.values(report.scores).reduce((a,b)=>a+b,0)/4):0;
  const previousReport=report?history.filter(h=>h.url===report.url&&h.device===report.device&&new Date(h.date)<new Date(report.date)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0]:null;
- const deltaLabel=value=>value>0?`+${value}`:String(value);\n const trend=report?history.filter(h=>h.url===report.url&&h.device===report.device).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(-6):[];
+ const deltaLabel=value=>value>0?`+${value}`:String(value);
+ const trend=report?history.filter(h=>h.url===report.url&&h.device===report.device).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(-6):[];
  const showReport=r=>{setReport(r);setTab("overview");window.scrollTo({top:0,behavior:"smooth"})};
  return <div className="shell">
  <aside className="sidebar"><a className="brand" href="./"><span className="brand-mark"><Icon name="spark" size={20}/></span><span>sitepilot<small>WEBSITE INTELLIGENCE</small></span></a>
