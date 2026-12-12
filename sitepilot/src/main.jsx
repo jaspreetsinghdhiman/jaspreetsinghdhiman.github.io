@@ -27,9 +27,9 @@ const scoreColor=n=>n>=90?"#159b75":n>=50?"#d99535":"#dc6262";
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return u}};
 function App(){
  const [url,setUrl]=useState(""),[device,setDevice]=useState("mobile"),[busy,setBusy]=useState(false),[error,setError]=useState(""),[report,setReport]=useState(null),[tab,setTab]=useState("overview"),[history,setHistory]=useState(()=>{try{return JSON.parse(localStorage.getItem("sitepilot-history")||"[]")}catch{return[]}});
- useEffect(()=>{try{localStorage.setItem("sitepilot-history",JSON.stringify(history.slice(0,8)))}catch{}},[history]);
+ useEffect(()=>{try{localStorage.setItem("sitepilot-history",JSON.stringify(history.slice(0,12)))}catch{}},[history]);
  async function audit(e){e.preventDefault();setError("");setReport(null);let target;try{const clean=url.trim();target=new URL(/^https?:\/\//i.test(clean)?clean:"https://"+clean).href;if(!/^https?:$/.test(new URL(target).protocol))throw Error()}catch{setError("Enter a valid website URL, such as example.com");return}
- setBusy(true);try{const api=new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");api.searchParams.set("url",target);api.searchParams.set("strategy",device);categories.forEach(c=>api.searchParams.append("category",c.id));
+ setBusy(true);try{const api=new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");api.searchParams.set("url",target);api.searchParams.set("strategy",device.toUpperCase());categories.forEach(c=>api.searchParams.append("category",({performance:"PERFORMANCE",accessibility:"ACCESSIBILITY","best-practices":"BEST_PRACTICES",seo:"SEO"})[c.id]));
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);let res;try{res=await fetch(api,{signal:controller.signal})}finally{clearTimeout(timer)}
  let data;try{data=await res.json()}catch{throw Error("Google's audit service returned an unreadable response. Please try again.")}
  if(!res.ok)throw Error(data.error?.message||"Audit service unavailable. Please try again later.");
@@ -44,7 +44,9 @@ function App(){
  async function copyReport(){if(!report)return;try{await navigator.clipboard.writeText(JSON.stringify(report,null,2));setNotice("Report copied")}catch{setNotice("Copy not available in this browser")}}
  const [notice,setNotice]=useState("");
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(""),2600);return()=>clearTimeout(t)},[notice]);
- const avg=report?Math.round(Object.values(report.scores).reduce((a,b)=>a+b,0)/4):0;\n const previousReport=report?history.filter(h=>h.url===report.url&&h.device===report.device&&new Date(h.date)<new Date(report.date)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0]:null;\n const deltaLabel=value=>value>0?`+${value}`:String(value);
+ const avg=report?Math.round(Object.values(report.scores).reduce((a,b)=>a+b,0)/4):0;
+ const previousReport=report?history.filter(h=>h.url===report.url&&h.device===report.device&&new Date(h.date)<new Date(report.date)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0]:null;
+ const deltaLabel=value=>value>0?`+${value}`:String(value);
  const showReport=r=>{setReport(r);setTab("overview");window.scrollTo({top:0,behavior:"smooth"})};
  return <div className="shell">
  <aside className="sidebar"><a className="brand" href="./"><span className="brand-mark"><Icon name="spark" size={20}/></span><span>sitepilot<small>WEBSITE INTELLIGENCE</small></span></a>
