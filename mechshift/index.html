@@ -13,6 +13,25 @@
 </head>
 <body>
   <div id="root"><div class="boot">INITIALIZING MECHSHIFT SYSTEMS…</div></div>
+  <script>
+    (() => {
+      const show = (label, detail) => {
+        const boot = document.querySelector(".boot");
+        if (boot) boot.textContent = label + (detail ? " — " + String(detail).slice(0, 220) : "");
+      };
+      window.addEventListener("error", event => {
+        show("MECHSHIFT STARTUP ERROR", event.message || "A script or module failed to load. Refresh the page.");
+      });
+      window.addEventListener("unhandledrejection", event => {
+        show("MECHSHIFT MODULE ERROR", event.reason?.message || event.reason || "A required module failed.");
+      });
+      setTimeout(() => {
+        if (document.querySelector(".boot")) {
+          show("MECHSHIFT IS STILL LOADING", "A required script or 3D library may be blocked. Please refresh and share this message.");
+        }
+      }, 12000);
+    })();
+  </script>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
