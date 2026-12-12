@@ -28,6 +28,41 @@ function App(){
   for(const side of[-1,1]){box(mech,[.24,.62,.76],armor,[side*.78,3.35,.02]);box(mech,[.12,.34,.12],cyan,[side*.91,3.34,.42]);box(mech,[.36,.12,.38],black,[side*.43,2.18,.39]);box(mech,[.18,.48,.2],cyan,[side*.7,2.65,.37]);}
   box(mech,[.74,.22,.16],dark,[0,2.35,.47]);for(let i=0;i<4;i++)box(mech,[.09,.26,.06],cyan,[-.24+i*.16,2.35,.57]);
   for(const side of[-1,1]){const fin=box(mech,[.22,1.12,.46],dark,[side*.76,3,-.48]);fin.rotation.z=side*.2;box(mech,[.09,.82,.13],cyan,[side*.76,3.02,-.73]);}
+  // AXION-07 custom hard-surface upgrade: layered chest, shoulder shells, pistons and leg guards.
+  const plate=(size,pos,rot=[0,0,0],material=armor)=>{const o=box(mech,size,material,pos);o.rotation.set(...rot);return o;};
+  const piston=(a,b,radius=.075,material=dark)=>{const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const o=new THREE.Mesh(new THREE.CylinderGeometry(radius*.72,radius,delta.length(),10),material);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());o.castShadow=true;mech.add(o);return o;};
+  // Chest breastplate with split armor segments and glowing status strips.
+  plate([.92,.48,.18],[0,3.22,.57],[-.08,0,0],armor);
+  plate([.42,.34,.12],[-.48,3.22,.68],[0,0,-.12],dark);
+  plate([.42,.34,.12],[.48,3.22,.68],[0,0,.12],dark);
+  for(let i=0;i<3;i++){plate([.055,.23,.045],[-.15+i*.15,3.22,.76],[0,0,0],cyan);}
+  // Shoulder shells, layered pauldrons and upper-arm warning marks.
+  for(const s of[-1,1]){
+    const shell=sphere(mech,.42,armor,[s*1.03,3.58,.02],[1.25,.72,1.08]);
+    shell.rotation.z=-s*.18;
+    plate([.42,.16,.5],[s*1.08,3.72,.08],[0,0,-s*.16],dark);
+    plate([.09,.3,.08],[s*1.1,3.58,.34],[0,0,-s*.16],cyan);
+    // Exposed hydraulic rods at elbow and knee joints.
+    piston([s*.98,2.92,-.2],[s*.98,2.43,-.2],.075,glass);
+    piston([s*.42,1.94,-.2],[s*.42,1.3,-.2],.09,glass);
+    plate([.48,.28,.22],[s*.42,1.43,.38],[0,0,0],dark);
+    plate([.58,.32,.16],[s*.42,.78,.37],[0,0,0],armor);
+    plate([.44,.18,.12],[s*.42,.72,.47],[0,0,0],cyan);
+    // Backpack thruster pods and rear cooling vents.
+    plate([.3,.82,.34],[s*.62,3.15,-.58],[0,0,-s*.08],dark);
+    plate([.12,.54,.12],[s*.62,3.15,-.78],[0,0,0],cyan);
+    for(let k=0;k<3;k++)plate([.06,.24,.04],[s*.62-.09+k*.09,3.02,-.79],[0,0,0],orange);
+  }
+  // Waist belt, abdominal segments, knee caps and toe armor.
+  plate([1.12,.3,.76],[0,2.25,0],[0,0,0],armor);
+  for(let i=0;i<3;i++)plate([.78-i*.08,.12,.08],[0,2.72-i*.19,.42],[0,0,0],i===1?cyan:dark);
+  for(const s of[-1,1]){
+    plate([.58,.34,.18],[s*.4,1.08,.39],[0,0,0],armor);
+    plate([.46,.22,.12],[s*.4,1.08,.5],[0,0,0],dark);
+    plate([.24,.14,.1],[s*.4,.98,.57],[0,0,0],cyan);
+    plate([.72,.18,.3],[s*.4,.18,.42],[0,0,0],armor);
+    plate([.18,.12,.1],[s*.4,.17,.59],[0,0,0],cyan);
+  }
   const car=new THREE.Group();player.add(car);car.visible=false;box(car,[2.2,.62,4.25],dark,[0,.86,0]);box(car,[2.1,.3,1.5],armor,[0,1.13,-1.15]);box(car,[1.68,.74,1.7],glass,[0,1.38,.12]);box(car,[2.14,.25,1.05],armor,[0,1,1.48]);for(const side of[-1,1]){box(car,[.12,.22,1.25],cyan,[side*1.08,.9,.2]);box(car,[.14,.18,.2],cyan,[side*.78,1.12,-1.9]);for(const z of[-1.3,1.3]){const w=new THREE.Group();w.position.set(side*1.02,.48,z);car.add(w);const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,24),black);tire.rotation.z=Math.PI/2;w.add(tire);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.3,16),armor);hub.rotation.z=Math.PI/2;w.add(hub);wheels.push(w);}}
   // Hostile sentinel with visible weak-point core.
   const enemy=new THREE.Group();enemy.position.set(7,0,-18);scene.add(enemy);const enemyBody=new THREE.Group();enemy.add(enemyBody);box(enemyBody,[1.5,1.75,.85],dark,[0,1.7,0]);box(enemyBody,[1.1,.55,.3],armor,[0,2.35,.45]);sphere(enemyBody,.34,red,[0,2.85,.08]);box(enemyBody,[.5,.16,.12],orange,[0,2.84,.4]);for(const s of[-1,1]){box(enemyBody,[.5,1.3,.55],armor,[s*.98,1.65,0]);box(enemyBody,[.52,.65,.58],dark,[s*.98,.95,.05]);box(enemyBody,[.55,.28,.65],armor,[s*.98,.55,.12]);}
@@ -54,6 +89,6 @@ function App(){
    const target=new THREE.Vector3(player.position.x,player.position.y+(isCar?1.2:2.5),player.position.z),dist=isCar?10:9,desired=new THREE.Vector3(Math.sin(orbit)*dist,3.1+pitch*5,Math.cos(orbit)*dist).add(target).applyAxisAngle(new THREE.Vector3(0,1,0),yaw);camera.position.lerp(desired,.09);camera.lookAt(target);cyanLight.position.set(player.position.x,3,player.position.z);const cycle=(Math.sin(t*.018)+1)/2;sun.intensity=.85+cycle*1.85;scene.background.setHSL(.59,.48,.045+cycle*.025);scene.fog.color.copy(scene.background);renderer.render(scene,camera);raf=requestAnimationFrame(frame)}
   frame();return()=>{cancelAnimationFrame(raf);removeEventListener("keydown",kd);removeEventListener("keyup",ku);removeEventListener("mousedown",md);removeEventListener("mouseup",mu);removeEventListener("mousemove",mm);removeEventListener("resize",resize);renderer.dispose();host.removeChild(renderer.domElement)};
  },[]);
- return h("main",{className:"app"},h("header",{className:"topbar"},h("div",{className:"brand"},h("b",null,"M"),h("div",null,h("strong",null,"MECHSHIFT"),h("small",null,"LAST PROTOCOL / ALPHA 0.2"))),h("div",{className:"signal"},"● SYSTEM ONLINE　/　NOVA CITY"),h("span",null,"Ⅱ")),h("section",{className:"viewport"},h("div",{className:"scene",ref:mount}),h("div",{className:"mission"},h("small",null,"ACTIVE DIRECTIVE / 001"),h("b",null,"AWAKENING"),h("span",null,"Neutralize the sentinel. Survive the hostile sector.")),h("div",{className:"location"},"⌖　NOVA CITY · SECTOR 07"),h("div",{className:"status"},h("b",null,"AXION-07　● ONLINE"),h("small",null,"ARMOR　"+health+"%"),h("div",{className:"bar",style:{width:health+"%"}}),h("small",null,"ENERGY CORE　"+Math.round(energy)+"%"),h("div",{className:"bar energy",style:{width:energy+"%"}}),h("small",null,"SENTINEL　"+enemyHP+"%"),h("div",{className:"bar enemybar",style:{width:enemyHP+"%"}}),h("strong",null,mode+" MODE")),h("div",{className:"reticle"},"＋"),h("div",{className:"toast"},notice),h("div",{className:"bottom"},h("div",null,h("b",null,"FIELD CONTROLS"),h("p",null,"W A S D　MOVE / DRIVE　 ·　 F　TRANSFORM　 ·　 SHIFT　BOOST"),h("p",null,"SPACE　JUMP　 ·　 MOUSE DRAG　CAMERA　 ·　 Q　FIRE PLASMA")),h("div",{className:"actions"},h("button",{onClick:()=>game.current?.transform()},"⇄　TRANSFORM [F]"),h("button",{onClick:()=>game.current?.fire()},"✧　FIRE [Q]")))),h("footer",null,"MECHSHIFT // PLAYABLE PROTOTYPE 0.2","THREE.JS · COMBAT TEST · NOVA CITY"));
+ return h("main",{className:"app"},h("header",{className:"topbar"},h("div",{className:"brand"},h("b",null,"M"),h("div",null,h("strong",null,"MECHSHIFT"),h("small",null,"LAST PROTOCOL / ALPHA 0.5"))),h("div",{className:"signal"},"● SYSTEM ONLINE　/　NOVA CITY"),h("span",null,"Ⅱ")),h("section",{className:"viewport"},h("div",{className:"scene",ref:mount}),h("div",{className:"mission"},h("small",null,"ACTIVE DIRECTIVE / 001"),h("b",null,"AWAKENING"),h("span",null,"Neutralize the sentinel. Survive the hostile sector.")),h("div",{className:"location"},"⌖　NOVA CITY · SECTOR 07"),h("div",{className:"status"},h("b",null,"AXION-07　● ONLINE"),h("small",null,"ARMOR　"+health+"%"),h("div",{className:"bar",style:{width:health+"%"}}),h("small",null,"ENERGY CORE　"+Math.round(energy)+"%"),h("div",{className:"bar energy",style:{width:energy+"%"}}),h("small",null,"SENTINEL　"+enemyHP+"%"),h("div",{className:"bar enemybar",style:{width:enemyHP+"%"}}),h("strong",null,mode+" MODE")),h("div",{className:"reticle"},"＋"),h("div",{className:"toast"},notice),h("div",{className:"bottom"},h("div",null,h("b",null,"FIELD CONTROLS"),h("p",null,"W A S D　MOVE / DRIVE　 ·　 F　TRANSFORM　 ·　 SHIFT　BOOST"),h("p",null,"SPACE　JUMP　 ·　 MOUSE DRAG　CAMERA　 ·　 Q　FIRE PLASMA")),h("div",{className:"actions"},h("button",{onClick:()=>game.current?.transform()},"⇄　TRANSFORM [F]"),h("button",{onClick:()=>game.current?.fire()},"✧　FIRE [Q]")))),h("footer",null,"MECHSHIFT // PLAYABLE PROTOTYPE 0.5","THREE.JS · COMBAT TEST · NOVA CITY"));
 }
 createRoot(document.getElementById("root")).render(h(App));
