@@ -1,5 +1,5 @@
-import React,{useState} from "https://esm.sh/react@18.3.1";
-import{createRoot}from"https://esm.sh/react-dom@18.3.1/client";
+const {useState}=React;
+const {createRoot}=ReactDOM;
 const groups=[["performance","Performance","◉"],["accessibility","Accessibility","◌"],["best-practices","Best practices","✳"],["seo","SEO","⌕"]];
 const color=n=>n>=90?"#159b75":n>=50?"#d99535":"#dc6262";
 function App(){
