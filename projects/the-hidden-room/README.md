@@ -9,6 +9,9 @@ https://jaspreetsinghdhiman.github.io/projects/the-hidden-room/
 - WASD / arrow keys: move
 - Mouse: look around (desktop pointer lock)
 - Click an evidence object: inspect
+- Case File: review recovered evidence (saved in browser LocalStorage)
+- Case Board: browse fictional suspect profiles and the case timeline
+- Evidence board: select two recovered clues and test a connection; the ledger-to-photo 11-minute interval is currently the one implemented connection
 - Shift: move faster
 - Escape: release mouse control
 - Mobile: drag to look; use the on-screen joystick to move; tap evidence to inspect
@@ -30,4 +33,4 @@ The following furniture models are served as GLB files from Mint's CDN. Their mo
 The game does not require a database, backend, account system, or custom server. Model delivery does require an internet connection to the asset CDN and the Three.js module CDN.
 
 ## Current scope and limitations
-This is an early playable visual prototype, not a finished photorealistic game. The room combines hand-built scene geometry with three textured CC0 furniture models. Further work is still needed on environmental lighting/reflections, additional detailed props, character animation, case progression, accessibility, and broad device testing. Case content is fictional.
+This is an early playable visual prototype, not a finished photorealistic game. The room combines hand-built scene geometry with three textured CC0 furniture models. The current case board includes three fictional persons of interest, a four-event timeline, and a basic clue-connection mechanic. A correct ledger-to-photograph connection confirms the eleven-minute interval; this is a lead, not a final accusation. Further work is still needed on deeper deduction logic, final accusation and reveal flow, character animation, accessibility, and broad device testing. Case content is fictional.
