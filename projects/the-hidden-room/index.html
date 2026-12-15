@@ -46,9 +46,9 @@ function App(){
  useEffect(()=>{activeRef.current=!intro&&!item&&!journal&&!board},[intro,item,journal,board]);
  useEffect(()=>{
   const host=mount.current;if(!host)return;
-  const scene=new THREE.Scene();scene.background=new THREE.Color('#11181d');scene.fog=new THREE.Fog('#11181d',9,23);
+  const scene=new THREE.Scene();scene.background=null;scene.fog=new THREE.Fog('#11181d',9,23);
   const camera=new THREE.PerspectiveCamera(67,host.clientWidth/host.clientHeight,.1,70);camera.position.set(0,1.68,3.15);
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='HIGH'?1.6:1.1));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);const pmrem=new THREE.PMREMGenerator(renderer);const studioEnv=new RoomEnvironment();scene.environment=pmrem.fromScene(studioEnv,.04).texture;scene.environmentIntensity=.62;studioEnv.dispose();pmrem.dispose();
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='HIGH'?1.6:1.1));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);const pmrem=new THREE.PMREMGenerator(renderer);const studioEnv=new RoomEnvironment();scene.environment=pmrem.fromScene(studioEnv,.04).texture;scene.environmentIntensity=.62;studioEnv.dispose();pmrem.dispose();
   scene.add(new THREE.HemisphereLight(0xa9b9c4,0x21170f,.75));
   const ambient=new THREE.AmbientLight(0x8c9aa2,.25);scene.add(ambient);
   // Procedural aged plaster and timber surface maps (generated locally; no external asset calls).
@@ -111,7 +111,7 @@ function App(){
    const forward=Number(keys.KeyW||keys.ArrowUp)-Number(keys.KeyS||keys.ArrowDown),side=Number(keys.KeyD||keys.ArrowRight)-Number(keys.KeyA||keys.ArrowLeft);
    const joy=window.__hrMove||{x:0,y:0};const moveForward=forward-joy.y,moveSide=side+joy.x;
    if(activeRef.current){const dir=new THREE.Vector3(moveSide,0,-moveForward).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);const speed=(keys.ShiftLeft?3:1.8);camera.position.addScaledVector(dir,dt*speed);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-3.4,3.4);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-3.35,3.35);camera.position.y=1.68}
-   renderer.render(scene,camera);const fallback=document.getElementById('boot-fallback');if(fallback)fallback.classList.add('ready')};
+   renderer.render(scene,camera);};
   animate(performance.now());
   const resize=()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='HIGH'?1.6:1.1))};window.addEventListener('resize',resize);
   engine.current={renderer,scene,camera,dispose:()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',onDown);window.removeEventListener('keyup',onUp);window.removeEventListener('mouseup',up);window.removeEventListener('touchend',up);window.removeEventListener('touchmove',touchMove);renderer.domElement.removeEventListener('mousedown',down);renderer.domElement.removeEventListener('touchstart',down);renderer.domElement.removeEventListener('click',click);document.removeEventListener('pointerlockchange',lockChange);document.removeEventListener('mousemove',mouseMove);window.removeEventListener('resize',resize);renderer.dispose();host.removeChild(renderer.domElement)}};
