@@ -20,7 +20,7 @@ function App(){
  {id:'watch',name:'Stopped wristwatch',type:'OBJECT',detail:'The watch stopped at 11:08 PM. Its glass is cracked, but the hands are intact.'},
  {id:'photo',name:'Unknown photograph',type:'PHOTOGRAPH',detail:'A figure appears in the archive corridor. The timestamp on the reverse reads 23:52.'}
  ];
- useEffect(()=>{activeRef.current=!intro&&!item},[intro,item]);
+ useEffect(()=>{activeRef.current=!intro&&!item&&!journal&&!board},[intro,item,journal,board]);
  useEffect(()=>{
   const host=mount.current;if(!host)return;
   const scene=new THREE.Scene();scene.background=new THREE.Color('#11181d');scene.fog=new THREE.Fog('#11181d',9,23);
@@ -34,7 +34,7 @@ function App(){
   const key=new THREE.SpotLight(0xffc98d,95,18,.65,.6,1.5);key.position.set(-2.7,4.5,-1.7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key,key.target);key.target.position.set(0,0,-1.5);
   const cool=new THREE.PointLight(0x7899ad,13,8);cool.position.set(3,2.6,-3);scene.add(cool);
   const warm=new THREE.PointLight(0xc1844e,8,7);warm.position.set(0,2.5,2.5);scene.add(warm);
-  const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});const brass=mat('#9b794c',.3,.72);
   const box=(w,h,d,color,x,y,z,rough=.8,metal=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,rough,metal));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m};
   const floor=box(8,.2,8,'#29251f',0,-.12,0);floor.material.map=wood;floor.material.color.set('#b5a18a');floor.material.needsUpdate=true;const backWall=box(8,5,.18,'#252c30',0,2.5,-4);backWall.material.map=plaster;backWall.material.needsUpdate=true;box(.18,5,8,'#20282b',-4,2.5,0);box(.18,5,8,'#20282b',4,2.5,0);box(8,.18,8,'#171d21',0,5,0);
   // The archive shelf GLB occupies this wall; keep the surrounding plaster visible.
