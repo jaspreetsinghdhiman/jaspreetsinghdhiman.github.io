@@ -61,10 +61,10 @@ function App(){
   const requestLock=()=>{if(!isMobile&&renderer.domElement.requestPointerLock)renderer.domElement.requestPointerLock()};
   const lockChange=()=>{locked=document.pointerLockElement===renderer.domElement};
   const mouseMove=e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=THREE.MathUtils.clamp(pitch,-1.15,1.15)}};
-  const down=e=>{if(isMobile){dragging=true;lastX=e.clientX;lastY=e.clientY}else if(!locked){requestLock()}};
+  const down=e=>{if(isMobile){const p=e.touches?.[0]||e;dragging=true;lastX=p.clientX;lastY=p.clientY}else if(!locked){requestLock()}};
   const up=()=>dragging=false;
-  const touchMove=e=>{if(dragging&&isMobile){yaw-=(e.clientX-lastX)*.004;pitch-=(e.clientY-lastY)*.003;pitch=THREE.MathUtils.clamp(pitch,-1.15,1.15);lastX=e.clientX;lastY=e.clientY}};
-  const click=e=>{if(intro)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(objects.map(o=>o.mesh),false)[0];if(hit){const obj=objects.find(o=>o.mesh===hit.object);if(obj)window.dispatchEvent(new CustomEvent('evidence-hit',{detail:obj.data}))}};
+  const touchMove=e=>{if(dragging&&isMobile){const p=e.touches?.[0]||e;yaw-=(p.clientX-lastX)*.004;pitch-=(p.clientY-lastY)*.003;pitch=THREE.MathUtils.clamp(pitch,-1.15,1.15);lastX=p.clientX;lastY=p.clientY}};
+  const click=e=>{if(!activeRef.current)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(objects.map(o=>o.mesh),false)[0];if(hit){const obj=objects.find(o=>o.mesh===hit.object);if(obj)window.dispatchEvent(new CustomEvent('evidence-hit',{detail:obj.data}))}};
   renderer.domElement.addEventListener('mousedown',down);window.addEventListener('mouseup',up);renderer.domElement.addEventListener('touchstart',down,{passive:true});window.addEventListener('touchend',up);window.addEventListener('touchmove',touchMove,{passive:true});renderer.domElement.addEventListener('click',click);document.addEventListener('pointerlockchange',lockChange);document.addEventListener('mousemove',mouseMove);
   let raf;let prev=performance.now();
   const animate=now=>{raf=requestAnimationFrame(animate);const dt=Math.min((now-prev)/1000,.04);prev=now;
