@@ -95,6 +95,38 @@ function App(){
   // Rug and room detail
   const rug=new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.2),mat('#252a2a',1));rug.rotation.x=-Math.PI/2;rug.position.set(0,.012,1.05);scene.add(rug);
   for(let i=0;i<4;i++){const rod=box(.18,.035,1.35,'#3b3c39',Math.sin(i*Math.PI/2)*.68,4.83,Math.cos(i*Math.PI/2)*.68,.45,.55);rod.rotation.y=i*Math.PI/2}
+  // CASE 002: a separate underground shortwave room, built from PBR-style procedural geometry.
+  const basement=new THREE.Group();basement.visible=false;scene.add(basement);
+  const bmat=(color,rough=.8,metal=0,emissive=null)=>{const m=new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});if(emissive){m.emissive=new THREE.Color(emissive);m.emissiveIntensity=.7}return m};
+  const bbox=(w,h,d,color,x,y,z,rough=.8,metal=0,emissive=null)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bmat(color,rough,metal,emissive));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;basement.add(m);return m};
+  const concrete=bmat('#303638',.96),darkMetal=bmat('#171d20',.42,.72),amber=bmat('#c78a43',.32,.55,'#a85c19'),screenMat=bmat('#17332e',.3,.35,'#1b8a70');
+  bbox(8,.22,8,'#282c2b',0,-.12,0,.96);bbox(8,5,.2,'#303638',0,2.5,-4,.98);bbox(.2,5,8,'#282f31',-4,2.5,0,.98);bbox(.2,5,8,'#282f31',4,2.5,0,.98);bbox(8,.2,8,'#171d20',0,5,0,.9);
+  // Damp concrete seams, exposed pipework and a narrow reinforced window.
+  for(let y=.35;y<4.8;y+=.72){bbox(7.94,.018,.012,'#1c2324',0,y,-3.88,.95);bbox(.012,.018,7.9,'#1c2324',-3.88,y,0,.95)}
+  for(let x of [-3.2,-2.65,2.7,3.25]){const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,7.3,12),bmat('#65706c',.38,.78));pipe.rotation.x=Math.PI/2;pipe.position.set(x,4.62,0);basement.add(pipe)}
+  for(let x of [-3.35,3.35]){const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,4.3,12),bmat('#59615e',.42,.72));pipe.position.set(x,2.35,-3.55);basement.add(pipe)}
+  bbox(1.9,1.25,.08,'#101719',-2.75,2.9,-3.84,.35,.65);for(let x=-3.55;x<=-1.95;x+=.16)bbox(.025,1.2,.03,'#596a6d',x,2.9,-3.78,.4,.7);
+  // Heavy steel console and radio receiver.
+  bbox(3.6,.18,1.45,'#252b2b',0,1.02,-1.68,.38,.72);for(let x of [-1.55,1.55])for(let z of [-2.22,-1.12])bbox(.12,.98,.12,'#171c1e',x,.48,z,.38,.72);
+  bbox(2.75,.18,.72,'#151c1e',0,1.2,-1.68,.32,.72);bbox(1.55,.56,.62,'#222a2b',-.55,1.55,-1.68,.3,.75);bbox(1.38,.38,.035,'#0b1716',-.55,1.58,-1.35,.22,.55,'#0b3b31');
+  const displayGlow=bbox(1.22,.22,.018,'#1a4a3c',-.55,1.59,-1.326,.2,.3,'#1d9a73');
+  for(let x of [-1.15,-.9,-.65,-.4,-.15,.1,.35]){const knob=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.06,24),bmat('#a17b4d',.28,.78));knob.rotation.x=Math.PI/2;knob.position.set(x,1.32,-1.28);basement.add(knob)}
+  const dial=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.09,48),bmat('#b08b5a',.24,.82));dial.rotation.x=Math.PI/2;dial.position.set(.85,1.56,-1.3);basement.add(dial);
+  const needle=new THREE.Mesh(new THREE.BoxGeometry(.018,.34,.025),bmat('#d9b477',.28,.7,'#9b5e21'));needle.position.set(.85,1.58,-1.235);basement.add(needle);
+  // Antenna, coiled cable, speaker grille and warm practical lamps.
+  const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.018,.025,1.45,12),darkMetal);antenna.position.set(1.42,2.12,-1.85);antenna.rotation.z=-.12;basement.add(antenna);
+  const speaker=bbox(.78,.5,.08,'#101516',1.18,1.56,-2.08,.45,.65);for(let i=0;i<7;i++)bbox(.018,.38,.012,'#68706c',.85+i*.105,1.56,-2.025,.65,.45);
+  const beacon=new THREE.PointLight(0xe6a35b,2.4,6);beacon.position.set(-2.75,3.7,-2.7);basement.add(beacon);
+  const beaconHousing=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.24,20),darkMetal);beaconHousing.position.set(-2.75,3.52,-2.7);basement.add(beaconHousing);
+  const beaconLens=new THREE.Mesh(new THREE.SphereGeometry(.105,20,12),amber);beaconLens.position.set(-2.75,3.72,-2.7);basement.add(beaconLens);
+  const ceilingLamp=new THREE.PointLight(0x8ca5a0,1.1,8);ceilingLamp.position.set(0,4.45,-.6);basement.add(ceilingLamp);
+  // A distant witness silhouette gives the room scale; dialogue remains in the investigation UI.
+  const figure=new THREE.Group();figure.position.set(2.25,0,-2.55);basement.add(figure);
+  const coat=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.82,5,10),bmat('#151b1d',.92));coat.position.y=1.05;coat.scale.set(1,.9,.62);coat.castShadow=true;figure.add(coat);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),bmat('#3a332c',.9));head.position.set(0,1.83,0);figure.add(head);
+  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,.22,16),bmat('#252a29',.9));collar.position.y=1.62;figure.add(collar);
+  for(let side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.72,12),bmat('#171d20',.9));leg.position.set(side*.14,.36,0);figure.add(leg)}
+  const dustBGeo=new THREE.BufferGeometry(),dustBPos=new Float32Array(110*3);for(let i=0;i<110;i++){dustBPos[i*3]=(Math.random()-.5)*6;dustBPos[i*3+1]=.4+Math.random()*3.5;dustBPos[i*3+2]=-3+Math.random()*6}dustBGeo.setAttribute('position',new THREE.BufferAttribute(dustBPos,3));basement.add(new THREE.Points(dustBGeo,new THREE.PointsMaterial({color:0xc6b28e,size:.014,transparent:true,opacity:.25,depthWrite:false})));
   const ray=new THREE.Raycaster();const pointer=new THREE.Vector2();const keys={};let yaw=0,pitch=0,locked=false,dragging=false,lastX=0,lastY=0;
   const isMobile=matchMedia('(max-width:700px)').matches||('ontouchstart'in window);
   const onDown=e=>{keys[e.code]=true};const onUp=e=>{keys[e.code]=false};window.addEventListener('keydown',onDown);window.addEventListener('keyup',onUp);
@@ -112,12 +144,13 @@ function App(){
    const forward=Number(keys.KeyW||keys.ArrowUp)-Number(keys.KeyS||keys.ArrowDown),side=Number(keys.KeyD||keys.ArrowRight)-Number(keys.KeyA||keys.ArrowLeft);
    const joy=window.__hrMove||{x:0,y:0};const moveForward=forward-joy.y,moveSide=side+joy.x;
    if(activeRef.current){const dir=new THREE.Vector3(moveSide,0,-moveForward).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);const speed=((keys.ShiftLeft||keys.ShiftRight)?3:1.8);camera.position.addScaledVector(dir,dt*speed);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-3.4,3.4);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-3.35,3.35);camera.position.y=1.68}
-   renderer.render(scene,camera);if(!firstFrame){firstFrame=true;document.getElementById('boot-fallback')?.classList.add('ready')}};
+   if(window.__thrCaseTwo){basement.visible=true;needle.rotation.z=Math.sin(now*.0012)*.32;beacon.intensity=1.7+Math.sin(now*.006)*.8;figure.rotation.y=Math.sin(now*.00035)*.06}else{basement.visible=false}renderer.render(scene,camera);if(!firstFrame){firstFrame=true;document.getElementById('boot-fallback')?.classList.add('ready')}};
   animate(performance.now());
   const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.setPixelRatio(Math.min(devicePixelRatio,isTouchDevice?(quality==='HIGH'?1.2:1):(quality==='HIGH'?1.6:1.1)))};window.addEventListener('resize',resize);
-  engine.current={renderer,scene,camera,dispose:()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',onDown);window.removeEventListener('keyup',onUp);window.removeEventListener('mouseup',up);window.removeEventListener('touchend',up);window.removeEventListener('touchmove',touchMove);renderer.domElement.removeEventListener('mousedown',down);renderer.domElement.removeEventListener('touchstart',down);renderer.domElement.removeEventListener('click',click);document.removeEventListener('pointerlockchange',lockChange);document.removeEventListener('mousemove',mouseMove);window.removeEventListener('resize',resize);renderer.dispose();host.removeChild(renderer.domElement)}};
+  engine.current={renderer,scene,camera,basement,dispose:()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',onDown);window.removeEventListener('keyup',onUp);window.removeEventListener('mouseup',up);window.removeEventListener('touchend',up);window.removeEventListener('touchmove',touchMove);renderer.domElement.removeEventListener('mousedown',down);renderer.domElement.removeEventListener('touchstart',down);renderer.domElement.removeEventListener('click',click);document.removeEventListener('pointerlockchange',lockChange);document.removeEventListener('mousemove',mouseMove);window.removeEventListener('resize',resize);renderer.dispose();host.removeChild(renderer.domElement)}};
   return()=>engine.current?.dispose();
  },[quality]);
+ useEffect(()=>{window.__thrCaseTwo=caseTwo;if(engine.current){engine.current.basement.visible=caseTwo;if(caseTwo){engine.current.camera.position.set(0,1.68,3.15)}else{engine.current.camera.position.set(0,1.68,3.15)}}},[caseTwo]);
  useEffect(()=>{const hit=e=>{setItem(e.detail);setFound(old=>old.includes(e.detail.id)?old:[...old,e.detail.id]);playSound(620,.16,'sine',.045)};window.addEventListener('evidence-hit',hit);return()=>window.removeEventListener('evidence-hit',hit)},[]);
  useEffect(()=>{try{localStorage.setItem('thr-case-001-found',JSON.stringify(found));localStorage.setItem('thr-case-001-links',JSON.stringify(connections))}catch{}},[found,connections]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),1700);return()=>clearTimeout(t)}},[toast]);
