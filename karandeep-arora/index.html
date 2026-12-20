@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Karandeep Arora — Full Stack Developer building thoughtful digital experiences, products and interfaces.">
+<title>Karandeep Arora® — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080808;--fg:#f4f4f1;--muted:#888;--line:rgba(255,255,255,.14);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+.site-nav{position:absolute;z-index:5;top:0;left:0;width:100%;padding:28px 5vw;display:flex;align-items:center;justify-content:space-between;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.brand{font:700 16px var(--sans);letter-spacing:-.08em}.nav-right{display:flex;gap:28px;color:#aaa}.nav-right a:hover{color:#fff}
+.hero{height:160vh;position:relative;background:radial-gradient(ellipse at 50% 43%,#171717 0%,#0b0b0b 36%,#080808 72%);isolation:isolate}.hero-stage{height:100vh;min-height:680px;position:sticky;top:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px 6vw 65px}.hero-stage:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:84px 84px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%)}
+.hero-content{position:relative;z-index:2;width:min(1100px,100%);display:flex;align-items:center;flex-direction:column;text-align:center;transform:translateY(-10px)}.eyebrow{display:flex;align-items:center;gap:10px;color:#aaa;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:34px}.pulse{height:6px;width:6px;border-radius:50%;background:#d7ff9b;box-shadow:0 0 15px #d7ff9b}
+.name-wrap{width:100%;height:clamp(130px,21vw,270px);display:flex;justify-content:center;align-items:center;position:relative}.name-canvas{width:100%;height:100%;display:block;overflow:visible}.fallback-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(42px,10.5vw,142px);font-weight:800;letter-spacing:-.095em;line-height:.85;white-space:nowrap}.js-ready .fallback-name{opacity:0}
+.role{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#b8b8b8;margin-top:20px}.statement{max-width:520px;color:#929292;font-size:14px;line-height:1.8;margin:22px auto 28px}.actions{display:flex;gap:12px;align-items:center;justify-content:center}.button{min-height:48px;padding:0 23px;border:1px solid rgba(255,255,255,.28);border-radius:2px;background:#050505;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:18px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s,transform .3s}.button:hover{background:#fff;color:#080808;border-color:#fff;transform:translateY(-3px)}.button.secondary{background:transparent;color:#ddd}.button.secondary:hover{background:#fff;color:#080808}
+.hero-meta{position:absolute;bottom:28px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#777;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;z-index:3}.scroll-cue{display:flex;gap:12px;align-items:center}.scroll-line{height:1px;width:38px;background:#777;transform-origin:left;animation:line 1.8s ease-in-out infinite}@keyframes line{0%,100%{transform:scaleX(.45);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+.orbit{position:absolute;width:min(52vw,560px);aspect-ratio:1;border:1px solid rgba(255,255,255,.075);border-radius:50%;z-index:0;pointer-events:none;animation:orbit 28s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.055);border-radius:50%;inset:12% -8%;transform:rotate(58deg)}.orbit:after{inset:22% -17%;transform:rotate(-48deg)}@keyframes orbit{to{transform:rotate(360deg)}}
+#particle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.next-section{min-height:75vh;padding:150px 8vw 120px;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid var(--line);background:#0b0b0b}.next-inner{max-width:850px}.section-kicker{font:10px var(--mono);letter-spacing:.18em;color:#888;text-transform:uppercase}.next-section h2{font-size:clamp(38px,7vw,88px);line-height:.98;letter-spacing:-.075em;margin:26px 0;font-weight:700}.next-section p{max-width:520px;margin:auto;color:#999;line-height:1.8;font-size:14px}
+@media(max-width:640px){.site-nav{padding:22px 20px}.nav-right{gap:14px}.nav-right a:first-child{display:none}.hero{height:145vh}.hero-stage{min-height:620px;padding:90px 18px 70px}.name-wrap{height:120px}.fallback-name{font-size:clamp(38px,11vw,68px)}.eyebrow{font-size:8px;margin-bottom:24px}.role{font-size:9px;letter-spacing:.14em}.statement{font-size:12px;max-width:330px}.hero-meta{left:20px;right:20px;bottom:22px;font-size:8px}.orbit{width:95vw}.actions{gap:8px}.button{padding:0 14px;font-size:9px;min-height:44px}.next-section{padding:110px 24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">KA<span style="color:#888">®</span></a><div class="nav-right"><a href="#intro">INTRODUCTION</a><a href="mailto:hello@karandeeparora.dev">CONTACT ↗</a></div></nav>
+<main id="top">
+<section class="hero" id="intro" aria-label="Karandeep Arora introduction">
+ <div class="hero-stage" id="hero-stage">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="hero-content" id="hero-content">
+   <div class="eyebrow"><span class="pulse"></span> AVAILABLE FOR SELECT PROJECTS <span style="color:#555">/ 2026</span></div>
+   <div class="name-wrap"><div class="fallback-name" id="fallback-name">KARANDEEP<br>ARORA.</div><canvas class="name-canvas" id="name-canvas" aria-label="Karandeep Arora"></canvas></div>
+   <div class="role">FULL STACK DEVELOPER</div>
+   <p class="statement">I turn ambitious ideas into thoughtful digital experiences — from the first line of code to the final interaction.</p>
+   <div class="actions"><a class="button" href="#work">EXPLORE MY WORK <span>↗</span></a><a class="button secondary" href="mailto:hello@karandeeparora.dev">LET'S TALK <span>↗</span></a></div>
+  </div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="hero-meta"><span>INDEPENDENT DEVELOPER</span><span class="scroll-cue"><i class="scroll-line"></i> SCROLL TO DISPERSE</span><span>01 — 03</span></div>
+ </div>
+</section>
+<section class="next-section" id="work"><div class="next-inner"><div class="section-kicker">A LITTLE FURTHER</div><h2>Ideas into<br>interfaces.</h2><p>Good digital work should feel effortless. The details, interactions and engineering behind it are anything but accidental.</p></div></section>
+</main>
+<script>
+(()=>{
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const hero=document.querySelector('.hero'),stage=document.querySelector('.hero-stage'),content=document.querySelector('#hero-content');
+ const source=document.querySelector('#name-canvas'),ctx=source.getContext('2d');
+ const fx=document.querySelector('#particle-canvas'),f=fx.getContext('2d');
+ let points=[],w=0,h=0,dpr=1,progress=0,raf=0;
+ function resize(){
+  const r=stage.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);
+  fx.width=Math.round(w*dpr);fx.height=Math.round(h*dpr);f.setTransform(dpr,0,0,dpr,0,0);
+  const cr=source.getBoundingClientRect();source.width=Math.round(cr.width*dpr);source.height=Math.round(cr.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cw=cr.width,ch=cr.height;ctx.clearRect(0,0,cw,ch);
+  const mobile=w<640;const fontSize=Math.min(cw/(mobile?9.1:9.4),ch*.37,mobile?58:142);
+  ctx.fillStyle='#f4f4f1';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 '+fontSize+'px Manrope, sans-serif';
+  ctx.letterSpacing=mobile?'-4px':'-10px';
+  ctx.fillText('KARANDEEP',cw/2,ch*.34);ctx.fillText('ARORA.',cw/2,ch*.76);
+  const data=ctx.getImageData(0,0,source.width,source.height).data;points=[];
+  const step=mobile?5:6;
+  for(let y=0;y<source.height;y+=step)for(let x=0;x<source.width;x+=step){if(data[(y*source.width+x)*4+3]>140)points.push({x:x/dpr+cr.left-r.left,y:y/dpr+cr.top-r.top,seed:Math.random()*Math.PI*2});}
+  document.documentElement.classList.add('js-ready');
+ }
+ function draw(){
+  f.clearRect(0,0,w,h);const p=progress;
+  if(p<.015)return;
+  for(let i=0;i<points.length;i++){
+   const q=points[i],spread=p*p,angle=q.seed+i*.017;
+   const dx=Math.cos(angle)*(28+((i*17)%170))*spread;
+   const dy=Math.sin(angle)*(22+((i*29)%150))*spread + p*24;
+   const alpha=Math.max(0,1-p*.92);
+   f.fillStyle='rgba(244,244,241,'+alpha+')';
+   const size=(i%7===0?1.7:1.05)*(1-p*.3);
+   f.fillRect(q.x+dx,q.y+dy,size,size);
+  }
+ }
+ function update(){
+  const rect=hero.getBoundingClientRect();const total=hero.offsetHeight-stage.offsetHeight;
+  progress=reduce?0:Math.max(0,Math.min(1,-rect.top/Math.max(1,total)*1.28));
+  content.style.opacity=String(Math.max(0,1-progress*1.65));
+  content.style.transform='translateY('+(-10-progress*42)+'px) scale('+(1-progress*.06)+')';
+  draw();raf=0;
+ }
+ function onScroll(){if(!raf)raf=requestAnimationFrame(update)}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{resize();update()});else{resize();update()}
+ window.addEventListener('resize',()=>{resize();update()},{passive:true});window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+</body>
+</html>
