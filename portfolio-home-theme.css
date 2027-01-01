@@ -202,3 +202,34 @@ body>footer .fbase a{margin-left:auto!important}
   body>header nav#nav a[aria-current="page"]{background-size:100% 2px!important}
   body>footer .fcols{grid-template-columns:1fr 1fr!important}
 }
+
+
+/* Exact homepage footer treatment: black surface, muted copy, light links */
+body>footer{
+  display:block!important;background:#000!important;color:#a1a1a6!important;
+  font-size:.82rem!important;padding:40px max(var(--pad),calc((100% - 1040px)/2)) 24px!important;
+  border-top:0!important;
+}
+body>footer a{color:#d2d2d7!important;text-decoration:none!important}
+body>footer a:hover{color:#fff!important;text-decoration:underline!important}
+body>footer .ftop{
+  display:grid!important;grid-template-columns:auto 1fr auto!important;gap:28px!important;
+  align-items:center!important;flex-wrap:initial!important;padding-bottom:28px!important;
+  border-bottom:1px solid #333!important;
+}
+body>footer .ftop .brand{color:#fff!important;font-size:1.15rem!important}
+body>footer .ftop p{color:#a1a1a6!important;font-size:inherit!important}
+body>footer .ftop .btn{margin:0!important;color:#fff!important;padding:10px 22px!important}
+body>footer .fcols{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:24px!important;padding:24px 0!important}
+body>footer .fcols h3{font-size:.82rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:#f5f5f7!important;margin:0 0 10px!important}
+body>footer .fcols li{padding:4px 0!important}
+body>footer .fcols a{color:#d2d2d7!important}
+body>footer .fbase{display:flex!important;flex-wrap:wrap!important;gap:12px 24px!important;border-top:1px solid #333!important;padding-top:18px!important;color:#a1a1a6!important}
+body>footer .fbase a{margin-left:auto!important;color:#d2d2d7!important}
+body>footer .fbase a:hover{color:#fff!important}
+body>header{backdrop-filter:none!important;background:#fbfaf7!important}
+body>header nav#nav{gap:28px!important}
+@media(max-width:800px){
+  body>footer .ftop{display:grid!important;grid-template-columns:1fr!important;justify-items:start!important;gap:16px!important}
+  body>footer .fcols{grid-template-columns:1fr 1fr!important}
+}
