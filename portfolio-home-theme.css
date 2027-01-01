@@ -144,3 +144,7 @@ body>footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2
 body>footer .fbase{align-items:flex-start!important;flex-direction:column!important}
 }
 @media(prefers-reduced-motion:reduce){body>header nav#nav a{transition:none!important}}
+
+
+/* One typography system across every portfolio page — homepage Instrument Sans */
+html,body,body *{font-family:"Instrument Sans",system-ui,sans-serif!important}
